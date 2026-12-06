@@ -1,0 +1,461 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+
+  <head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>【札记】Morse-Bott理论 - Junda Wang</title>
+  <meta name="description" content="Morse-Bott理论作为拓扑学的重要工具，在高维非线性系统控制论中有着重要应用。本文为Morse-Bott理论的学习笔记，主要面向物理背景的研究者。">
+
+  <!-- Open Graph / Social Sharing -->
+  <meta property="og:title" content="【札记】Morse-Bott理论">
+  <meta property="og:description" content="Junda Wang is a PhD Candidate at EPFL working on Floquet photonics, computational electromagnetics, and complex wave systems.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="/notes/notes-on-morse-bott-theory/zh/">
+  <meta property="og:image" content="/images/headshot.jpg">
+  <meta name="twitter:card" content="summary">
+  <meta name="twitter:title" content="【札记】Morse-Bott理论">
+  <meta name="twitter:description" content="Junda Wang is a PhD Candidate at EPFL working on Floquet photonics, computational electromagnetics, and complex wave systems.">
+  <meta name="twitter:image" content="/images/headshot.jpg">
+
+  <!-- Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,500;0,9..40,600;0,9..40,700;1,9..40,400&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,700;0,8..60,800;1,8..60,400&family=JetBrains+Mono:wght@400&display=swap" rel="stylesheet">
+  
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Serif+SC:wght@400;500;600;700&display=swap" rel="stylesheet">
+  
+
+  <!-- Icons -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" integrity="sha512-DTOQO9RWCH3ppGqcWaEA1BIZOC6xxalwEsw9c2QQeAIftl+Vegovlnee1c9QX4TctnWMn13TZye+giMm8e2LwA==" crossorigin="anonymous">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/jpswalsh/academicons@1/css/academicons.min.css">
+
+  <!-- Styles -->
+  <link rel="stylesheet" href="/assets/main.css?v=1796583353">
+  <link rel="canonical" href="/notes/notes-on-morse-bott-theory/zh/">
+  
+    
+    
+  <link rel="alternate" hreflang="zh-CN" href="/notes/notes-on-morse-bott-theory/zh/">
+      
+    
+  
+  <link rel="icon" href="/favicon.ico?v=1796583353" sizes="any">
+  <link rel="alternate" type="application/rss+xml" title="Junda Wang" href="/feed.xml">
+
+  <!-- Accent color from config -->
+  
+  <style>
+    :root { --accent: #111111; --accent-hover: #111111; }
+  </style>
+  
+
+  
+  
+
+  
+
+  
+  <script>
+window.MathJax = {
+  tex: {
+    inlineMath: [['\\(', '\\)'], ['$', '$']],
+    displayMath: [['\\[', '\\]'], ['$$', '$$']],
+    processEscapes: true,
+    processEnvironments: true,
+    tags: 'ams'
+  },
+  output: {
+    displayOverflow: 'scroll'
+  },
+  options: {
+    skipHtmlTags: ['script', 'noscript', 'style', 'textarea', 'pre', 'code']
+  }
+};
+</script>
+<script id="MathJax-script" defer
+  src="https://cdn.jsdelivr.net/npm/mathjax@4.0.0/tex-chtml.js"></script>
+
+  
+
+  <!-- JSON-LD Structured Data -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "WebPage",
+    "name": "【札记】Morse-Bott理论",
+    "url": "/notes/notes-on-morse-bott-theory/zh/",
+    "description": "Junda Wang is a PhD Candidate at EPFL working on Floquet photonics, computational electromagnetics, and complex wave systems.",
+    "author": {
+      "@type": "Person",
+      "name": "Junda Wang",
+      "jobTitle": "PhD Candidate",
+      "affiliation": {
+        "@type": "Organization",
+        "name": "EPFL"
+      }
+    }
+  }
+  </script>
+</head>
+
+
+  <body class="">
+
+    <a class="skip-link" href="#main-content">Skip to content</a>
+<nav class="navbar sticky-top navbar-expand-md" aria-label="Primary navigation">
+  <div class="container" style="max-width: var(--container-max);">
+    <a class="navbar-brand" href="/">
+      Junda Wang
+    </a>
+    <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav" aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation">
+      <span class="navbar-toggler-icon"></span>
+    </button>
+
+    <div class="collapse navbar-collapse" id="navbarNav">
+      <ul class="navbar-nav ms-auto">
+        
+        
+        
+        
+        <li class="nav-item">
+          <a class="nav-link" href="/">Home</a>
+        </li>
+        
+        
+        
+        
+        <li class="nav-item">
+          <a class="nav-link" href="/research/">Research</a>
+        </li>
+        
+        
+        
+        
+        <li class="nav-item">
+          <a class="nav-link" href="/publications/">Publications</a>
+        </li>
+        
+        
+        
+        
+        <li class="nav-item">
+          <a class="nav-link" href="/tools/">Tools</a>
+        </li>
+        
+        
+        
+        
+        <li class="nav-item">
+          <a class="nav-link active" href="/notes/" aria-current="page">Notes</a>
+        </li>
+        
+        
+        
+        
+        <li class="nav-item">
+          <a class="nav-link" href="/cv/">CV</a>
+        </li>
+        
+      </ul>
+    </div>
+  </div>
+</nav>
+
+
+    <main class="site-container site-container--post" id="main-content">
+      
+
+<div class="post-shell">
+  <aside class="post-toc" data-note-toc hidden>
+    <button class="post-toc-backdrop" type="button" tabindex="-1" aria-label="Close Content"></button>
+    <button class="post-toc-toggle" type="button" aria-expanded="false" aria-controls="post-toc-list" aria-label="Open Content">
+      <span aria-hidden="true">&gt;</span>
+    </button>
+    <div class="post-toc-inner">
+      <p class="post-toc-title">Content</p>
+      <nav class="post-toc-nav" id="post-toc-list" aria-label="Content"></nav>
+    </div>
+  </aside>
+
+  <article class="post" itemscope itemtype="http://schema.org/BlogPosting">
+    <a class="category-back post-category-back" href="/notes/">← All categories</a>
+    <header class="post-header">
+    <h1 itemprop="name headline">【札记】Morse-Bott理论</h1>
+    <p class="post-meta text-muted">
+      <time datetime="2026-12-06T00:00:00+00:00" itemprop="datePublished">Dec 6, 2026</time>
+      
+    </p>
+    
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+
+
+    </header>
+    <div itemprop="articleBody">
+      <h2 id="0-引子">0. 引子</h2>
+<h3 id="01-一些历史">0.1 一些历史</h3>
+<p>Morse理论由美国数学家Marston Morse于20世纪20年代创立，最初用于研究变分问题与测地线，随后发展为通过光滑函数的临界点及其指标研究流形拓扑的数学理论。1954年，匈牙利美籍数学家Raoul Bott将其推广至具有连续临界子流形的情形，建立了Morse–Bott理论，并用这些技巧证明了著名的Bott周期表。此后，Morse-Bott理论被逐渐代数化为基于梯度流构造链复形的Morse-Bott Homology理论。1980年前后，Floer进一步将Morse同调推广到某些无限变分问题，建立了Floer同调。</p>
+
+<p>Morse理论在现代物理中存在广泛应用。主要用于多自由度系统的能量景观、相变、拓扑结构和非线性动力学研究，并通过Witten形变与超对称（SUSY）量子力学建立联系，Floer同调则可进一步应用于辛几何和拓扑量子场论。在控制理论中，Morse理论也用于机器人路径规划、计算拓扑、稳定性分析等。随着高维非线性系统以及人工拓扑材料的发展，Morse理论有望成为连接局部动力学与全局拓扑结构的重要数学工具，对非线性材料的系统性设计起到重要指导作用。</p>
+
+<hr />
+
+<h3 id="02-morse理论的直观理解">0.2 Morse理论的直观理解</h3>
+
+<aside class="callout callout-quote" data-callout="quote" aria-label="Quote">
+<div class="callout-title"><span class="callout-icon" aria-hidden="true"></span>Quote</div>
+<div class="callout-content">
+<ul>
+    <li><em>On Contour and Slope Lines</em>, Arthur Cayley, 1895</li>
+    <li><em>On Hills and Dales</em>, James Clerk Maxwell, 1870</li>
+  </ul>
+</div>
+</aside>
+
+<p>Morse理论的几何思想最早可追溯至19世纪Cayley与Maxwell对地形拓扑的研究。1870年，Maxwell（就是Maxwell方程的物理学家Maxwell）在文章<em>On Hills and Dales</em>中通过逐渐升高水平面，考察等高线及淹没区域的拓扑演化，发现地形的连通性与孔洞结构仅在经过谷底、鞍部和山峰等特殊位置时才发生改变。Maxwell利用这个观察，建立了球面上极小值、极大值与鞍点数量之间的关系。该结论实际上对应于现代Morse理论中欧拉示性数公式的二维球面特例。20世纪初期，Birkhoff又将这一理论推广到更一般的多亏格曲面，据此得到更强的临界点-示性数关系。Morse随后将其推广到高维流形，建立了Morse理论。</p>
+
+<p>假设某一天我们乘飞船到达某个陌生行星。这个行星受到温室效应影响海平面逐年上升，我们到达时除一个孤岛外其余部分已全部被海水淹没。登陆后为了绘制地图，需要勘测岛上地形数据。经统计，我们总共发现3类不同地形，其中山脊又细分为两种情况</p>
+<ul>
+  <li><strong>盆地（Bottom / Immit）：</strong> 局部地形的最低点，向周围任意方向走总是上坡；</li>
+  <li><strong>山峰（Summit）：</strong> 局部地形最高点，向周围任意方向走总是下坡；</li>
+  <li><strong>山脊：</strong> 局部地形鞍点，向周围走即能下坡也能上坡
+    <ul>
+      <li><strong>坝（Bar）：</strong> 横断隔离两个孤立水体，被淹没后两个水体融合为一个；</li>
+      <li><strong>桥（Pass）：</strong> 连接周围大陆和一个湖心岛，被淹没后岛变为孤岛。</li>
+    </ul>
+  </li>
+</ul>
+
+<p><img src="/images/notes/notes-on-morse-bott-theory/on_hills_and_dales_1.png" alt="on_hills_and_dales_1" /></p>
+
+<p>首次地形考察发现岛屿存在山峰<span class="math-inline" role="math">\(m_2\)</span>座，坝型和桥型山脊<span class="math-inline" role="math">\(m_1\)</span>个，盆地<span class="math-inline" role="math">\(m_0\)</span>个。三者数量满足</p>
+
+<div class="math-display" role="math">\[\newcommand{\dif}{\mathrm{d}}
+\newcommand{\tp}{\mathrm{T}}
+\newcommand{\man}{\mathcal{M}}
+\newcommand{\hess}{\mathcal{H}}
+m_0-m_1+m_2=2
+\tag{1}\]</div>
+
+<p>之后我们在该岛屿上驻留了一段时间，期间海平面持续上升。为了保证营地安全，每隔一段时间都要进行一次地形勘测，并统计上述数据，结果发现上述关系总是成立。</p>
+
+<p>队伍中一个叫Maxwell的成员分析海平面上升各个阶段的地形记录后，注意到这个猜想可以被严格证明。他建议总是只关注某个地形被彻底淹没前后的湖（海）岸线、湖和陆地的数量变化。定义陆地的数量<span class="math-inline" role="math">\(e\)</span>、湖的数量<span class="math-inline" role="math">\(l\)</span>、湖岸的数量<span class="math-inline" role="math">\(b\)</span></p>
+<ul>
+  <li><strong>最初</strong>，这个星球上只有一块陆地，没有海洋，因此<span class="math-inline" role="math">\(e=1,l=0,b=0\)</span>；</li>
+  <li>当一个<strong>盆地</strong>被淹没时，<span class="math-inline" role="math">\(e\)</span>不变，<span class="math-inline" role="math">\(l\)</span>和<span class="math-inline" role="math">\(b\)</span>均增加1；</li>
+  <li>当一个<strong>山峰</strong>被淹没时，<span class="math-inline" role="math">\(l\)</span>不变，<span class="math-inline" role="math">\(e\)</span>和<span class="math-inline" role="math">\(b\)</span>减少1；</li>
+  <li>当一个<strong>坝型山脊</strong>被淹没时，<span class="math-inline" role="math">\(e\)</span>不变，<span class="math-inline" role="math">\(l\)</span>和<span class="math-inline" role="math">\(b\)</span>均减少1；</li>
+  <li>当一个<strong>桥型山脊</strong>被淹没时，<span class="math-inline" role="math">\(l\)</span>不变，<span class="math-inline" role="math">\(e\)</span>和<span class="math-inline" role="math">\(b\)</span>增加1；</li>
+  <li><strong>最后</strong>，一切都被海洋淹没，因此<span class="math-inline" role="math">\(e=0,l=1,b=0\)</span>。</li>
+</ul>
+
+<p>我们发现这个过程中<span class="math-inline" role="math">\(e\)</span>减少1、<span class="math-inline" role="math">\(l\)</span>增加1而<span class="math-inline" role="math">\(b\)</span>不变，因此自然得出三个方程</p>
+
+<div class="math-display" role="math">\[-1 = \Delta e = m_1^\text{(pass)}-m_2
+\tag{2}\]</div>
+
+<div class="math-display" role="math">\[1=\Delta l = m_0-m_1^\text{(bar)}
+\tag{3}\]</div>
+
+<div class="math-display" role="math">\[0=\Delta b = m_0-m_1^\text{(bar)}+m_1^\text{(pass)}-m_2
+\tag{4}\]</div>
+
+<p>定义<span class="math-inline" role="math">\(m_1=m_1^\text{(bar)}+m_1^\text{(pass)}\)</span>并联立上面三个方程得到</p>
+
+<div class="math-display" role="math">\[m_0-m_1+m_2=2
+\tag{5}\]</div>
+
+<p>这一关系有时也被成为<strong>登山者方程（Mountaineer’s equation）</strong>。</p>
+
+<p>由于该星球的海平面最终淹没了整个岛屿，我们没有办法继续在这个岛屿上扎营，因此继续乘坐飞船寻找合适的行星。在此过程中，我们见识到了各种奇形怪状的星球，有的被陨石撞穿，出现了很多洞（亏格<span class="math-inline" role="math">\(g\neq0\)</span>）。一个叫Birkhoff的队员顺着Maxwell的想法发现这些星球上的<strong>山脊</strong>有着更为奇特的形态。除合并两个独立水体的<strong>坝</strong>和分裂陆地、产生孤岛的<strong>桥</strong>外，还存在一类既不改变水体数量、也不改变陆地数量，却能让我们很快到达对岸的山脊，我们暂且将其成为<strong>捷径（Shortcut）</strong>。按照对陆地亏格<span class="math-inline" role="math">\(g_e\)</span>和海洋亏格<span class="math-inline" role="math">\(g_l\)</span>的改变，捷径同样也可分为两类：</p>
+<ul>
+  <li><strong>I型捷径</strong>被淹没时，水体总是绕着星球的一个洞形成非平凡环路，切断了陆地的一个环柄（handle），因此陆地亏格<span class="math-inline" role="math">\(g_e\)</span>减少1；</li>
+  <li><strong>II型捷径</strong>被淹没时，一个陆地的非平凡环路断开，水体获得一个环柄，因此海洋亏格<span class="math-inline" role="math">\(g_l\)</span>增加1。</li>
+</ul>
+
+<p><img src="/images/notes/notes-on-morse-bott-theory/on_hills_and_dales_2.png" alt="on_hills_and_dales_2" /></p>
+
+<p>由于这些星球也面临温室效应，我们同样可以通过观察海平面上升获得各种地形的数量关系。首先注意到前两个方程仍然成立，而第三个方程被修改为</p>
+
+<div class="math-display" role="math">\[0=\Delta b = m_0-m_1^\text{(bar)}+m_1^\text{(pass)}+m_1^\text{(shortcut I)}-m_1^\text{(shortcut II)}-m_2
+\tag{6}\]</div>
+
+<p>另外，通过追踪陆地和海洋的亏格变化，即陆地亏格从<span class="math-inline" role="math">\(g\)</span>减少到0，海洋亏格从<span class="math-inline" role="math">\(0\)</span>增加到<span class="math-inline" role="math">\(g\)</span>，可以得出两类shortcut的数量</p>
+
+<div class="math-display" role="math">\[m_1^\text{(shortcut I)}=m_1^\text{(shortcut II)}=g
+\tag{7}\]</div>
+
+<p>定义<span class="math-inline" role="math">\(m_1=m_1^\text{(bar)}+m_1^\text{(pass)}+m_1^\text{(shortcut I)}+m_1^\text{(shortcut II)}\)</span>，登山者方程变为</p>
+
+<div class="math-display" role="math">\[m_0-m_1+m_2=2-2g=\chi(\mathcal{M})
+\tag{8}\]</div>
+
+<p>右侧为这个星球表面作为闭曲面的<strong>Euler示性数（Euler characteristic）</strong>。对任意曲面有<span class="math-inline" role="math">\(\chi(\mathcal{M})=2-2g-b\)</span>，其中当研究有边界曲面时<span class="math-inline" role="math">\(b\)</span>为表示边界数量的正整数。至此，通过观察各种星球的地貌，我们发现了二维曲面的<strong>Morse不等式</strong>的特殊情形。</p>
+
+<hr />
+
+<h2 id="1-经典morse理论">1. 经典Morse理论</h2>
+<p>本节主要参考</p>
+
+<aside class="callout callout-quote" data-callout="quote" aria-label="Quote">
+<div class="callout-title"><span class="callout-icon" aria-hidden="true"></span>Quote</div>
+<div class="callout-content">
+<ul>
+    <li><em>Morse Theory</em>, John Willard Milnor, 1968</li>
+    <li><em>Morse Theory</em>（高清重制版和中文版）</li>
+    <li><em>Lectures on Morse Homology</em>, Banyaga &amp; Hurtubise, 2004</li>
+  </ul>
+</div>
+</aside>
+
+<h3 id="11-基本概念">1.1 基本概念</h3>
+<p>基础Morse理论的研究对象是光滑流形<span class="math-inline" role="math">\(\man\)</span>上的光滑实值函数<span class="math-inline" role="math">\(f:\man\rightarrow \mathbb{R}\)</span>。对于流形上一点<span class="math-inline" role="math">\(p\in\man\)</span>，如果<span class="math-inline" role="math">\(f\)</span>在其切空间的诱导映射</p>
+
+<div class="math-display" role="math">\[\dif f_p:T\man_p\rightarrow T\mathbb{R}_{f(p)}
+\tag{9}\]</div>
+
+<p>为零映射，即<span class="math-inline" role="math">\(\dif f_p=0\)</span>，则<span class="math-inline" role="math">\(p\)</span>称作<strong>临界点（critical point）</strong>，该点的函数值<span class="math-inline" role="math">\(f(p)\)</span>称为<strong>临界值（critical value）</strong>。注意到对于<span class="math-inline" role="math">\(n\)</span>维流形，两个切空间均是线性向量空间<span class="math-inline" role="math">\(T\man_p\cong\mathbb{R}^n\)</span>和<span class="math-inline" role="math">\(T\mathbb{R}_{f(p)}\cong\mathbb{R}\)</span>，因此诱导映射总是<strong>线性映射</strong>。由于目标空间是一维的，因此该映射也可理解为一个<strong>线性泛函（linear functional）</strong>。</p>
+
+<p>我们同样尝试在不引入坐标的前提下定义一个对称双线性<strong>Hessian泛函</strong></p>
+
+<div class="math-display" role="math">\[\hess f_p:T\man_p\times T\man_p\rightarrow\mathbb{R}
+\tag{10}\]</div>
+
+<p>对于两个切向量<span class="math-inline" role="math">\(u,v\in T\man_p\)</span>可以将其延拓为光滑向量场<span class="math-inline" role="math">\(X_p=u,Y_p=v\)</span>，则Hessian泛函可定义为</p>
+
+<div class="math-display" role="math">\[\hess f_p(u,v)=X(Y(f)) \big|_p
+\tag{11}\]</div>
+
+<p>其中<span class="math-inline" role="math">\(Y(f)=\dif f (Y)\)</span>。因为延拓不唯一，而我们不希望泛函随延拓方式发生变化，则一定要<span class="math-inline" role="math">\(p\)</span>点为<strong>临界点</strong>。如取<span class="math-inline" role="math">\(\tilde{Y}=Y+hW\)</span>，其中<span class="math-inline" role="math">\(h(p)=0\)</span>为一光滑函数，<span class="math-inline" role="math">\(W\)</span>为一光滑向量场，可得</p>
+
+<div class="math-display" role="math">\[X(\tilde{Y}(f)) \big|_p-X(Y(f)) \big|_p=\dif h_p(u)\dif f_p(W_p)
+\tag{12}\]</div>
+
+<p>因为<span class="math-inline" role="math">\(h\)</span>和<span class="math-inline" role="math">\(W\)</span>具有很大任意性，因此要求<span class="math-inline" role="math">\(\dif f_p=0\)</span>。此外，可以证明该泛函恰好具有对称性</p>
+
+<div class="math-display" role="math">\[\hess f_p(u,v)-\hess f_p(v,u)=[X,Y](f) \big|_p=\dif f_p([X,Y]_p)=0
+\tag{13}\]</div>
+
+<p>最后一个等号利用了<span class="math-inline" role="math">\(p\)</span>为<strong>临界点</strong>。引入任意局部坐标系<span class="math-inline" role="math">\((x^1,\ldots,x^n)\)</span>后，Hessian泛函则可写为矩阵形式</p>
+
+<div class="math-display" role="math">\[\hess_p= \left[ \frac{\partial^2 f}{\partial x^i\partial x^j}(p) \right]_{n\times n}
+\tag{14}\]</div>
+
+<p>当该矩阵非奇异时，称该临界点为<strong>非退化的（non-degenerate）</strong>。经典Morse理论的研究对象仅限于非退化的临界点，这意味着所有临界点均为孤立点集而不能形成连续流形。</p>
+
+<p>对向量空间<span class="math-inline" role="math">\(V=T\man_p\)</span>上的双线性泛函<span class="math-inline" role="math">\(\hess\)</span>，可以定义</p>
+<ul>
+  <li><strong>指标（index）：</strong> 使<span class="math-inline" role="math">\(\hess\)</span>为负定的<span class="math-inline" role="math">\(V\)</span>的最大子空间数；</li>
+  <li><strong>零化子空间（null-space）：</strong> 对某个<span class="math-inline" role="math">\(v\in V\)</span>有<span class="math-inline" role="math">\(\forall w\in V,\,v^\tp\mathcal{H}w=0\)</span>，所有的<span class="math-inline" role="math">\(v\)</span>张成零化子空间；</li>
+  <li><strong>零化数（nullity）：</strong> 零化子空间的维数。</li>
+</ul>
+
+<p>非退化临界点的零化数为0，合理猜测<span class="math-inline" role="math">\(f\)</span>在非退化临界点<span class="math-inline" role="math">\(p\)</span>处的局域行为仅由指标决定，这即是下面Morse引理的主要内容。与普通的Taylor展开公式相比，Morse引理的优点是通过坐标变换（局部微分同胚）将高阶余项吸收到二次型当中，从而使得展开公式在某个领域内精确成立。这是实际上是一种<strong>标准型思想</strong>，非常类似之前提到过的Poincaré-Dulac变换。</p>
+
+<aside class="callout callout-math" data-callout="math" aria-label="Morse引理">
+<div class="callout-title"><span class="callout-icon" aria-hidden="true"></span>Morse引理</div>
+<div class="callout-content">
+<p>令<span class="math-inline" role="math">\(p\in \man\)</span>是<span class="math-inline" role="math">\(f\)</span>的一个非退化临界点，则<span class="math-inline" role="math">\(p\)</span>的一个邻域<span class="math-inline" role="math">\(U\)</span>中存在一个局部光滑坐标系<span class="math-inline" role="math">\((y^1,\ldots,y^n)\)</span>，使得对于所有的<span class="math-inline" role="math">\(i=1,\ldots,n\)</span>有<span class="math-inline" role="math">\(y^i(p)=0\)</span>，并且使得恒等式<span class="math-display math-display-flow" role="math">\[f=f(p)-\sum_{i=1}^{\lambda}(y^i)^2+\sum_{i=\lambda+1}^n (y^i)^2 \tag{15}\]</span>
+在<span class="math-inline" role="math">\(U\)</span>中恒成立，其中<span class="math-inline" role="math">\(\lambda\)</span>是<span class="math-inline" role="math">\(f\)</span>在<span class="math-inline" role="math">\(p\)</span>处的指标。</p>
+</div>
+</aside>
+
+<p><strong>证明：</strong> 不失一般性，我们总是可以在邻域<span class="math-inline" role="math">\(U\)</span>内选取光滑的局部坐标系<span class="math-inline" role="math">\(x=(x^1,\ldots,x^n)\)</span>，使得<span class="math-inline" role="math">\(x^i(p)=0\)</span>且<span class="math-inline" role="math">\(f(p)=0\)</span>。在该坐标系下，应用带积分余项的Taylor定理</p>
+
+<div class="math-display" role="math">\[f(x)=\sum_{i,j=1}^nx^ix^j\int_{0}^1(1-t)\frac{\partial^2 f}{\partial x^i \partial x^j}(tx)\,\dif t\equiv\sum_{i,j=1}^nh_{ij}(x)x^ix^j
+\tag{16}\]</div>
+
+<p>其中<span class="math-inline" role="math">\(h_{ij}(x)=h_{ji}(x)\)</span>构成Hessian矩阵。在<span class="math-inline" role="math">\(p\)</span>点处，总是可以利用Sylvester惯性定理通过一个线性变换将该Hessian矩阵化为</p>
+
+<div class="math-display" role="math">\[\hess(0)= \mathrm{diag}( \underbrace{-1,\ldots,-1}_{\lambda}, \underbrace{1,\ldots,1}_{n-\lambda})
+\tag{17}\]</div>
+
+<p>不妨假设本身的Hessian矩阵就为这样的对角阵。但在邻域内，虽然函数已经有了二次型形式，因系数<span class="math-inline" role="math">\(h_{ij}\)</span>依赖于<span class="math-inline" role="math">\(x\)</span>，展开后还存在高阶项。接下来我们试图找到一个非线性坐标变换<span class="math-inline" role="math">\(y^i=g^i(x^1,\ldots,x^n)\)</span>将这些高阶项消去。首先<span class="math-inline" role="math">\(y^1\)</span>开始，注意到非退化给出<span class="math-inline" role="math">\(h_{11}(0)\neq 0\)</span>，而连续性保证邻域内<span class="math-inline" role="math">\(h_{11}(x)\neq 0\)</span>且不变号，因此可以配分</p>
+
+<div class="math-display" role="math">\[\begin{align}
+f(x) &amp;= h_{11}(x) (x^1)^2+2\sum_{j=2}^nh_{1j}x^1x^j+\sum_{i,j=2}^nh_{ij}x^ix^j\\
+&amp;= h_{11}(x)\left(x^1+\sum_{j=2}^n\frac{h_{1j}(x)}{h_{11}(x)}x^j\right)^2+\sum_{i,j=2}^n\left(h_{ij}-\frac{h_{1i}(x)h_{1j}(x)}{h_{11}(x)}\right)x^ix^j
+\end{align}
+\tag{18}\]</div>
+
+<p>可以定义新坐标</p>
+
+<div class="math-display" role="math">\[y^1=\sqrt{|h_{11}(x)|}\left(x^1+\sum_{j=2}^n\frac{h_{1j}(x)}{h_{11}(x)}x^j\right),\quad y^{i\geq2}=x^{i\geq2}
+\tag{19}\]</div>
+
+<p>容易注意到上述变换满足<span class="math-inline" role="math">\(\partial y^i/\partial x^j(0)=\delta^i_j\)</span>，根据逆函数定理该变换构成局部微分同胚。新坐标下</p>
+
+<div class="math-display" role="math">\[f(y)=\epsilon_1 (y^1)^2+\sum_{i,j=2}^n\tilde{h}_{ij}(y)y^i y^j,\quad \epsilon_1=h_{11}(0)
+\tag{20}\]</div>
+
+<p>而剩余Hessian系数<span class="math-inline" role="math">\(\tilde{h}_{ij}(0)=h_{ij}(0),\,i,j\geq 2\)</span>构成的对角阵<span class="math-inline" role="math">\(\tilde{\hess}(0)= \mathrm{diag}( -1,\ldots,-1, 1,\ldots,1)\)</span>仍然非退化，因此这个过程可以继续进行下去，每一步进行的操作完全相同。利用归纳法即可证明最终得到的函数形式为</p>
+
+<div class="math-display" role="math">\[f(y) = \sum_{i=1}^n\epsilon_i (y^i)^2,\quad \epsilon_i=h_{ii}(0)
+\tag{21}\]</div>
+
+
+    </div>
+  </article>
+</div>
+
+    </main>
+
+    <footer class="site-footer">
+  <div class="footer-grid">
+    <div>
+      <h5>About</h5>
+      <p>
+        Junda Wang<br>
+        PhD Candidate<br>
+        EPFL<br>
+        Laboratory of Wave Engineering
+      </p>
+    </div>
+    <div>
+      <h5>Contact</h5>
+      <p>
+        <a href="mailto:junda.wang@epfl.ch">junda.wang@epfl.ch</a><br>
+        <a href="https://github.com/dage2001">GitHub</a>
+      </p>
+    </div>
+    <div>
+      <h5>Links</h5>
+      <p>
+        
+        <a href="https://orcid.org/0009-0005-9998-7275">ORCID 0009-0005-9998-7275</a>
+      </p>
+    </div>
+  </div>
+  <div class="footer-grid">
+    <div class="footer-copyright" style="grid-column: 1 / -1;">
+      &copy; 2026 Junda Wang
+    </div>
+  </div>
+</footer>
+
+<script src="/assets/javascript/bootstrap/bootstrap.bundle.min.js"></script>
+<script src="/assets/js/site.js?v=1796583353"></script>
+
+<div id="mermaid-config" hidden data-site="{&quot;theme&quot;:&quot;base&quot;}" data-page="null"></div>
+<script type="module" src="/assets/js/mermaid.js?v=1796583353"></script>
+
+
+
+    
+    <!-- Cloudflare Web Analytics -->
+    <script type="module" src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "9d70c4e221d94625b6b13ed5736bcbce"}'></script>
+    <!-- End Cloudflare Web Analytics -->
+    
+
+  </body>
+
+</html>
