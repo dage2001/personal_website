@@ -31,7 +31,7 @@
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/jpswalsh/academicons@1/css/academicons.min.css">
 
   <!-- Styles -->
-  <link rel="stylesheet" href="/assets/main.css?v=1796583353">
+  <link rel="stylesheet" href="/assets/main.css?v=1796589517">
   <link rel="canonical" href="/notes/notes-on-morse-bott-theory/zh/">
   
     
@@ -40,7 +40,7 @@
       
     
   
-  <link rel="icon" href="/favicon.ico?v=1796583353" sizes="any">
+  <link rel="icon" href="/favicon.ico?v=1796589517" sizes="any">
   <link rel="alternate" type="application/rss+xml" title="Junda Wang" href="/feed.xml">
 
   <!-- Accent color from config -->
@@ -376,7 +376,7 @@ m_0-m_1+m_2=2
 
 <p>其中<span class="math-inline" role="math">\(h_{ij}(x)=h_{ji}(x)\)</span>构成Hessian矩阵。在<span class="math-inline" role="math">\(p\)</span>点处，总是可以利用Sylvester惯性定理通过一个线性变换将该Hessian矩阵化为</p>
 
-<div class="math-display" role="math">\[\hess(0)= \mathrm{diag}( \underbrace{-1,\ldots,-1}_{\lambda}, \underbrace{1,\ldots,1}_{n-\lambda})
+<div class="math-display" role="math">\[\hess(0)/2= \mathrm{diag}( \underbrace{-1,\ldots,-1}_{\lambda}, \underbrace{1,\ldots,1}_{n-\lambda})
 \tag{17}\]</div>
 
 <p>不妨假设本身的Hessian矩阵就为这样的对角阵。但在邻域内，虽然函数已经有了二次型形式，因系数<span class="math-inline" role="math">\(h_{ij}\)</span>依赖于<span class="math-inline" role="math">\(x\)</span>，展开后还存在高阶项。接下来我们试图找到一个非线性坐标变换<span class="math-inline" role="math">\(y^i=g^i(x^1,\ldots,x^n)\)</span>将这些高阶项消去。首先<span class="math-inline" role="math">\(y^1\)</span>开始，注意到非退化给出<span class="math-inline" role="math">\(h_{11}(0)\neq 0\)</span>，而连续性保证邻域内<span class="math-inline" role="math">\(h_{11}(x)\neq 0\)</span>且不变号，因此可以配分</p>
@@ -397,7 +397,7 @@ f(x) &amp;= h_{11}(x) (x^1)^2+2\sum_{j=2}^nh_{1j}x^1x^j+\sum_{i,j=2}^nh_{ij}x^ix
 <div class="math-display" role="math">\[f(y)=\epsilon_1 (y^1)^2+\sum_{i,j=2}^n\tilde{h}_{ij}(y)y^i y^j,\quad \epsilon_1=h_{11}(0)
 \tag{20}\]</div>
 
-<p>而剩余Hessian系数<span class="math-inline" role="math">\(\tilde{h}_{ij}(0)=h_{ij}(0),\,i,j\geq 2\)</span>构成的对角阵<span class="math-inline" role="math">\(\tilde{\hess}(0)= \mathrm{diag}( -1,\ldots,-1, 1,\ldots,1)\)</span>仍然非退化，因此这个过程可以继续进行下去，每一步进行的操作完全相同。利用归纳法即可证明最终得到的函数形式为</p>
+<p>而剩余Hessian系数<span class="math-inline" role="math">\(\tilde{h}_{ij}(0)=h_{ij}(0),\,i,j\geq 2\)</span>构成的对角阵<span class="math-inline" role="math">\(\tilde{\hess}(0)/2= \mathrm{diag}( -1,\ldots,-1, 1,\ldots,1)\)</span>仍然非退化，因此这个过程可以继续进行下去，每一步进行的操作完全相同。利用归纳法即可证明最终得到的函数形式为</p>
 
 <div class="math-display" role="math">\[f(y) = \sum_{i=1}^n\epsilon_i (y^i)^2,\quad \epsilon_i=h_{ii}(0)
 \tag{21}\]</div>
@@ -443,10 +443,10 @@ f(x) &amp;= h_{11}(x) (x^1)^2+2\sum_{j=2}^nh_{1j}x^1x^j+\sum_{i,j=2}^nh_{ij}x^ix
 </footer>
 
 <script src="/assets/javascript/bootstrap/bootstrap.bundle.min.js"></script>
-<script src="/assets/js/site.js?v=1796583353"></script>
+<script src="/assets/js/site.js?v=1796589517"></script>
 
 <div id="mermaid-config" hidden data-site="{&quot;theme&quot;:&quot;base&quot;}" data-page="null"></div>
-<script type="module" src="/assets/js/mermaid.js?v=1796583353"></script>
+<script type="module" src="/assets/js/mermaid.js?v=1796589517"></script>
 
 
 
