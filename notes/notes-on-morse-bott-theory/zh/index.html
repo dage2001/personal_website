@@ -31,7 +31,7 @@
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/jpswalsh/academicons@1/css/academicons.min.css">
 
   <!-- Styles -->
-  <link rel="stylesheet" href="/assets/main.css?v=1796589517">
+  <link rel="stylesheet" href="/assets/main.css?v=1796667355">
   <link rel="canonical" href="/notes/notes-on-morse-bott-theory/zh/">
   
     
@@ -40,7 +40,7 @@
       
     
   
-  <link rel="icon" href="/favicon.ico?v=1796589517" sizes="any">
+  <link rel="icon" href="/favicon.ico?v=1796667355" sizes="any">
   <link rel="alternate" type="application/rss+xml" title="Junda Wang" href="/feed.xml">
 
   <!-- Accent color from config -->
@@ -183,7 +183,7 @@ window.MathJax = {
     <header class="post-header">
     <h1 itemprop="name headline">【札记】Morse-Bott理论</h1>
     <p class="post-meta text-muted">
-      <time datetime="2026-12-06T00:00:00+00:00" itemprop="datePublished">Dec 6, 2026</time>
+      <time datetime="2026-12-07T00:00:00+00:00" itemprop="datePublished">Dec 7, 2026</time>
       
     </p>
     
@@ -352,6 +352,8 @@ m_0-m_1+m_2=2
 
 <p>当该矩阵非奇异时，称该临界点为<strong>非退化的（non-degenerate）</strong>。经典Morse理论的研究对象仅限于非退化的临界点，这意味着所有临界点均为孤立点集而不能形成连续流形。</p>
 
+<hr />
+<h3 id="12-morse引理非退化临界点的局部行为">1.2 Morse引理：非退化临界点的局部行为</h3>
 <p>对向量空间<span class="math-inline" role="math">\(V=T\man_p\)</span>上的双线性泛函<span class="math-inline" role="math">\(\hess\)</span>，可以定义</p>
 <ul>
   <li><strong>指标（index）：</strong> 使<span class="math-inline" role="math">\(\hess\)</span>为负定的<span class="math-inline" role="math">\(V\)</span>的最大子空间数；</li>
@@ -361,8 +363,8 @@ m_0-m_1+m_2=2
 
 <p>非退化临界点的零化数为0，合理猜测<span class="math-inline" role="math">\(f\)</span>在非退化临界点<span class="math-inline" role="math">\(p\)</span>处的局域行为仅由指标决定，这即是下面Morse引理的主要内容。与普通的Taylor展开公式相比，Morse引理的优点是通过坐标变换（局部微分同胚）将高阶余项吸收到二次型当中，从而使得展开公式在某个领域内精确成立。这是实际上是一种<strong>标准型思想</strong>，非常类似之前提到过的Poincaré-Dulac变换。</p>
 
-<aside class="callout callout-math" data-callout="math" aria-label="Morse引理">
-<div class="callout-title"><span class="callout-icon" aria-hidden="true"></span>Morse引理</div>
+<aside class="callout callout-math" data-callout="math" aria-label="(1.2.1) Morse引理">
+<div class="callout-title"><span class="callout-icon" aria-hidden="true"></span>(1.2.1) Morse引理</div>
 <div class="callout-content">
 <p>令<span class="math-inline" role="math">\(p\in \man\)</span>是<span class="math-inline" role="math">\(f\)</span>的一个非退化临界点，则<span class="math-inline" role="math">\(p\)</span>的一个邻域<span class="math-inline" role="math">\(U\)</span>中存在一个局部光滑坐标系<span class="math-inline" role="math">\((y^1,\ldots,y^n)\)</span>，使得对于所有的<span class="math-inline" role="math">\(i=1,\ldots,n\)</span>有<span class="math-inline" role="math">\(y^i(p)=0\)</span>，并且使得恒等式<span class="math-display math-display-flow" role="math">\[f=f(p)-\sum_{i=1}^{\lambda}(y^i)^2+\sum_{i=\lambda+1}^n (y^i)^2 \tag{15}\]</span>
 在<span class="math-inline" role="math">\(U\)</span>中恒成立，其中<span class="math-inline" role="math">\(\lambda\)</span>是<span class="math-inline" role="math">\(f\)</span>在<span class="math-inline" role="math">\(p\)</span>处的指标。</p>
@@ -402,6 +404,71 @@ f(x) &amp;= h_{11}(x) (x^1)^2+2\sum_{j=2}^nh_{1j}x^1x^j+\sum_{i,j=2}^nh_{ij}x^ix
 <div class="math-display" role="math">\[f(y) = \sum_{i=1}^n\epsilon_i (y^i)^2,\quad \epsilon_i=h_{ii}(0)
 \tag{21}\]</div>
 
+<hr />
+<h3 id="13-次水平集胞腔粘合局部结构如何影响全局拓扑">1.3 次水平集&amp;胞腔粘合：局部结构如何影响全局拓扑</h3>
+<p>上一节通过Morse引理建立了临界点附近的标准型结构。按照之前的直观类比，我们现在已经将地形分类为盆地、山峰和山脊，接下来应当观察海平面上升并淹没这些局部结构后，陆地和海洋的变化规律。这实际上是从<strong>局部结构</strong>重建<strong>全局拓扑</strong>的过程。</p>
+
+<p>首先定义<strong>次水平集</strong>，用来描述海平面上升后被淹没的部分。<span class="math-inline" role="math">\(f\)</span>仍然为流形<span class="math-inline" role="math">\(\man\)</span>上的实值函数，则次水平集可定义为</p>
+
+<div class="math-display" role="math">\[\man^a=f^{-1}(-\infty,a]=\{p\in\man:f(p)\leq a\}
+\tag{22}\]</div>
+
+<p>接下来我们分<strong>2种情况</strong>研究海平面上涨时次水平集的拓扑变化：</p>
+<h4 id="131-无临界点">1.3.1 无临界点</h4>
+<p>当海平面从<span class="math-inline" role="math">\(a\)</span>上涨到<span class="math-inline" role="math">\(b\)</span>时，若这个过程中没有任何临界点被淹没，对应的两个次水平集<span class="math-inline" role="math">\(\man^a\)</span>和<span class="math-inline" role="math">\(\man^b\)</span>应当在拓扑意义上等价。严格表述成定理则为</p>
+
+<aside class="callout callout-math" data-callout="math" aria-label="(1.3.1) 次水平集同伦等价">
+<div class="callout-title"><span class="callout-icon" aria-hidden="true"></span>(1.3.1) 次水平集同伦等价</div>
+<div class="callout-content">
+<p>设<span class="math-inline" role="math">\(a&lt;b\)</span>，若<span class="math-inline" role="math">\(f^{-1}[a,b]=\{p\in\man:a\leq f(p) \leq b\}\)</span>是紧集且不含<span class="math-inline" role="math">\(f\)</span>的临界点，则两个次水平集<strong>微分同胚（diffeomorphism）</strong>，即<span class="math-inline" role="math">\(\man^a\cong_\text{diff} \man^b\)</span>。更进一步，<span class="math-inline" role="math">\(M^a\)</span>是<span class="math-inline" role="math">\(M^b\)</span>的<strong>形变收缩（deformation retract）</strong>，使得包含映射<span class="math-inline" role="math">\(\man^a\rightarrow\man^b\)</span>是<strong>同伦等价（homotopy equivalence）</strong>。</p>
+</div>
+</aside>
+
+<p><strong>证明：</strong> 核心思想是将“海平面”<span class="math-inline" role="math">\(f=a\)</span>沿着法向一直推向<span class="math-inline" role="math">\(f=b\)</span>。我们不加证明地引入一个从局部向量场到全局映射的重要引理（证明见<em>Morse Theory</em>, Milnor, 1968）：</p>
+
+<aside class="callout callout-math" data-callout="math" aria-label="(1.3.2) 微分同胚群生成引理">
+<div class="callout-title"><span class="callout-icon" aria-hidden="true"></span>(1.3.2) 微分同胚群生成引理</div>
+<div class="callout-content">
+<p>对于单参微分同胚<span class="math-inline" role="math">\(\varphi_t:\mathbb{R}\times \man\rightarrow \man\)</span>，可以定义一个向量场为生成元，即<span class="math-inline" role="math">\(X_p = \frac{\dif}{\dif t}\varphi_t(p)\)</span>。反之，当一个光滑向量场<span class="math-inline" role="math">\(X\)</span>在紧集<span class="math-inline" role="math">\(K\subset \man\)</span>之外为零时，<span class="math-inline" role="math">\(X\)</span>唯一生成<span class="math-inline" role="math">\(\man\)</span>上的一个单参微分同胚群<span class="math-inline" role="math">\(\varphi\)</span>，可求解带初条件<span class="math-inline" role="math">\(\varphi_0(p)=p\)</span>的微分方程来获得。</p>
+</div>
+</aside>
+
+<p>对于原命题可以构造归一化梯度向量场</p>
+
+<div class="math-display" role="math">\[X=-\frac{\mathrm{grad}\, f}{||\mathrm{grad}\, f||^2}\eta(p)
+\tag{23}\]</div>
+
+<p>其中<span class="math-inline" role="math">\(\eta(p)\)</span>为<strong>隆起函数（bump function）</strong>，仅在<span class="math-inline" role="math">\(f^{-1}[a,b]\)</span>这一紧致集上为1，而其紧致领域以外为0。由此可知该向量场满足上述引理的要求，因而可以用其生成一个单参微分同胚群<span class="math-inline" role="math">\(\varphi_t\)</span>，满足</p>
+
+<div class="math-display" role="math">\[\frac{\dif}{\dif t}f(\varphi_t(p))=\dif f(X)=1 \Rightarrow f(\varphi_t(p))=f(p)+t,\quad p\in f^{-1}[a,b]
+\tag{24}\]</div>
+
+<p>代入<span class="math-inline" role="math">\(p\in \man^a,\,t=b-a\)</span>则可得<span class="math-inline" role="math">\(\varphi_{b-a}(p)\in \man^b\)</span>，即<span class="math-inline" role="math">\(\man^a\cong_\text{diff} \man^b\)</span>。还可诱导出另一单参映射族<span class="math-inline" role="math">\(r_t:[0,1]\times\man^b\rightarrow \man^b\)</span>满足</p>
+
+<div class="math-display" role="math">\[r_t(p)=\begin{cases}
+p,&amp;f(p)\in(-\infty,a]\\
+\varphi_{t(a-f(p))}(p), &amp;f(p)\in(a,b]
+\end{cases}
+\tag{25}\]</div>
+
+<p>其让<span class="math-inline" role="math">\(f^{-1}(a,b]\)</span>的点在<span class="math-inline" role="math">\(t=1\)</span>流回<span class="math-inline" role="math">\(\man^a\)</span>。因此，<span class="math-inline" role="math">\(\man^a\)</span>是<span class="math-inline" role="math">\(\man^b\)</span>的一个收缩核，而对应的包含映射是同伦等价。</p>
+
+<h4 id="132-临界点附近">1.3.2 临界点附近</h4>
+<p>我们已经知道仅当海平面淹没临界点时，次水平集的拓扑才会发生变化，因此接下来讨论紧集<span class="math-inline" role="math">\(f^{-1}[c-\varepsilon,c+\varepsilon]\)</span>中有且只有一个非退化临界点的简单情形。给出定理之前，先回顾一些拓扑的基础概念：</p>
+<ul>
+  <li><strong><span class="math-inline" role="math">\(\lambda\)</span>维闭胞腔（cell）：</strong> 任意与欧式闭圆盘<span class="math-inline" role="math">\(D^\lambda=\{x\in \mathbb{R}^\lambda:||x||\leq 1\}\)</span>同胚的拓扑空间；</li>
+  <li><strong>边界（boundary）：</strong> 拓扑空间闭包中不属于其内部的所有点的集合，如<span class="math-inline" role="math">\(\partial D^\lambda=S^{\lambda-1}\)</span>；</li>
+  <li><strong>粘合（attachment）：</strong> 连续映射<span class="math-inline" role="math">\(\varphi:\partial D^\lambda\rightarrow X\)</span>将闭圆盘边界的每一个点映射到拓扑空间<span class="math-inline" role="math">\(X\)</span>中，记为<span class="math-inline" role="math">\(\cup_\varphi\)</span>或简记为<span class="math-inline" role="math">\(\cup\)</span>，其实际上用映射定义的等价关系构造了一个商空间<span class="math-inline" role="math">\(X\cup_\varphi D^\lambda = X \sqcup D^\lambda / \{u\sim\varphi(u)\}\)</span>；</li>
+</ul>
+
+<aside class="callout callout-math" data-callout="math" aria-label="(1.3.3) 胞腔粘合定理">
+<div class="callout-title"><span class="callout-icon" aria-hidden="true"></span>(1.3.3) 胞腔粘合定理</div>
+<div class="callout-content">
+<p>设<span class="math-inline" role="math">\(p\)</span>是<span class="math-inline" role="math">\(f\)</span>的一个指标为<span class="math-inline" role="math">\(\lambda\)</span>的非退化临界点，设<span class="math-inline" role="math">\(f(p)=c\)</span>。对于一些<span class="math-inline" role="math">\(\varepsilon&gt;0\)</span>，集合<span class="math-inline" role="math">\(f^{-1}[c-\varepsilon,c+\varepsilon]\)</span>是紧致的，并且其中仅包含点<span class="math-inline" role="math">\(p\)</span>一个临界点。则对于足够小的<span class="math-inline" role="math">\(\varepsilon\)</span>，次水平集<span class="math-inline" role="math">\(\man^{c+\varepsilon}\)</span>与<span class="math-inline" role="math">\(\man^{c-\varepsilon}\)</span>粘合一个<span class="math-inline" role="math">\(\lambda\)</span>维胞腔<span class="math-inline" role="math">\(e^\lambda\)</span>后<strong>同伦等价</strong>，即<span class="math-inline" role="math">\(\man^{c+\varepsilon}\cong\man^{c-\varepsilon}\cup e^\lambda\)</span>。</p>
+</div>
+</aside>
+
+<p><strong>证明：</strong></p>
 
     </div>
   </article>
@@ -443,10 +510,10 @@ f(x) &amp;= h_{11}(x) (x^1)^2+2\sum_{j=2}^nh_{1j}x^1x^j+\sum_{i,j=2}^nh_{ij}x^ix
 </footer>
 
 <script src="/assets/javascript/bootstrap/bootstrap.bundle.min.js"></script>
-<script src="/assets/js/site.js?v=1796589517"></script>
+<script src="/assets/js/site.js?v=1796667355"></script>
 
 <div id="mermaid-config" hidden data-site="{&quot;theme&quot;:&quot;base&quot;}" data-page="null"></div>
-<script type="module" src="/assets/js/mermaid.js?v=1796589517"></script>
+<script type="module" src="/assets/js/mermaid.js?v=1796667355"></script>
 
 
 
