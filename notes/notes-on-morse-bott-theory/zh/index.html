@@ -31,7 +31,7 @@
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/jpswalsh/academicons@1/css/academicons.min.css">
 
   <!-- Styles -->
-  <link rel="stylesheet" href="/assets/main.css?v=1796744400">
+  <link rel="stylesheet" href="/assets/main.css?v=1796748410">
   <link rel="canonical" href="https://jordan-wang.win/notes/notes-on-morse-bott-theory/zh/">
   
     
@@ -40,7 +40,7 @@
       
     
   
-  <link rel="icon" href="/favicon.ico?v=1796744400" sizes="any">
+  <link rel="icon" href="/favicon.ico?v=1796748410" sizes="any">
   <link rel="alternate" type="application/rss+xml" title="Junda Wang" href="https://jordan-wang.win/feed.xml">
 
   <!-- Accent color from config -->
@@ -447,7 +447,7 @@ p,&amp;f(p)\in(-\infty,a]\\
 <aside class="callout callout-math" data-callout="math" aria-label="(1.3.3) 胞腔粘合定理">
 <div class="callout-title"><span class="callout-icon" aria-hidden="true"></span>(1.3.3) 胞腔粘合定理</div>
 <div class="callout-content">
-<p>设<span class="math-inline" role="math">\(p\)</span>是<span class="math-inline" role="math">\(f\)</span>的一个指标为<span class="math-inline" role="math">\(\lambda\)</span>的非退化临界点，设<span class="math-inline" role="math">\(f(p)=c\)</span>。对于一些<span class="math-inline" role="math">\(\varepsilon&gt;0\)</span>，集合<span class="math-inline" role="math">\(f^{-1}[c-\varepsilon,c+\varepsilon]\)</span>是紧致的，并且其中仅包含点<span class="math-inline" role="math">\(p\)</span>一个临界点。则对于足够小的<span class="math-inline" role="math">\(\varepsilon\)</span>，次水平集<span class="math-inline" role="math">\(\man^{c+\varepsilon}\)</span>与<span class="math-inline" role="math">\(\man^{c-\varepsilon}\)</span>粘合一个<span class="math-inline" role="math">\(\lambda\)</span>维胞腔<span class="math-inline" role="math">\(e^\lambda\)</span>后<strong>同伦等价</strong>，即<span class="math-inline" role="math">\(\man^{c+\varepsilon}\cong\man^{c-\varepsilon}\cup e^\lambda\)</span>。</p>
+<p>设<span class="math-inline" role="math">\(p\)</span>是<span class="math-inline" role="math">\(f\)</span>的一个指标为<span class="math-inline" role="math">\(\lambda\)</span>的非退化临界点，设<span class="math-inline" role="math">\(f(p)=c\)</span>。对于一些<span class="math-inline" role="math">\(\varepsilon&gt;0\)</span>，集合<span class="math-inline" role="math">\(f^{-1}[c-\varepsilon,c+\varepsilon]\)</span>是紧致的，并且其中仅包含点<span class="math-inline" role="math">\(p\)</span>一个临界点。则对于足够小的<span class="math-inline" role="math">\(\varepsilon\)</span>，次水平集<span class="math-inline" role="math">\(\man^{c+\varepsilon}\)</span>与<span class="math-inline" role="math">\(\man^{c-\varepsilon}\)</span>粘合一个<span class="math-inline" role="math">\(\lambda\)</span>维胞腔<span class="math-inline" role="math">\(e^\lambda\)</span>后<strong>同伦等价</strong>，即<span class="math-inline" role="math">\(\man^{c+\varepsilon}\simeq\man^{c-\varepsilon}\cup e^\lambda\)</span>。</p>
 </div>
 </aside>
 
@@ -466,7 +466,7 @@ p,&amp;f(p)\in(-\infty,a]\\
 <div class="math-display" role="math">\[e^\lambda\equiv \{(u,v):\xi\leq \varepsilon,\eta=0\}
 \tag{28}\]</div>
 
-<p>因为其边界<span class="math-inline" role="math">\(\partial e^\lambda=\{(u,v):\xi =\varepsilon,\eta=0\}\subset \man^{c-\varepsilon}\)</span>，因此与下水平集的粘合是自然的。从几何直观上看，此时的拓扑等价是显而易见的。但由于临界点<span class="math-inline" role="math">\(p\)</span>的存在，我们无法严格地用定理(1.3.1)收缩上次水平集。一种变通方案是构造满足如下条件的辅助函数，并通过其定义的次水平集完成收缩：</p>
+<p>因为其边界<span class="math-inline" role="math">\(\partial e^\lambda=\{(u,v):\xi =\varepsilon,\eta=0\}\subset \man^{c-\varepsilon}\)</span>，因此与下水平集的粘合是自然的。从几何直观上看，此时的拓扑等价是显而易见的（如图），无非是红色和蓝色区域的关系。但由于临界点<span class="math-inline" role="math">\(p\)</span>的存在，我们无法严格地用定理(1.3.1)收缩上次水平集。一种变通方案是构造满足如下条件的辅助函数，并通过其定义的次水平集完成收缩：</p>
 <ul>
   <li><strong>有相同的上次水平集：</strong> <span class="math-inline" role="math">\(\man^{c+\varepsilon}_F=\man^{c+\varepsilon}_f\)</span></li>
   <li><strong>区间内无临界点：</strong> <span class="math-inline" role="math">\(\forall q\in F^{-1}[c-\varepsilon,c+\varepsilon]\)</span>都有<span class="math-inline" role="math">\(\dif F_q\neq 0\)</span>，且<span class="math-inline" role="math">\(F(p)&lt;c-\varepsilon\)</span>；</li>
@@ -495,7 +495,18 @@ p,&amp;f(p)\in(-\infty,a]\\
   <li>区域<span class="math-inline" role="math">\(\xi\geq \eta+\varepsilon\)</span>：本就位于次水平集内部，保持不变，收缩系数<span class="math-inline" role="math">\(\alpha=1\)</span>。</li>
 </ul>
 
-<p>合并两次收缩，则证明原始命题成立<span class="math-inline" role="math">\(\man^{c+\varepsilon}\cong\man^{c-\varepsilon}\cup e^\lambda\)</span>。</p>
+<p>合并两次收缩，则证明原始命题成立<span class="math-inline" role="math">\(\man^{c+\varepsilon}\simeq\man^{c-\varepsilon}\cup e^\lambda\)</span>。事实上，因为非退化临界点孤立，这个结论对<span class="math-inline" role="math">\(f^{-1}(c)\)</span>中存在多个非退化临界点的情况同样成立，即<span class="math-inline" role="math">\(\man^{c+\varepsilon}\simeq\man^{c-\varepsilon}\cup \left(\bigsqcup_{k}e^{\lambda_k}\right)\)</span>。</p>
+
+<hr />
+<h3 id="14-流形的cw复形">1.4 流形的CW复形</h3>
+<p>我们现在已经清楚，淹没一个指标为<span class="math-inline" role="math">\(\lambda\)</span>的非退化临界点则需要往次水平集上粘一个<span class="math-inline" role="math">\(\lambda\)</span>维的胞腔，这很像<strong>CW复形（Closure-finite Weak-topology complex）</strong> 的构造方法。先回顾一下CW复形是如何构造的：</p>
+<ol>
+  <li>首先从一系列离散点出发，这称为0维<strong>骨架（skeleton）</strong>，即<span class="math-inline" role="math">\(X^{(0)}=\bigsqcup_{\alpha}D_\alpha^0\)</span>；</li>
+  <li>随后逐步将<span class="math-inline" role="math">\(k\)</span>维胞腔<span class="math-inline" role="math">\(D^k_\alpha\)</span>粘到已有的<span class="math-inline" role="math">\(k-1\)</span>维骨架上，即<span class="math-inline" role="math">\(\varphi_\alpha^k:\partial D_\alpha^k \longrightarrow X^{(k-1)}\)</span>，获得<span class="math-inline" role="math">\(k\)</span>维骨架<span class="math-inline" role="math">\(X^{(k)}=X^{(k-1)}\cup_{\{\varphi_\alpha^k\}}\left(\bigsqcup_\alpha D^k_\alpha\right)\)</span>。该过程中总是先粘合低维胞腔，然后再粘高维包腔；</li>
+  <li>重复这一过程获得嵌套空间<span class="math-inline" role="math">\(X^{(0)}\subseteq X^{(1)} \subseteq X^{(2)}\subseteq\cdots\)</span>，而最终的CW复形<span class="math-inline" role="math">\(X=\bigcup_{k=0}^\infty X^{(k)}\)</span>具有弱拓扑。</li>
+</ol>
+
+<p>可以注意到，我们先前构造次水平集和CW复形还存在一个显著差异，即胞腔并不一定总是按从低维到高维的顺序粘接的，因此还不能说次水平集构造的流形<span class="math-inline" role="math">\(\man\)</span>一定是CW复形——实际上也不是，虽然同伦意义等价却有可能不同胚。</p>
 
     </div>
   </article>
@@ -537,10 +548,10 @@ p,&amp;f(p)\in(-\infty,a]\\
 </footer>
 
 <script src="/assets/javascript/bootstrap/bootstrap.bundle.min.js"></script>
-<script src="/assets/js/site.js?v=1796744400"></script>
+<script src="/assets/js/site.js?v=1796748410"></script>
 
 <div id="mermaid-config" hidden data-site="{&quot;theme&quot;:&quot;base&quot;}" data-page="null"></div>
-<script type="module" src="/assets/js/mermaid.js?v=1796744400"></script>
+<script type="module" src="/assets/js/mermaid.js?v=1796748410"></script>
 
 
 
