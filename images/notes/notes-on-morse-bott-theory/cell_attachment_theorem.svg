@@ -1,0 +1,380 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg id="Layer_2" data-name="Layer 2" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 155.56 152.05">
+  <defs>
+    <style>
+      .cls-1, .cls-2, .cls-3, .cls-4, .cls-5, .cls-6, .cls-7, .cls-8, .cls-9, .cls-10 {
+        stroke-miterlimit: 10;
+      }
+
+      .cls-1, .cls-2, .cls-3, .cls-4, .cls-5, .cls-7, .cls-8, .cls-9, .cls-10 {
+        fill: none;
+      }
+
+      .cls-1, .cls-2, .cls-7 {
+        stroke-width: .25px;
+      }
+
+      .cls-1, .cls-6, .cls-9 {
+        stroke: #3973ae;
+      }
+
+      .cls-11, .cls-12 {
+        fill: #519370;
+      }
+
+      .cls-13 {
+        fill: #c4dbec;
+      }
+
+      .cls-13, .cls-14, .cls-15 {
+        opacity: .7;
+      }
+
+      .cls-2, .cls-7 {
+        stroke: #8dc63f;
+      }
+
+      .cls-3, .cls-10 {
+        stroke: #519370;
+      }
+
+      .cls-14 {
+        fill: #f9c5be;
+      }
+
+      .cls-4 {
+        stroke: #58595b;
+      }
+
+      .cls-4, .cls-6, .cls-8, .cls-10 {
+        stroke-width: .5px;
+      }
+
+      .cls-5 {
+        stroke: #bd4c50;
+      }
+
+      .cls-15 {
+        fill: #cee4d5;
+      }
+
+      .cls-6, .cls-16 {
+        fill: #3973ae;
+      }
+
+      .cls-12, .cls-17 {
+        font-family: ArialMT, Arial;
+        font-size: 3px;
+      }
+
+      .cls-18 {
+        fill: #6d6e71;
+      }
+
+      .cls-7 {
+        stroke-dasharray: .98 .98;
+      }
+
+      .cls-8 {
+        stroke: #808285;
+        stroke-dasharray: 1 1;
+      }
+
+      .cls-19 {
+        fill: #58595b;
+      }
+
+      .cls-20 {
+        fill: #bd4c50;
+      }
+
+      .cls-17 {
+        fill: #8dc63f;
+      }
+    </style>
+  </defs>
+  <g id="Layer_1-2" data-name="Layer 1">
+    <g>
+      <g>
+        <line class="cls-4" y1="79.03" x2="151.48" y2="79.03"/>
+        <path class="cls-19" d="M150.58,79.03l-1.1-1.8.06-.04,2.94,1.17c1.02.23,2.05.45,3.07.68-1.02.23-2.05.45-3.07.68l-2.94,1.17-.06-.03,1.1-1.81Z"/>
+      </g>
+      <g>
+        <line class="cls-4" x1="75.99" y1="152.05" x2="75.99" y2="5.23"/>
+        <path class="cls-19" d="M75.99,6.13l-1.8,1.1-.04-.06,1.17-2.94c.23-1.02.45-2.05.68-3.07.23,1.02.45,2.05.68,3.07l1.17,2.94-.03.06-1.81-1.1Z"/>
+      </g>
+      <path class="cls-14" d="M141.26,7.99c-13.58,20.83-38.37,44.11-66.4,43.98-27.83-.14-50.46-23.15-64.14-43.98v141.92c13.68-20.83,36.32-43.84,64.14-43.98,28.03-.14,52.82,23.15,66.4,43.98V7.99Z"/>
+      <path class="cls-15" d="M113.78,57.03c-7.89,6.47-22.34,12.81-38.62,12.77-16.16-.04-28.97-6.47-36.92-12.94v44.2c7.95-6.47,20.76-12.9,36.92-12.94,16.28-.04,30.73,6.3,38.62,12.77v-43.85Z"/>
+      <g>
+        <g>
+          <g>
+            <line class="cls-2" x1="43.39" y1="61.3" x2="42.93" y2="61.92"/>
+            <line class="cls-2" x1="44.46" y1="61.43" x2="43.38" y2="62.9"/>
+            <line class="cls-2" x1="45.33" y1="61.59" x2="43.8" y2="63.69"/>
+            <line class="cls-2" x1="47" y1="62.81" x2="44.91" y2="65.68"/>
+            <line class="cls-2" x1="48.05" y1="63.25" x2="45.46" y2="66.79"/>
+            <line class="cls-2" x1="48.94" y1="63.71" x2="45.93" y2="67.83"/>
+            <line class="cls-2" x1="49.18" y1="65.59" x2="46.54" y2="69.2"/>
+            <line class="cls-2" x1="49.18" y1="67.83" x2="47.17" y2="70.56"/>
+            <line class="cls-2" x1="49.18" y1="69.54" x2="47.5" y2="71.84"/>
+            <line class="cls-2" x1="49.05" y1="72.11" x2="48.05" y2="73.48"/>
+            <line class="cls-2" x1="49.18" y1="73.61" x2="48.18" y2="74.98"/>
+            <line class="cls-2" x1="49.22" y1="75.31" x2="48.14" y2="76.78"/>
+          </g>
+          <g>
+            <line class="cls-2" x1="43.24" y1="96.69" x2="42.78" y2="96.06"/>
+            <line class="cls-2" x1="44.31" y1="96.55" x2="43.23" y2="95.08"/>
+            <line class="cls-2" x1="45.18" y1="96.39" x2="43.65" y2="94.3"/>
+            <line class="cls-2" x1="46.86" y1="95.17" x2="44.76" y2="92.31"/>
+            <line class="cls-2" x1="47.9" y1="94.73" x2="45.31" y2="91.19"/>
+            <line class="cls-2" x1="48.79" y1="94.28" x2="45.78" y2="90.16"/>
+            <line class="cls-2" x1="49.03" y1="92.4" x2="46.39" y2="88.79"/>
+            <line class="cls-2" x1="49.03" y1="90.16" x2="47.03" y2="87.42"/>
+            <line class="cls-2" x1="49.03" y1="88.44" x2="47.35" y2="86.15"/>
+            <line class="cls-2" x1="48.9" y1="85.87" x2="47.9" y2="84.5"/>
+            <line class="cls-2" x1="49.03" y1="84.37" x2="48.03" y2="83.01"/>
+            <line class="cls-2" x1="49.07" y1="82.67" x2="47.99" y2="81.2"/>
+          </g>
+          <g>
+            <line class="cls-2" x1="108.77" y1="61.42" x2="109.23" y2="62.05"/>
+            <line class="cls-2" x1="107.7" y1="61.56" x2="108.78" y2="63.03"/>
+            <line class="cls-2" x1="106.83" y1="61.72" x2="108.36" y2="63.81"/>
+            <line class="cls-2" x1="105.16" y1="62.94" x2="107.25" y2="65.8"/>
+            <line class="cls-2" x1="104.11" y1="63.38" x2="106.7" y2="66.92"/>
+            <line class="cls-2" x1="103.22" y1="63.83" x2="106.23" y2="67.95"/>
+            <line class="cls-2" x1="102.98" y1="65.72" x2="105.62" y2="69.32"/>
+            <line class="cls-2" x1="102.98" y1="67.95" x2="104.98" y2="70.69"/>
+            <line class="cls-2" x1="102.98" y1="69.67" x2="104.66" y2="71.96"/>
+            <line class="cls-2" x1="103.11" y1="72.24" x2="104.11" y2="73.61"/>
+            <line class="cls-2" x1="102.98" y1="73.74" x2="103.98" y2="75.11"/>
+            <line class="cls-2" x1="102.94" y1="75.44" x2="104.02" y2="76.91"/>
+          </g>
+          <g>
+            <line class="cls-2" x1="108.92" y1="96.81" x2="109.38" y2="96.19"/>
+            <line class="cls-2" x1="107.85" y1="96.68" x2="108.93" y2="95.21"/>
+            <line class="cls-2" x1="106.98" y1="96.52" x2="108.51" y2="94.42"/>
+            <line class="cls-2" x1="105.3" y1="95.3" x2="107.4" y2="92.43"/>
+            <line class="cls-2" x1="104.26" y1="94.86" x2="106.85" y2="91.32"/>
+            <line class="cls-2" x1="103.37" y1="94.4" x2="106.38" y2="90.28"/>
+            <line class="cls-2" x1="103.13" y1="92.52" x2="105.77" y2="88.92"/>
+            <line class="cls-2" x1="103.13" y1="90.28" x2="105.13" y2="87.55"/>
+            <line class="cls-2" x1="103.13" y1="88.57" x2="104.81" y2="86.28"/>
+            <line class="cls-2" x1="103.26" y1="86" x2="104.26" y2="84.63"/>
+            <line class="cls-2" x1="103.13" y1="84.5" x2="104.13" y2="83.13"/>
+            <line class="cls-2" x1="103.09" y1="82.8" x2="104.17" y2="81.33"/>
+          </g>
+        </g>
+        <line class="cls-2" x1="46.11" y1="62.16" x2="44.33" y2="64.6"/>
+        <line class="cls-2" x1="44.29" y1="93.43" x2="46.08" y2="95.87"/>
+        <line class="cls-2" x1="105.94" y1="62.38" x2="107.72" y2="64.82"/>
+        <line class="cls-2" x1="107.87" y1="93.43" x2="106.08" y2="95.87"/>
+      </g>
+      <g>
+        <line class="cls-2" x1="49.18" y1="63.4" x2="49.18" y2="63.9"/>
+        <line class="cls-7" x1="49.18" y1="64.87" x2="49.18" y2="93.66"/>
+        <line class="cls-2" x1="49.18" y1="94.15" x2="49.18" y2="94.65"/>
+      </g>
+      <g>
+        <line class="cls-2" x1="102.8" y1="63.6" x2="102.8" y2="64.1"/>
+        <line class="cls-7" x1="102.8" y1="65.07" x2="102.8" y2="93.86"/>
+        <line class="cls-2" x1="102.8" y1="94.35" x2="102.8" y2="94.85"/>
+      </g>
+      <path class="cls-3" d="M113.78,57.1c-7.89,6.47-22.34,12.81-38.62,12.77-16.16-.04-28.97-6.47-36.92-12.94"/>
+      <path class="cls-13" d="M10.72,121.13c17.74-8.77,37.57-24.79,37.46-42.9-.12-17.98-19.72-32.6-37.46-41.44"/>
+      <path class="cls-3" d="M113.78,100.95c-7.89-6.47-22.34-12.81-38.62-12.77-16.16.04-28.97,6.47-36.92,12.94"/>
+      <path class="cls-9" d="M10.72,121.13c17.74-8.77,37.57-24.79,37.46-42.9-.12-17.98-19.72-32.6-37.46-41.44"/>
+      <path class="cls-5" d="M141.26,149.92c-13.58-20.83-38.37-44.11-66.4-43.98-27.83.14-50.46,23.15-64.14,43.98"/>
+      <path class="cls-5" d="M141.26,7.99c-13.58,20.83-38.37,44.11-66.4,43.98-27.83-.14-50.46-23.15-64.14-43.98"/>
+      <path class="cls-13" d="M141.26,121.13c-17.74-8.77-37.57-24.79-37.46-42.9.12-17.98,19.72-32.6,37.46-41.44"/>
+      <path class="cls-9" d="M141.26,121.13c-17.74-8.77-37.57-24.79-37.46-42.9.12-17.98,19.72-32.6,37.46-41.44"/>
+      <line class="cls-9" x1="48.18" y1="79.22" x2="103.8" y2="79.22"/>
+      <ellipse class="cls-8" cx="75.99" cy="78.95" rx="65.27" ry="26.99"/>
+      <g>
+        <g>
+          <line class="cls-10" x1="53.89" y1="68.21" x2="53.89" y2="75.21"/>
+          <path class="cls-11" d="M53.89,74.76l.9-.55.02.03-.58,1.47c-.11.51-.23,1.02-.34,1.54-.11-.51-.23-1.02-.34-1.54l-.58-1.47.02-.03.91.55Z"/>
+        </g>
+        <g>
+          <line class="cls-10" x1="98.09" y1="68.21" x2="98.09" y2="75.21"/>
+          <path class="cls-11" d="M98.09,74.76l.9-.55.02.03-.58,1.47c-.11.51-.23,1.02-.34,1.54-.11-.51-.23-1.02-.34-1.54l-.58-1.47.02-.03.91.55Z"/>
+        </g>
+        <g>
+          <line class="cls-10" x1="62.73" y1="71.35" x2="62.73" y2="75.21"/>
+          <path class="cls-11" d="M62.73,74.76l.9-.55.02.03-.58,1.47c-.11.51-.23,1.02-.34,1.54-.11-.51-.23-1.02-.34-1.54l-.58-1.47.02-.03.91.55Z"/>
+        </g>
+        <g>
+          <line class="cls-10" x1="89.25" y1="71.35" x2="89.25" y2="75.21"/>
+          <path class="cls-11" d="M89.25,74.76l.9-.55.02.03-.58,1.47c-.11.51-.23,1.02-.34,1.54-.11-.51-.23-1.02-.34-1.54l-.58-1.47.02-.03.91.55Z"/>
+        </g>
+        <g>
+          <line class="cls-10" x1="71.57" y1="72.51" x2="71.57" y2="75.21"/>
+          <path class="cls-11" d="M71.57,74.76l.9-.55.02.03-.58,1.47c-.11.51-.23,1.02-.34,1.54-.11-.51-.23-1.02-.34-1.54l-.58-1.47.02-.03.91.55Z"/>
+        </g>
+        <g>
+          <line class="cls-10" x1="80.41" y1="72.51" x2="80.41" y2="75.21"/>
+          <path class="cls-11" d="M80.41,74.76l.9-.55.02.03-.58,1.47c-.11.51-.23,1.02-.34,1.54-.11-.51-.23-1.02-.34-1.54l-.58-1.47.02-.03.91.55Z"/>
+        </g>
+      </g>
+      <g>
+        <g>
+          <line class="cls-10" x1="53.91" y1="90.23" x2="53.91" y2="83.24"/>
+          <path class="cls-11" d="M53.91,83.69l-.9.55-.02-.03.58-1.47c.11-.51.23-1.02.34-1.54.11.51.23,1.02.34,1.54l.58,1.47-.02.03-.91-.55Z"/>
+        </g>
+        <g>
+          <line class="cls-10" x1="98.11" y1="90.23" x2="98.11" y2="83.24"/>
+          <path class="cls-11" d="M98.11,83.69l-.9.55-.02-.03.58-1.47c.11-.51.23-1.02.34-1.54.11.51.23,1.02.34,1.54l.58,1.47-.02.03-.91-.55Z"/>
+        </g>
+        <g>
+          <line class="cls-10" x1="62.75" y1="87.1" x2="62.75" y2="83.24"/>
+          <path class="cls-11" d="M62.75,83.69l-.9.55-.02-.03.58-1.47c.11-.51.23-1.02.34-1.54.11.51.23,1.02.34,1.54l.58,1.47-.02.03-.91-.55Z"/>
+        </g>
+        <g>
+          <line class="cls-10" x1="89.27" y1="87.1" x2="89.27" y2="83.24"/>
+          <path class="cls-11" d="M89.27,83.69l-.9.55-.02-.03.58-1.47c.11-.51.23-1.02.34-1.54.11.51.23,1.02.34,1.54l.58,1.47-.02.03-.91-.55Z"/>
+        </g>
+        <g>
+          <line class="cls-10" x1="71.59" y1="85.93" x2="71.59" y2="83.24"/>
+          <path class="cls-11" d="M71.59,83.69l-.9.55-.02-.03.58-1.47c.11-.51.23-1.02.34-1.54.11.51.23,1.02.34,1.54l.58,1.47-.02.03-.91-.55Z"/>
+        </g>
+        <g>
+          <line class="cls-10" x1="80.43" y1="85.93" x2="80.43" y2="83.24"/>
+          <path class="cls-11" d="M80.43,83.69l-.9.55-.02-.03.58-1.47c.11-.51.23-1.02.34-1.54.11.51.23,1.02.34,1.54l.58,1.47-.02.03-.91-.55Z"/>
+        </g>
+      </g>
+      <g data-latex="\mathcal{M}^{c+\varepsilon}" data-mml-node="math">
+        <g data-latex="\mathcal{M}^{c+\varepsilon}" data-mml-node="msup" data-semantic-annotation="depth:1" data-semantic-attributes="latex:\mathcal{M}^{c+\varepsilon}" data-semantic-braille="⠈⠰⠠⠍⠘⠉⠬⠨⠑" data-semantic-children="0,4" data-semantic-id="5" data-semantic-role="latinletter" data-semantic-speech="&lt;mark name=&quot;0&quot;/&gt; script &lt;prosody pitch=&quot;+30%&quot;&gt; &lt;mark name=&quot;0&quot;/&gt; &lt;say-as interpret-as=&quot;character&quot;&gt;M&lt;/say-as&gt; &lt;/prosody&gt; &lt;break time=&quot;250ms&quot;/&gt; &lt;mark name=&quot;4&quot;/&gt; raised to the &lt;mark name=&quot;1&quot;/&gt; &lt;say-as interpret-as=&quot;character&quot;&gt;c&lt;/say-as&gt; &lt;mark name=&quot;2&quot;/&gt; plus &lt;mark name=&quot;3&quot;/&gt; epsilon &lt;mark name=&quot;5&quot; kind=&quot;LAST&quot;/&gt; power" data-semantic-speech-none="script M raised to the c plus epsilon power" data-semantic-summary="&lt;mark name=&quot;5&quot;/&gt; power" data-semantic-summary-none="power" data-semantic-type="superscript" data-speech-node="true">
+          <g data-latex="\mathcal{M}" data-mjx-texclass="ORD" data-mml-node="TeXAtom">
+            <g data-latex="M" data-mml-node="mi" data-semantic-annotation="clearspeak:simple;nemeth:number;depth:2" data-semantic-attributes="latex:\mathcal{M};texclass:ORD" data-semantic-braille="⠈⠰⠠⠍" data-semantic-font="script" data-semantic-id="0" data-semantic-parent="5" data-semantic-prefix="&lt;mark name=&quot;0&quot;/&gt; Base" data-semantic-prefix-none="Base" data-semantic-role="latinletter" data-semantic-speech="&lt;mark name=&quot;0&quot;/&gt; script &lt;prosody pitch=&quot;+30%&quot;&gt; &lt;mark name=&quot;0&quot;/&gt; &lt;say-as interpret-as=&quot;character&quot;&gt;M&lt;/say-as&gt; &lt;/prosody&gt;" data-semantic-speech-none="script M" data-semantic-summary="&lt;mark name=&quot;0&quot;/&gt; identifier" data-semantic-summary-none="identifier" data-semantic-type="identifier" data-speech-node="true">
+              <path class="cls-20" d="M123.43,35.47c0,.27.27.42.51.42.5,0,.95-.37,1.33-1.12.21-.42.37-.87.5-1.36l.39-1.52c.2.29.33.76.37,1.42.01.19.02.39.02.61,0,.53-.05,1.17-.14,1.9l.08.07.4-.26c.67-1.76,1.48-3.03,2.41-3.81-.05.18-.11.42-.18.72l-.62,2.56c-.06.53.1.8.5.8.37,0,.89-.49,1.12-.74l-.14-.15c-.1.12-.23.25-.37.37-.11.09-.22.13-.31.13-.21,0-.23-.26-.21-.51.02-.3.09-.67.2-1.1l.57-2.27c.04-.18.18-.43.4-.43.08,0,.13.06.13.16,0,.01.03.06.06.12.02.03.08.04.16.04.18,0,.35-.13.4-.3.06-.21-.18-.35-.38-.35-.35,0-.74.18-1.2.54-.86.67-1.79,1.96-2.33,3.04.02-.59,0-1.15-.08-1.68-.1-.7-.28-1.22-.53-1.56h-.02c-.17-.23-.41-.35-.71-.35-.27,0-.53.1-.79.3-.18.15-.37.46-.57.92h.21c.22-.52.51-.79.86-.79.21,0,.35.08.46.26l-.57,2.29c-.08.35-.19.64-.31.87-.25.47-.49.71-.74.71-.12,0-.2-.06-.22-.18-.04-.13-.12-.2-.24-.2-.21,0-.4.2-.4.4Z" data-c="4D"/>
+            </g>
+          </g>
+          <g data-latex="{c+\varepsilon}" data-mjx-texclass="ORD" data-mml-node="TeXAtom" data-semantic-annotation="depth:2" data-semantic-attributes="latex:{c+\varepsilon};texclass:ORD" data-semantic-braille="⠉⠬⠨⠑" data-semantic-children="1,3" data-semantic-content="2" data-semantic-id="4" data-semantic-parent="5" data-semantic-prefix="&lt;mark name=&quot;4&quot;/&gt; Exponent" data-semantic-prefix-none="Exponent" data-semantic-role="addition" data-semantic-speech="&lt;mark name=&quot;1&quot;/&gt; &lt;say-as interpret-as=&quot;character&quot;&gt;c&lt;/say-as&gt; &lt;mark name=&quot;2&quot;/&gt; plus &lt;mark name=&quot;3&quot;/&gt; epsilon" data-semantic-speech-none="c plus epsilon" data-semantic-summary="&lt;mark name=&quot;4&quot;/&gt; sum with 2 summands" data-semantic-summary-none="sum with 2 summands" data-semantic-type="infixop" data-speech-node="true">
+            <g data-latex="c" data-mml-node="mi" data-semantic-annotation="clearspeak:simple;depth:3" data-semantic-attributes="latex:c" data-semantic-braille="⠉" data-semantic-font="italic" data-semantic-id="1" data-semantic-parent="4" data-semantic-role="latinletter" data-semantic-speech="&lt;mark name=&quot;1&quot;/&gt; &lt;say-as interpret-as=&quot;character&quot;&gt;c&lt;/say-as&gt;" data-semantic-speech-none="c" data-semantic-summary="&lt;mark name=&quot;1&quot;/&gt; identifier" data-semantic-summary-none="identifier" data-semantic-type="identifier" data-speech-node="true">
+              <path class="cls-20" d="M133.15,31.27c0,.13.07.19.2.19.18,0,.3-.16.3-.34,0-.28-.3-.44-.6-.44-.35,0-.66.15-.93.45s-.41.62-.41.97c0,.49.33.85.82.85.27,0,.5-.07.71-.19.17-.11.3-.21.38-.32.04-.05.05-.08.05-.1,0-.06-.03-.09-.08-.09-.03,0-.05.02-.08.06-.17.22-.37.36-.61.42-.16.04-.27.06-.36.06-.29,0-.43-.18-.43-.52,0-.31.15-.76.27-.98.12-.22.38-.48.67-.48.19,0,.32.06.39.16-.16.02-.29.12-.29.28Z" data-c="1D450"/>
+            </g>
+            <g data-latex="+" data-mml-node="mo" data-semantic-annotation="depth:3" data-semantic-attributes="latex:+" data-semantic-braille="⠬" data-semantic-id="2" data-semantic-operator="infixop,+" data-semantic-parent="4" data-semantic-role="addition" data-semantic-speech="&lt;mark name=&quot;2&quot;/&gt; plus" data-semantic-speech-none="plus" data-semantic-summary="&lt;mark name=&quot;2&quot;/&gt; plus" data-semantic-summary-none="plus" data-semantic-type="operator" data-speech-node="true">
+              <path class="cls-20" d="M137.17,31.52h-1.43v-1.43c0-.08-.04-.12-.12-.12s-.12.04-.12.12v1.43h-1.43c-.08,0-.12.04-.12.12s.04.12.12.12h1.43v1.43c0,.08.04.12.12.12s.12-.04.12-.12v-1.43h1.43c.08,0,.12-.04.12-.12,0-.07-.06-.12-.12-.12Z" data-c="2B"/>
+            </g>
+            <g data-latex="\varepsilon" data-mml-node="mi" data-semantic-annotation="clearspeak:simple;depth:3" data-semantic-attributes="latex:\varepsilon" data-semantic-braille="⠨⠑" data-semantic-font="italic" data-semantic-id="3" data-semantic-parent="4" data-semantic-role="greekletter" data-semantic-speech="&lt;mark name=&quot;3&quot;/&gt; epsilon" data-semantic-speech-none="epsilon" data-semantic-summary="&lt;mark name=&quot;3&quot;/&gt; identifier" data-semantic-summary-none="identifier" data-semantic-type="identifier" data-speech-node="true">
+              <path class="cls-20" d="M139.71,30.93c0-.06-.07-.13-.21-.2s-.29-.11-.45-.11c-.25,0-.49.06-.71.18-.27.14-.41.33-.41.55,0,.13.06.25.18.35-.21.13-.43.37-.43.67,0,.41.39.64.82.64.25,0,.45-.06.62-.16.22-.14.33-.26.33-.37,0-.05-.03-.07-.08-.07-.03,0-.05.02-.07.05-.13.22-.32.29-.76.29-.12,0-.23-.01-.33-.03-.19-.04-.38-.17-.38-.38,0-.25.23-.46.42-.55.11.05.25.07.42.07.28,0,.42-.06.42-.18,0-.1-.13-.15-.38-.15-.17,0-.32.03-.46.09-.12-.07-.18-.15-.18-.26,0-.16.12-.28.36-.37.18-.07.36-.1.55-.1.17,0,.32.05.44.14.05.04.09.05.11.05.08,0,.15-.08.15-.15M138.74,31.67c.06,0,.11,0,.16.02-.05.01-.12.02-.2.02-.07,0-.13,0-.17,0,.07-.02.14-.03.21-.03Z" data-c="1D700"/>
+            </g>
+          </g>
+        </g>
+      </g>
+      <g data-latex="\mathcal{M}^{c-\varepsilon}" data-mml-node="math">
+        <g data-latex="\mathcal{M}^{c-\varepsilon}" data-mml-node="msup" data-semantic-annotation="depth:1" data-semantic-attributes="latex:\mathcal{M}^{c-\varepsilon}" data-semantic-braille="⠈⠰⠠⠍⠘⠉⠤⠨⠑" data-semantic-children="0,4" data-semantic-id="5" data-semantic-role="latinletter" data-semantic-speech="&lt;mark name=&quot;0&quot;/&gt; script &lt;prosody pitch=&quot;+30%&quot;&gt; &lt;mark name=&quot;0&quot;/&gt; &lt;say-as interpret-as=&quot;character&quot;&gt;M&lt;/say-as&gt; &lt;/prosody&gt; &lt;break time=&quot;250ms&quot;/&gt; &lt;mark name=&quot;4&quot;/&gt; raised to the &lt;mark name=&quot;1&quot;/&gt; &lt;say-as interpret-as=&quot;character&quot;&gt;c&lt;/say-as&gt; &lt;mark name=&quot;2&quot;/&gt; minus &lt;mark name=&quot;3&quot;/&gt; epsilon &lt;mark name=&quot;5&quot; kind=&quot;LAST&quot;/&gt; power" data-semantic-speech-none="script M raised to the c minus epsilon power" data-semantic-summary="&lt;mark name=&quot;5&quot;/&gt; power" data-semantic-summary-none="power" data-semantic-type="superscript" data-speech-node="true">
+          <g data-latex="\mathcal{M}" data-mjx-texclass="ORD" data-mml-node="TeXAtom">
+            <g data-latex="M" data-mml-node="mi" data-semantic-annotation="clearspeak:simple;nemeth:number;depth:2" data-semantic-attributes="latex:\mathcal{M};texclass:ORD" data-semantic-braille="⠈⠰⠠⠍" data-semantic-font="script" data-semantic-id="0" data-semantic-parent="5" data-semantic-prefix="&lt;mark name=&quot;0&quot;/&gt; Base" data-semantic-prefix-none="Base" data-semantic-role="latinletter" data-semantic-speech="&lt;mark name=&quot;0&quot;/&gt; script &lt;prosody pitch=&quot;+30%&quot;&gt; &lt;mark name=&quot;0&quot;/&gt; &lt;say-as interpret-as=&quot;character&quot;&gt;M&lt;/say-as&gt; &lt;/prosody&gt;" data-semantic-speech-none="script M" data-semantic-summary="&lt;mark name=&quot;0&quot;/&gt; identifier" data-semantic-summary-none="identifier" data-semantic-type="identifier" data-speech-node="true">
+              <path class="cls-16" d="M12.32,56.42c0,.27.27.42.51.42.5,0,.95-.37,1.33-1.12.21-.42.37-.87.5-1.36l.39-1.52c.2.29.33.76.37,1.42.01.19.02.39.02.61,0,.53-.05,1.17-.14,1.9l.08.07.4-.26c.67-1.76,1.48-3.03,2.41-3.81-.05.18-.11.42-.18.72l-.62,2.56c-.06.53.1.8.5.8.37,0,.89-.49,1.12-.74l-.14-.15c-.1.12-.23.25-.37.37-.11.09-.22.13-.31.13-.21,0-.23-.26-.21-.51.02-.3.09-.67.2-1.1l.57-2.27c.04-.18.18-.43.4-.43.08,0,.13.06.13.16,0,.01.03.06.06.12.02.03.08.04.16.04.18,0,.35-.13.4-.3.06-.21-.18-.35-.38-.35-.35,0-.74.18-1.2.54-.86.67-1.79,1.96-2.33,3.04.02-.59,0-1.15-.08-1.68-.1-.7-.28-1.22-.53-1.56h-.02c-.17-.23-.41-.35-.71-.35-.27,0-.53.1-.79.3-.18.15-.37.46-.57.92h.21c.22-.52.51-.79.86-.79.21,0,.35.08.46.26l-.57,2.29c-.08.35-.19.64-.31.87-.25.47-.49.71-.74.71-.12,0-.2-.06-.22-.18-.04-.13-.12-.2-.24-.2-.21,0-.4.2-.4.4Z" data-c="4D"/>
+            </g>
+          </g>
+          <g data-latex="{c-\varepsilon}" data-mjx-texclass="ORD" data-mml-node="TeXAtom" data-semantic-annotation="depth:2" data-semantic-attributes="latex:{c-\varepsilon};texclass:ORD" data-semantic-braille="⠉⠤⠨⠑" data-semantic-children="1,3" data-semantic-content="2" data-semantic-id="4" data-semantic-parent="5" data-semantic-prefix="&lt;mark name=&quot;4&quot;/&gt; Exponent" data-semantic-prefix-none="Exponent" data-semantic-role="subtraction" data-semantic-speech="&lt;mark name=&quot;1&quot;/&gt; &lt;say-as interpret-as=&quot;character&quot;&gt;c&lt;/say-as&gt; &lt;mark name=&quot;2&quot;/&gt; minus &lt;mark name=&quot;3&quot;/&gt; epsilon" data-semantic-speech-none="c minus epsilon" data-semantic-summary="&lt;mark name=&quot;4&quot;/&gt; subtraction with 2 elements" data-semantic-summary-none="subtraction with 2 elements" data-semantic-type="infixop" data-speech-node="true">
+            <g data-latex="c" data-mml-node="mi" data-semantic-annotation="clearspeak:simple;depth:3" data-semantic-attributes="latex:c" data-semantic-braille="⠉" data-semantic-font="italic" data-semantic-id="1" data-semantic-parent="4" data-semantic-role="latinletter" data-semantic-speech="&lt;mark name=&quot;1&quot;/&gt; &lt;say-as interpret-as=&quot;character&quot;&gt;c&lt;/say-as&gt;" data-semantic-speech-none="c" data-semantic-summary="&lt;mark name=&quot;1&quot;/&gt; identifier" data-semantic-summary-none="identifier" data-semantic-type="identifier" data-speech-node="true">
+              <path class="cls-16" d="M22.04,52.21c0,.13.07.19.2.19.18,0,.3-.16.3-.34,0-.28-.3-.44-.6-.44-.35,0-.66.15-.93.45s-.41.62-.41.97c0,.49.33.85.82.85.27,0,.5-.07.71-.19.17-.11.3-.21.38-.32.04-.05.05-.08.05-.1,0-.06-.03-.09-.08-.09-.03,0-.05.02-.08.06-.17.22-.37.36-.61.42-.16.04-.27.06-.36.06-.29,0-.43-.18-.43-.52,0-.31.15-.76.27-.98.12-.22.38-.48.67-.48.19,0,.32.06.39.16-.16.02-.29.12-.29.28Z" data-c="1D450"/>
+            </g>
+            <g data-latex="-" data-mml-node="mo" data-semantic-annotation="depth:3" data-semantic-attributes="latex:-" data-semantic-braille="⠤" data-semantic-id="2" data-semantic-operator="infixop,−" data-semantic-parent="4" data-semantic-role="subtraction" data-semantic-speech="&lt;mark name=&quot;2&quot;/&gt; minus" data-semantic-speech-none="minus" data-semantic-summary="&lt;mark name=&quot;2&quot;/&gt; minus" data-semantic-summary-none="minus" data-semantic-type="operator" data-speech-node="true">
+              <path class="cls-16" d="M26.06,52.49h-3.09c-.08,0-.12.04-.12.1s.04.1.12.1h3.09c.08,0,.12-.04.12-.1,0-.06-.06-.1-.12-.1Z" data-c="2212"/>
+            </g>
+            <g data-latex="\varepsilon" data-mml-node="mi" data-semantic-annotation="clearspeak:simple;depth:3" data-semantic-attributes="latex:\varepsilon" data-semantic-braille="⠨⠑" data-semantic-font="italic" data-semantic-id="3" data-semantic-parent="4" data-semantic-role="greekletter" data-semantic-speech="&lt;mark name=&quot;3&quot;/&gt; epsilon" data-semantic-speech-none="epsilon" data-semantic-summary="&lt;mark name=&quot;3&quot;/&gt; identifier" data-semantic-summary-none="identifier" data-semantic-type="identifier" data-speech-node="true">
+              <path class="cls-16" d="M28.6,51.87c0-.06-.07-.13-.21-.2s-.29-.11-.45-.11c-.25,0-.49.06-.71.18-.27.14-.41.33-.41.55,0,.13.06.25.18.35-.21.13-.43.37-.43.67,0,.41.39.64.82.64.25,0,.45-.06.62-.16.22-.14.33-.26.33-.37,0-.05-.03-.07-.08-.07-.03,0-.05.02-.07.05-.13.22-.32.29-.76.29-.12,0-.23-.01-.33-.03-.19-.04-.38-.17-.38-.38,0-.25.23-.46.42-.55.11.05.25.07.42.07.28,0,.42-.06.42-.18,0-.1-.13-.15-.38-.15-.17,0-.32.03-.46.09-.12-.07-.18-.15-.18-.26,0-.16.12-.28.36-.37.18-.07.36-.1.55-.1.17,0,.32.05.44.14.05.04.09.05.11.05.08,0,.15-.08.15-.15M27.63,52.61c.06,0,.11,0,.16.02-.05.01-.12.02-.2.02-.07,0-.13,0-.17,0,.07-.02.14-.03.21-.03Z" data-c="1D700"/>
+            </g>
+          </g>
+        </g>
+      </g>
+      <g data-latex="H" data-mml-node="math">
+        <g data-latex="H" data-mml-node="mi" data-semantic-annotation="clearspeak:simple;nemeth:number;depth:1" data-semantic-attributes="latex:H" data-semantic-braille="⠠⠓" data-semantic-font="italic" data-semantic-id="0" data-semantic-role="simple function" data-semantic-speech="&lt;prosody pitch=&quot;+30%&quot;&gt; &lt;mark name=&quot;0&quot;/&gt; &lt;say-as interpret-as=&quot;character&quot;&gt;H&lt;/say-as&gt; &lt;/prosody&gt;" data-semantic-speech-none="H" data-semantic-summary="&lt;mark name=&quot;0&quot;/&gt; identifier" data-semantic-summary-none="identifier" data-semantic-type="identifier" data-speech-node="true">
+          <path class="cls-11" d="M98.09,58.67c0-.07-.04-.11-.13-.11l-.9.02-.9-.02c-.11,0-.16.06-.16.17,0,.05.02.08.06.09.07,0,.13.01.16.01.22,0,.34.02.38.03s.06.03.06.06c0,.02-.01.06-.03.13l-.42,1.68h-2.08l.41-1.61c.04-.15.1-.24.19-.28.05-.01.17-.02.37-.02s.27,0,.27-.17c0-.07-.04-.11-.13-.11l-.9.02-.91-.02c-.11,0-.16.06-.16.17,0,.05.02.08.06.09.07,0,.13.01.16.01.22,0,.35.02.38.03s.05.03.05.06c0,.01,0,.06-.03.13l-.94,3.76c-.04.16-.11.25-.21.28-.05.01-.18.02-.4.02-.16,0-.22.01-.22.17,0,.07.04.11.13.11l.89-.02h.45c.08,0,.38.02.45.02.11,0,.17-.06.17-.17,0-.07-.08-.11-.23-.11-.28,0-.42-.03-.42-.09,0,0,0-.02.02-.11l.47-1.9h2.07l-.47,1.9c-.02.11-.11.18-.25.2-.04,0-.16,0-.36,0-.13,0-.2.06-.2.17,0,.07.04.11.13.11l.89-.02h.45c.08,0,.37.02.46.02.11,0,.17-.06.17-.17,0-.07-.08-.11-.23-.11-.29,0-.43-.03-.43-.09,0,0,0-.02.02-.11l.95-3.78c.04-.15.1-.24.19-.28.04-.01.16-.02.37-.02.18,0,.27,0,.27-.17Z" data-c="1D43B"/>
+        </g>
+      </g>
+      <g data-latex="e^\lambda" data-mml-node="math">
+        <g data-latex="e^\lambda" data-mml-node="msup" data-semantic-annotation="depth:1" data-semantic-attributes="latex:e^\lambda" data-semantic-braille="⠑⠘⠨⠇" data-semantic-children="0,1" data-semantic-id="2" data-semantic-role="latinletter" data-semantic-speech="&lt;mark name=&quot;0&quot;/&gt; &lt;say-as interpret-as=&quot;character&quot;&gt;e&lt;/say-as&gt; &lt;mark name=&quot;1&quot;/&gt; to the lamda-th &lt;mark name=&quot;2&quot; kind=&quot;LAST&quot;/&gt; power" data-semantic-speech-none="e to the lamda-th power" data-semantic-summary="&lt;mark name=&quot;2&quot;/&gt; power" data-semantic-summary-none="power" data-semantic-type="superscript" data-speech-node="true">
+          <g data-latex="e" data-mml-node="mi" data-semantic-annotation="clearspeak:simple;nemeth:number;depth:2" data-semantic-attributes="latex:e" data-semantic-braille="⠑" data-semantic-font="italic" data-semantic-id="0" data-semantic-parent="2" data-semantic-prefix="&lt;mark name=&quot;0&quot;/&gt; Base" data-semantic-prefix-none="Base" data-semantic-role="latinletter" data-semantic-speech="&lt;mark name=&quot;0&quot;/&gt; &lt;say-as interpret-as=&quot;character&quot;&gt;e&lt;/say-as&gt;" data-semantic-speech-none="e" data-semantic-summary="&lt;mark name=&quot;0&quot;/&gt; identifier" data-semantic-summary-none="identifier" data-semantic-type="identifier" data-speech-node="true">
+            <path class="cls-16" d="M51.47,101.65c0-.17.04-.4.11-.69h.35c.46,0,.81-.06,1.07-.16.23-.1.39-.24.47-.42.05-.12.07-.23.07-.33,0-.39-.37-.62-.76-.62-.28,0-.55.07-.83.21-.54.28-1.02.93-1.02,1.71,0,.72.42,1.29,1.12,1.29.38,0,.71-.09,1-.27.24-.15.42-.3.53-.45.05-.06.07-.11.07-.13,0-.08-.04-.12-.11-.12-.04,0-.07.03-.11.08-.23.31-.52.51-.86.59-.22.06-.38.08-.5.08-.4,0-.58-.38-.58-.79M53.24,100.05c0,.47-.45.7-1.37.7h-.25c.13-.47.33-.78.6-.93.21-.12.39-.18.53-.18.25,0,.48.16.48.41Z" data-c="1D452"/>
+          </g>
+          <g data-latex="lambda" data-mml-node="mi" data-semantic-annotation="clearspeak:simple;depth:2" data-semantic-attributes="latex:lambda" data-semantic-braille="⠨⠇" data-semantic-font="italic" data-semantic-id="1" data-semantic-parent="2" data-semantic-prefix="&lt;mark name=&quot;1&quot;/&gt; Exponent" data-semantic-prefix-none="Exponent" data-semantic-role="greekletter" data-semantic-speech="&lt;mark name=&quot;1&quot;/&gt; lamda-th" data-semantic-speech-none="lamda-th" data-semantic-summary="&lt;mark name=&quot;1&quot;/&gt; identifier" data-semantic-summary-none="identifier" data-semantic-type="identifier" data-speech-node="true">
+            <path class="cls-16" d="M54.55,99.7c.06,0,.12-.04.18-.11l1.17-1.38c.18.48.31.84.39,1.09.06.16.09.25.12.28.06.08.15.12.28.12h.11c.05,0,.08-.03.08-.07,0-.01-.01-.03-.03-.06-.04-.04-.07-.11-.11-.23l-1.01-2.81c-.09-.25-.29-.37-.62-.37-.08,0-.11.03-.11.08,0,.04.03.06.09.08.07.02.12.05.14.08.04.04.09.14.14.3l.48,1.34-1.35,1.35c-.07.07-.1.12-.1.17,0,.09.08.17.17.17Z" data-c="1D706"/>
+          </g>
+        </g>
+      </g>
+      <g>
+        <path class="cls-1" d="M68.04,82.87c-1.24,7.66-2.23,9.82-3.01,9.78-1.69-.09-1.93-1.29-4.05-1.7-1.46-.28-2.52-.09-3.82,5.22"/>
+        <path class="cls-16" d="M67.93,83.3l.8.69.03-.03-.33-1.55c-.02-.52-.05-1.05-.07-1.57-.2.49-.39.97-.59,1.46l-.82,1.35v.03s.99-.39.99-.39Z"/>
+      </g>
+      <g data-latex="u" data-mml-node="math">
+        <g data-latex="u" data-mml-node="mi" data-semantic-annotation="clearspeak:simple;nemeth:number;depth:1" data-semantic-attributes="latex:u" data-semantic-braille="⠥" data-semantic-font="italic" data-semantic-id="0" data-semantic-role="latinletter" data-semantic-speech="&lt;mark name=&quot;0&quot;/&gt; &lt;say-as interpret-as=&quot;character&quot;&gt;u&lt;/say-as&gt;" data-semantic-speech-none="u" data-semantic-summary="&lt;mark name=&quot;0&quot;/&gt; identifier" data-semantic-summary-none="identifier" data-semantic-type="identifier" data-speech-node="true">
+          <path class="cls-19" d="M155.56,86.46c0-.09-.05-.15-.17-.15-.09,0-.15.07-.18.22-.05.2-.1.4-.18.59-.14.43-.32.64-.55.64-.19,0-.28-.15-.28-.44,0-.18.07-.53.21-1.05l.28-1.1c.09-.37.18-.63.24-.96l.06-.28c.02-.07.03-.12.03-.16,0-.21-.11-.31-.34-.31s-.37.12-.44.38l-.77,3.08s-.05.1-.14.23c-.17.27-.57.6-.99.6s-.59-.27-.59-.8c0-.43.19-1.11.55-2.07.11-.31.18-.53.18-.66,0-.52-.36-.88-.88-.88-.47,0-.83.26-1.09.78-.2.41-.3.69-.3.83,0,.09.05.15.17.15.14,0,.16-.06.2-.21.24-.83.57-1.25,1-1.25.15,0,.22.1.22.3,0,.16-.06.37-.18.68-.4,1.05-.59,1.78-.59,2.16,0,.8.5,1.27,1.3,1.27.45,0,.85-.21,1.2-.63.15.43.46.63.94.63.72,0,.94-.84,1.1-1.61Z" data-c="1D462"/>
+        </g>
+      </g>
+      <g data-latex="v" data-mml-node="math">
+        <g data-latex="v" data-mml-node="mi" data-semantic-annotation="clearspeak:simple;nemeth:number;depth:1" data-semantic-attributes="latex:v" data-semantic-braille="⠧" data-semantic-font="italic" data-semantic-id="0" data-semantic-role="latinletter" data-semantic-speech="&lt;mark name=&quot;0&quot;/&gt; &lt;say-as interpret-as=&quot;character&quot;&gt;v&lt;/say-as&gt;" data-semantic-speech-none="v" data-semantic-summary="&lt;mark name=&quot;0&quot;/&gt; identifier" data-semantic-summary-none="identifier" data-semantic-type="identifier" data-speech-node="true">
+          <path class="cls-19" d="M84.55.53c0,.08.09.22.26.43s.25.45.25.72c0,.3-.15.81-.45,1.53-.22.5-.72,1.21-1.33,1.21-.48,0-.72-.28-.72-.85,0-.41.2-1.12.59-2.15.08-.22.12-.4.12-.52,0-.52-.35-.88-.87-.88-.46,0-.82.26-1.08.78-.21.43-.31.7-.31.83,0,.09.05.15.17.15.14,0,.16-.06.2-.21.24-.83.57-1.25,1-1.25.14,0,.21.09.21.29,0,.17-.05.4-.17.7-.38,1.03-.58,1.73-.58,2.11,0,.53.18.89.53,1.09.28.15.57.22.87.22.93,0,1.57-1,1.84-1.8.33-.98.5-1.69.5-2.15,0-.51-.17-.76-.49-.76-.26,0-.54.27-.54.53Z" data-c="1D463"/>
+        </g>
+      </g>
+      <circle class="cls-6" cx="75.99" cy="79.22" r="1"/>
+      <g data-latex="p" data-mml-node="math">
+        <g data-latex="p" data-mml-node="mi" data-semantic-annotation="clearspeak:simple;nemeth:number;depth:1" data-semantic-attributes="latex:p" data-semantic-braille="⠏" data-semantic-font="italic" data-semantic-id="0" data-semantic-role="latinletter" data-semantic-speech="&lt;mark name=&quot;0&quot;/&gt; &lt;say-as interpret-as=&quot;character&quot;&gt;p&lt;/say-as&gt;" data-semantic-speech-none="p" data-semantic-summary="&lt;mark name=&quot;0&quot;/&gt; identifier" data-semantic-summary-none="identifier" data-semantic-type="identifier" data-speech-node="true">
+          <path class="cls-16" d="M77.78,72.05c-.28,0-.54.14-.8.43-.07-.29-.26-.43-.57-.43-.26,0-.45.21-.58.62-.06.21-.09.33-.09.37,0,.06.03.09.1.09.03,0,.05,0,.07-.02.03-.06.05-.1.06-.14.11-.48.26-.72.43-.72.11,0,.17.09.17.26,0,.09-.01.2-.04.31l-.69,2.76c-.06.21-.06.23-.31.23-.11,0-.17.05-.17.14,0,.07.04.1.11.1.09,0,.42-.02.52-.02.12,0,.5.02.62.02.09,0,.14-.05.14-.15,0-.06-.06-.09-.18-.09-.11,0-.28,0-.28-.07,0-.08.26-1.07.28-1.18.13.23.31.35.57.35.41,0,.77-.21,1.08-.63.29-.38.43-.79.43-1.21,0-.55-.33-1.02-.85-1.02M77.76,72.23c.25,0,.37.19.37.56,0,.17-.04.4-.11.68-.14.55-.33.91-.55,1.09-.13.11-.25.16-.37.16-.18,0-.31-.08-.38-.25-.06-.13-.09-.23-.09-.28l.32-1.32c.03-.14.14-.28.32-.43s.33-.22.48-.22Z" data-c="1D45D"/>
+        </g>
+      </g>
+      <g data-latex="\xi+2\eta=2\varepsilon" data-mml-node="math" data-semantic-annotation="depth:1" data-semantic-attributes="latex:\xi+2\eta=2\varepsilon" data-semantic-braille="⠨⠭⠬⠆⠨⠱⠀⠨⠅⠀⠼⠆⠨⠑" data-semantic-children="9,11" data-semantic-content="4" data-semantic-id="12" data-semantic-role="equality" data-semantic-speech="&lt;mark name=&quot;0&quot;/&gt; xi &lt;mark name=&quot;1&quot;/&gt; plus &lt;prosody rate=&quot;+25%&quot;&gt; &lt;mark name=&quot;2&quot;/&gt; 2 &lt;mark name=&quot;3&quot;/&gt; eta &lt;/prosody&gt; &lt;break time=&quot;250ms&quot;/&gt; &lt;mark name=&quot;4&quot;/&gt; equals &lt;prosody rate=&quot;+25%&quot;&gt; &lt;mark name=&quot;5&quot;/&gt; 2 &lt;mark name=&quot;6&quot;/&gt; epsilon &lt;/prosody&gt;" data-semantic-speech-none="xi plus 2 eta equals 2 epsilon" data-semantic-summary="&lt;mark name=&quot;12&quot;/&gt; equality" data-semantic-summary-none="equality" data-semantic-type="relseq" data-speech-node="true">
+        <g data-mml-node="mrow" data-semantic-added="true" data-semantic-annotation="depth:2" data-semantic-braille="⠨⠭⠬⠆⠨⠱" data-semantic-children="0,8" data-semantic-content="1" data-semantic-id="9" data-semantic-parent="12" data-semantic-role="addition" data-semantic-speech="&lt;mark name=&quot;0&quot;/&gt; xi &lt;mark name=&quot;1&quot;/&gt; plus &lt;prosody rate=&quot;+25%&quot;&gt; &lt;mark name=&quot;2&quot;/&gt; 2 &lt;mark name=&quot;3&quot;/&gt; eta &lt;/prosody&gt;" data-semantic-speech-none="xi plus 2 eta" data-semantic-summary="&lt;mark name=&quot;9&quot;/&gt; sum with 2 summands" data-semantic-summary-none="sum with 2 summands" data-semantic-type="infixop" data-speech-node="true">
+          <g data-latex="\xi" data-mml-node="mi" data-semantic-annotation="clearspeak:simple;nemeth:number;depth:3" data-semantic-attributes="latex:\xi" data-semantic-braille="⠨⠭" data-semantic-font="italic" data-semantic-id="0" data-semantic-parent="9" data-semantic-role="greekletter" data-semantic-speech="&lt;mark name=&quot;0&quot;/&gt; xi" data-semantic-speech-none="xi" data-semantic-summary="&lt;mark name=&quot;0&quot;/&gt; identifier" data-semantic-summary-none="identifier" data-semantic-type="identifier" data-speech-node="true">
+            <path class="cls-18" d="M78.48,99.77c0,.21.09.38.28.49-.43.33-.65.66-.65.98,0,.16.08.3.14.38.08.08.16.14.25.19.23.1.57.23.85.34.1.05.15.06.15.18s-.09.23-.21.23c-.13,0-.26-.05-.39-.15-.02-.01-.05-.02-.06-.02-.04,0-.07.02-.07.07,0,.02.03.06.08.1.13.1.27.15.44.15.27,0,.5-.25.5-.52,0-.17-.08-.29-.23-.35l-.28-.11c-.14-.05-.23-.08-.28-.11l-.28-.11c-.22-.09-.33-.23-.33-.4,0-.31.32-.65.55-.77.11.04.25.06.4.06.3,0,.45-.05.45-.16,0-.1-.13-.15-.39-.15-.14,0-.27.02-.38.05-.08-.09-.13-.2-.13-.34,0-.34.24-.64.49-.76.06.07.16.1.3.1.29,0,.43-.06.43-.16,0-.1-.13-.15-.4-.15-.11,0-.2,0-.28.02,0-.04-.01-.08-.01-.13,0-.04,0-.1.02-.17,0-.05-.02-.08-.08-.08-.07,0-.1.08-.1.25,0,.03,0,.08.03.16-.38.12-.8.44-.8.89M79.71,98.97c.07,0,.13,0,.18.01-.06,0-.13.01-.21.01-.06,0-.11,0-.14-.02.04,0,.1,0,.17,0M79.39,100.24c.07,0,.14,0,.19,0-.05.01-.13.02-.22.02-.06,0-.12,0-.16-.02.06,0,.12,0,.19,0Z" data-c="1D709"/>
+          </g>
+          <g data-latex="+" data-mml-node="mo" data-semantic-annotation="depth:3" data-semantic-attributes="latex:+" data-semantic-braille="⠬" data-semantic-id="1" data-semantic-operator="infixop,+" data-semantic-parent="9" data-semantic-role="addition" data-semantic-speech="&lt;mark name=&quot;1&quot;/&gt; plus" data-semantic-speech-none="plus" data-semantic-summary="&lt;mark name=&quot;1&quot;/&gt; plus" data-semantic-summary-none="plus" data-semantic-type="operator" data-speech-node="true">
+            <path class="cls-18" d="M84.41,100.45h-1.34v-1.34c0-.08-.04-.11-.11-.11s-.11.04-.11.11v1.34h-1.34c-.08,0-.11.04-.11.11s.04.11.11.11h1.34v1.34c0,.08.04.11.11.11s.11-.04.11-.11v-1.34h1.34c.08,0,.11-.04.11-.11,0-.06-.05-.11-.11-.11Z" data-c="2B"/>
+          </g>
+          <g data-mml-node="mrow" data-semantic-added="true" data-semantic-annotation="clearspeak:simple;clearspeak:unit;depth:3" data-semantic-braille="⠆⠨⠱" data-semantic-children="2,3" data-semantic-content="7" data-semantic-id="8" data-semantic-parent="9" data-semantic-role="implicit" data-semantic-speech="&lt;prosody rate=&quot;+25%&quot;&gt; &lt;mark name=&quot;2&quot;/&gt; 2 &lt;mark name=&quot;3&quot;/&gt; eta &lt;/prosody&gt;" data-semantic-speech-none="2 eta" data-semantic-summary="&lt;mark name=&quot;8&quot;/&gt; product with 2 factors" data-semantic-summary-none="product with 2 factors" data-semantic-type="infixop" data-speech-node="true">
+            <g data-latex="2" data-mml-node="mn" data-semantic-annotation="clearspeak:simple;depth:4" data-semantic-attributes="latex:2" data-semantic-braille="⠆" data-semantic-font="normal" data-semantic-id="2" data-semantic-parent="8" data-semantic-role="integer" data-semantic-speech="&lt;mark name=&quot;2&quot;/&gt; 2" data-semantic-speech-none="2" data-semantic-summary="&lt;mark name=&quot;2&quot;/&gt; number" data-semantic-summary-none="number" data-semantic-type="number" data-speech-node="true">
+              <path class="cls-18" d="M86.94,98.61c-.24,0-.44.08-.61.25s-.26.37-.26.6c0,.16.12.28.26.28s.26-.12.26-.26c0-.15-.11-.26-.26-.26-.01,0-.02,0-.03,0,.09-.23.3-.43.59-.43.38,0,.6.33.6.74,0,.31-.16.65-.48,1.01l-.88.99c-.06.07-.06.07-.06.2h1.74l.14-.84h-.15c-.04.24-.07.38-.1.42-.02.02-.16.03-.42.03h-.78l.45-.45c.32-.3.72-.62.86-.87.09-.16.14-.33.14-.49,0-.55-.43-.92-.99-.92Z" data-c="32"/>
+            </g>
+            <g data-latex="\eta" data-mml-node="mi" data-semantic-annotation="clearspeak:simple;depth:4" data-semantic-attributes="latex:\eta" data-semantic-braille="⠨⠱" data-semantic-font="italic" data-semantic-id="3" data-semantic-parent="8" data-semantic-role="greekletter" data-semantic-speech="&lt;mark name=&quot;3&quot;/&gt; eta" data-semantic-speech-none="eta" data-semantic-summary="&lt;mark name=&quot;3&quot;/&gt; identifier" data-semantic-summary-none="identifier" data-semantic-type="identifier" data-speech-node="true">
+              <path class="cls-18" d="M89.95,99.66c-.29,0-.52.13-.7.38-.03-.21-.2-.38-.44-.38-.19,0-.33.15-.43.46-.05.15-.07.24-.07.27,0,.04.02.07.08.07.02,0,.04,0,.05-.01.02-.04.04-.08.04-.11.08-.36.19-.53.32-.53.08,0,.13.07.13.19,0,.06-.02.19-.08.38l-.27,1.07c-.01.06-.04.18-.04.21,0,.09.05.14.15.14.09,0,.15-.05.19-.14,0-.02.03-.14.08-.34l.1-.42c.06-.23.1-.4.13-.52.01-.03.05-.1.11-.19.17-.25.38-.38.62-.38.15,0,.23.1.23.3,0,.07-.01.16-.05.29l-.53,2.13s-.01.06-.01.08c0,.1.05.15.15.15s.17-.07.21-.2l.53-2.1c.02-.1.04-.19.04-.27,0-.34-.21-.52-.55-.52Z" data-c="1D702"/>
+            </g>
+          </g>
+        </g>
+        <g data-latex="=" data-mml-node="mo" data-semantic-annotation="nemeth:number;depth:2" data-semantic-attributes="latex:=" data-semantic-braille="⠨⠅" data-semantic-id="4" data-semantic-operator="relseq,=" data-semantic-parent="12" data-semantic-role="equality" data-semantic-speech="&lt;mark name=&quot;4&quot;/&gt; equals" data-semantic-speech-none="equals" data-semantic-summary="&lt;mark name=&quot;4&quot;/&gt; equals" data-semantic-summary-none="equals" data-semantic-type="relation" data-speech-node="true">
+          <path class="cls-18" d="M95.08,100.02h-2.9c-.08,0-.11.04-.11.11s.04.11.11.11h2.9c.08,0,.11-.04.11-.11,0-.06-.05-.11-.11-.11M95.08,100.9h-2.9c-.08,0-.11.04-.11.11s.04.11.11.11h2.9c.08,0,.11-.04.11-.11,0-.06-.05-.11-.11-.11Z" data-c="3D"/>
+        </g>
+        <g data-mml-node="mrow" data-semantic-added="true" data-semantic-annotation="clearspeak:simple;clearspeak:unit;depth:2" data-semantic-braille="⠼⠆⠨⠑" data-semantic-children="5,6" data-semantic-content="10" data-semantic-id="11" data-semantic-parent="12" data-semantic-role="implicit" data-semantic-speech="&lt;prosody rate=&quot;+25%&quot;&gt; &lt;mark name=&quot;5&quot;/&gt; 2 &lt;mark name=&quot;6&quot;/&gt; epsilon &lt;/prosody&gt;" data-semantic-speech-none="2 epsilon" data-semantic-summary="&lt;mark name=&quot;11&quot;/&gt; product with 2 factors" data-semantic-summary-none="product with 2 factors" data-semantic-type="infixop" data-speech-node="true">
+          <g data-latex="2" data-mml-node="mn" data-semantic-annotation="clearspeak:simple;nemeth:number;depth:3" data-semantic-attributes="latex:2" data-semantic-braille="⠼⠆" data-semantic-font="normal" data-semantic-id="5" data-semantic-parent="11" data-semantic-role="integer" data-semantic-speech="&lt;mark name=&quot;5&quot;/&gt; 2" data-semantic-speech-none="2" data-semantic-summary="&lt;mark name=&quot;5&quot;/&gt; number" data-semantic-summary-none="number" data-semantic-type="number" data-speech-node="true">
+            <path class="cls-18" d="M97.87,98.61c-.24,0-.44.08-.61.25s-.26.37-.26.6c0,.16.12.28.26.28s.26-.12.26-.26c0-.15-.11-.26-.26-.26-.01,0-.02,0-.03,0,.09-.23.3-.43.59-.43.38,0,.6.33.6.74,0,.31-.16.65-.48,1.01l-.88.99c-.06.07-.06.07-.06.2h1.74l.14-.84h-.15c-.04.24-.07.38-.1.42-.02.02-.16.03-.42.03h-.78l.45-.45c.32-.3.72-.62.86-.87.09-.16.14-.33.14-.49,0-.55-.43-.92-.99-.92Z" data-c="32"/>
+          </g>
+          <g data-latex="\varepsilon" data-mml-node="mi" data-semantic-annotation="clearspeak:simple;depth:3" data-semantic-attributes="latex:\varepsilon" data-semantic-braille="⠨⠑" data-semantic-font="italic" data-semantic-id="6" data-semantic-parent="11" data-semantic-role="greekletter" data-semantic-speech="&lt;mark name=&quot;6&quot;/&gt; epsilon" data-semantic-speech-none="epsilon" data-semantic-summary="&lt;mark name=&quot;6&quot;/&gt; identifier" data-semantic-summary-none="identifier" data-semantic-type="identifier" data-speech-node="true">
+            <path class="cls-18" d="M101.11,99.89c0-.06-.06-.12-.19-.18s-.27-.1-.42-.1c-.23,0-.45.06-.67.16-.25.13-.38.3-.38.52,0,.12.06.23.17.32-.19.12-.4.35-.4.62,0,.38.37.6.77.6.23,0,.42-.05.58-.15.2-.13.3-.24.3-.34,0-.04-.02-.07-.07-.07-.02,0-.04.01-.06.04-.12.21-.3.27-.71.27-.11,0-.21,0-.3-.03-.17-.03-.35-.16-.35-.35,0-.23.22-.43.39-.52.1.04.23.06.39.06.26,0,.39-.06.39-.16,0-.09-.12-.14-.35-.14-.16,0-.3.03-.43.08-.11-.06-.17-.14-.17-.24,0-.15.11-.26.33-.34.16-.06.34-.09.52-.09.15,0,.3.04.41.13.05.03.08.05.1.05.07,0,.14-.07.14-.14M100.2,100.59c.05,0,.1,0,.15.01-.05,0-.11.01-.18.01-.06,0-.12,0-.16,0,.06-.01.13-.02.2-.02Z" data-c="1D700"/>
+          </g>
+        </g>
+      </g>
+      <circle class="cls-6" cx="103.8" cy="79.22" r="1"/>
+      <circle class="cls-6" cx="48.18" cy="79.03" r="1"/>
+      <g data-latex="\partial e^\lambda" data-mml-node="math" data-semantic-annotation="depth:1" data-semantic-attributes="latex:\partial e^\lambda" data-semantic-braille="⠈⠙⠑⠘⠨⠇" data-semantic-children="3" data-semantic-content="0" data-semantic-font="normal" data-semantic-id="4" data-semantic-role="prefix operator" data-semantic-speech="&lt;mark name=&quot;0&quot;/&gt; partial differential &lt;mark name=&quot;1&quot;/&gt; &lt;say-as interpret-as=&quot;character&quot;&gt;e&lt;/say-as&gt; &lt;mark name=&quot;2&quot;/&gt; to the lamda-th &lt;mark name=&quot;3&quot; kind=&quot;LAST&quot;/&gt; power" data-semantic-speech-none="partial differential e to the lamda-th power" data-semantic-summary="&lt;mark name=&quot;0&quot;/&gt; partial differential &lt;mark name=&quot;3&quot;/&gt; power" data-semantic-summary-none="partial differential power" data-semantic-type="prefixop" data-speech-node="true">
+        <g data-latex="\partial" data-mml-node="mi" data-semantic-annotation="depth:2" data-semantic-attributes="latex:\partial" data-semantic-braille="⠈⠙" data-semantic-font="normal" data-semantic-id="0" data-semantic-operator="prefixop,∂" data-semantic-parent="4" data-semantic-role="prefix operator" data-semantic-speech="&lt;mark name=&quot;0&quot;/&gt; partial differential" data-semantic-speech-none="partial differential" data-semantic-summary="&lt;mark name=&quot;0&quot;/&gt; partial differential" data-semantic-summary-none="partial differential" data-semantic-type="operator" data-speech-node="true">
+          <path class="cls-16" d="M39.69,77.53c0-.11-.07-.18-.22-.19.15-.23.38-.35.67-.35.46,0,.68.38.68.87,0,.2-.04.45-.11.76-.08-.34-.3-.52-.63-.52-.38,0-.72.16-1.02.47s-.45.65-.45,1.04c0,.18.06.37.19.56.15.22.39.33.73.33.45,0,.82-.21,1.12-.63.28-.41.58-1.12.58-1.75,0-.35-.09-.65-.27-.89-.19-.27-.47-.4-.81-.4s-.58.11-.75.35c-.13.18-.2.33-.2.45,0,.13.07.19.21.19.15,0,.28-.13.28-.28M40.6,78.89c0,.31-.09.62-.29.93-.21.34-.47.51-.76.51-.33,0-.52-.21-.52-.53,0-.14.03-.33.1-.58s.14-.42.21-.53c.2-.28.44-.43.73-.43.36,0,.52.27.52.63Z" data-c="1D715"/>
+        </g>
+        <g data-latex="\lambda" data-mml-node="msup" data-semantic-annotation="depth:2" data-semantic-attributes="latex:\lambda" data-semantic-braille="⠑⠘⠨⠇" data-semantic-children="1,2" data-semantic-id="3" data-semantic-parent="4" data-semantic-role="latinletter" data-semantic-speech="&lt;mark name=&quot;1&quot;/&gt; &lt;say-as interpret-as=&quot;character&quot;&gt;e&lt;/say-as&gt; &lt;mark name=&quot;2&quot;/&gt; to the lamda-th &lt;mark name=&quot;3&quot; kind=&quot;LAST&quot;/&gt; power" data-semantic-speech-none="e to the lamda-th power" data-semantic-summary="&lt;mark name=&quot;3&quot;/&gt; power" data-semantic-summary-none="power" data-semantic-type="superscript" data-speech-node="true">
+          <g data-latex="e" data-mml-node="mi" data-semantic-annotation="clearspeak:simple;depth:3" data-semantic-attributes="latex:e" data-semantic-braille="⠑" data-semantic-font="italic" data-semantic-id="1" data-semantic-parent="3" data-semantic-prefix="&lt;mark name=&quot;1&quot;/&gt; Base" data-semantic-prefix-none="Base" data-semantic-role="latinletter" data-semantic-speech="&lt;mark name=&quot;1&quot;/&gt; &lt;say-as interpret-as=&quot;character&quot;&gt;e&lt;/say-as&gt;" data-semantic-speech-none="e" data-semantic-summary="&lt;mark name=&quot;1&quot;/&gt; identifier" data-semantic-summary-none="identifier" data-semantic-type="identifier" data-speech-node="true">
+            <path class="cls-16" d="M41.86,79.76c0-.12.02-.28.07-.49h.24c.32,0,.57-.04.75-.11.16-.07.27-.17.33-.29.03-.08.05-.16.05-.23,0-.27-.26-.43-.54-.43-.19,0-.39.05-.58.15-.38.2-.72.65-.72,1.2,0,.51.29.91.79.91.26,0,.5-.06.7-.19.17-.1.29-.21.37-.31.03-.04.05-.08.05-.09,0-.05-.02-.08-.08-.08-.02,0-.05.02-.08.06-.16.22-.37.36-.6.42-.15.04-.27.06-.35.06-.28,0-.41-.27-.41-.55M43.11,78.63c0,.33-.32.49-.96.49h-.17c.09-.33.23-.55.42-.65.15-.08.27-.13.37-.13.18,0,.34.11.34.29Z" data-c="1D452"/>
+          </g>
+          <g data-latex="lambda" data-mml-node="mi" data-semantic-annotation="clearspeak:simple;depth:3" data-semantic-attributes="latex:lambda" data-semantic-braille="⠨⠇" data-semantic-font="italic" data-semantic-id="2" data-semantic-parent="3" data-semantic-prefix="&lt;mark name=&quot;2&quot;/&gt; Exponent" data-semantic-prefix-none="Exponent" data-semantic-role="greekletter" data-semantic-speech="&lt;mark name=&quot;2&quot;/&gt; lamda-th" data-semantic-speech-none="lamda-th" data-semantic-summary="&lt;mark name=&quot;2&quot;/&gt; identifier" data-semantic-summary-none="identifier" data-semantic-type="identifier" data-speech-node="true">
+            <path class="cls-16" d="M44.04,78.38s.08-.02.13-.08l.82-.98c.12.34.22.59.28.77.04.11.06.17.08.2.04.05.11.08.2.08h.07s.05-.02.05-.05c0,0,0-.02-.02-.04-.02-.02-.05-.08-.08-.16l-.71-1.99c-.06-.17-.2-.26-.43-.26-.05,0-.08.02-.08.05,0,.02.02.04.06.05.05.01.08.03.1.05.02.03.06.1.1.21l.34.94-.95.95s-.07.08-.07.12c0,.06.05.12.12.12Z" data-c="1D706"/>
+          </g>
+        </g>
+      </g>
+      <g data-latex="\partial e^\lambda" data-mml-node="math" data-semantic-annotation="depth:1" data-semantic-attributes="latex:\partial e^\lambda" data-semantic-braille="⠈⠙⠑⠘⠨⠇" data-semantic-children="3" data-semantic-content="0" data-semantic-font="normal" data-semantic-id="4" data-semantic-role="prefix operator" data-semantic-speech="&lt;mark name=&quot;0&quot;/&gt; partial differential &lt;mark name=&quot;1&quot;/&gt; &lt;say-as interpret-as=&quot;character&quot;&gt;e&lt;/say-as&gt; &lt;mark name=&quot;2&quot;/&gt; to the lamda-th &lt;mark name=&quot;3&quot; kind=&quot;LAST&quot;/&gt; power" data-semantic-speech-none="partial differential e to the lamda-th power" data-semantic-summary="&lt;mark name=&quot;0&quot;/&gt; partial differential &lt;mark name=&quot;3&quot;/&gt; power" data-semantic-summary-none="partial differential power" data-semantic-type="prefixop" data-speech-node="true">
+        <g data-latex="\partial" data-mml-node="mi" data-semantic-annotation="depth:2" data-semantic-attributes="latex:\partial" data-semantic-braille="⠈⠙" data-semantic-font="normal" data-semantic-id="0" data-semantic-operator="prefixop,∂" data-semantic-parent="4" data-semantic-role="prefix operator" data-semantic-speech="&lt;mark name=&quot;0&quot;/&gt; partial differential" data-semantic-speech-none="partial differential" data-semantic-summary="&lt;mark name=&quot;0&quot;/&gt; partial differential" data-semantic-summary-none="partial differential" data-semantic-type="operator" data-speech-node="true">
+          <path class="cls-16" d="M107.24,77.36c0-.11-.07-.18-.22-.19.15-.23.38-.35.67-.35.46,0,.68.38.68.87,0,.2-.04.45-.11.76-.08-.34-.3-.52-.63-.52-.38,0-.72.16-1.02.47s-.45.65-.45,1.04c0,.18.06.37.19.56.15.22.39.33.73.33.45,0,.82-.21,1.12-.63.28-.41.58-1.12.58-1.75,0-.35-.09-.65-.27-.89-.19-.27-.47-.4-.81-.4s-.58.11-.75.35c-.13.18-.2.33-.2.45,0,.13.07.19.21.19.15,0,.28-.13.28-.28M108.15,78.71c0,.31-.09.62-.29.93-.21.34-.47.51-.76.51-.33,0-.52-.21-.52-.53,0-.14.03-.33.1-.58s.14-.42.21-.53c.2-.28.44-.43.73-.43.36,0,.52.27.52.63Z" data-c="1D715"/>
+        </g>
+        <g data-latex="\lambda" data-mml-node="msup" data-semantic-annotation="depth:2" data-semantic-attributes="latex:\lambda" data-semantic-braille="⠑⠘⠨⠇" data-semantic-children="1,2" data-semantic-id="3" data-semantic-parent="4" data-semantic-role="latinletter" data-semantic-speech="&lt;mark name=&quot;1&quot;/&gt; &lt;say-as interpret-as=&quot;character&quot;&gt;e&lt;/say-as&gt; &lt;mark name=&quot;2&quot;/&gt; to the lamda-th &lt;mark name=&quot;3&quot; kind=&quot;LAST&quot;/&gt; power" data-semantic-speech-none="e to the lamda-th power" data-semantic-summary="&lt;mark name=&quot;3&quot;/&gt; power" data-semantic-summary-none="power" data-semantic-type="superscript" data-speech-node="true">
+          <g data-latex="e" data-mml-node="mi" data-semantic-annotation="clearspeak:simple;depth:3" data-semantic-attributes="latex:e" data-semantic-braille="⠑" data-semantic-font="italic" data-semantic-id="1" data-semantic-parent="3" data-semantic-prefix="&lt;mark name=&quot;1&quot;/&gt; Base" data-semantic-prefix-none="Base" data-semantic-role="latinletter" data-semantic-speech="&lt;mark name=&quot;1&quot;/&gt; &lt;say-as interpret-as=&quot;character&quot;&gt;e&lt;/say-as&gt;" data-semantic-speech-none="e" data-semantic-summary="&lt;mark name=&quot;1&quot;/&gt; identifier" data-semantic-summary-none="identifier" data-semantic-type="identifier" data-speech-node="true">
+            <path class="cls-16" d="M109.41,79.58c0-.12.02-.28.07-.49h.24c.32,0,.57-.04.75-.11.16-.07.27-.17.33-.29.03-.08.05-.16.05-.23,0-.27-.26-.43-.54-.43-.19,0-.39.05-.58.15-.38.2-.72.65-.72,1.2,0,.51.29.91.79.91.26,0,.5-.06.7-.19.17-.1.29-.21.37-.31.03-.04.05-.08.05-.09,0-.05-.02-.08-.08-.08-.02,0-.05.02-.08.06-.16.22-.37.36-.6.42-.15.04-.27.06-.35.06-.28,0-.41-.27-.41-.55M110.66,78.45c0,.33-.32.49-.96.49h-.17c.09-.33.23-.55.42-.65.15-.08.27-.13.37-.13.18,0,.34.11.34.29Z" data-c="1D452"/>
+          </g>
+          <g data-latex="lambda" data-mml-node="mi" data-semantic-annotation="clearspeak:simple;depth:3" data-semantic-attributes="latex:lambda" data-semantic-braille="⠨⠇" data-semantic-font="italic" data-semantic-id="2" data-semantic-parent="3" data-semantic-prefix="&lt;mark name=&quot;2&quot;/&gt; Exponent" data-semantic-prefix-none="Exponent" data-semantic-role="greekletter" data-semantic-speech="&lt;mark name=&quot;2&quot;/&gt; lamda-th" data-semantic-speech-none="lamda-th" data-semantic-summary="&lt;mark name=&quot;2&quot;/&gt; identifier" data-semantic-summary-none="identifier" data-semantic-type="identifier" data-speech-node="true">
+            <path class="cls-16" d="M111.59,78.21s.08-.02.13-.08l.82-.98c.12.34.22.59.28.77.04.11.06.17.08.2.04.05.11.08.2.08h.07s.05-.02.05-.05c0,0,0-.02-.02-.04-.02-.02-.05-.08-.08-.16l-.71-1.99c-.06-.17-.2-.26-.43-.26-.05,0-.08.02-.08.05,0,.02.02.04.06.05.05.01.08.03.1.05.02.03.06.1.1.21l.34.94-.95.95s-.07.08-.07.12c0,.06.05.12.12.12Z" data-c="1D706"/>
+          </g>
+        </g>
+      </g>
+      <text class="cls-12" transform="translate(66.7 67.39)"><tspan x="0" y="0">area 1</tspan></text>
+      <text class="cls-17" transform="translate(49.22 62.77)"><tspan x="0" y="0">area 2</tspan></text>
+    </g>
+  </g>
+</svg>
