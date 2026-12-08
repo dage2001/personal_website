@@ -31,7 +31,7 @@
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/jpswalsh/academicons@1/css/academicons.min.css">
 
   <!-- Styles -->
-  <link rel="stylesheet" href="/assets/main.css?v=1796752373">
+  <link rel="stylesheet" href="/assets/main.css?v=1796771156">
   <link rel="canonical" href="/notes/notes-on-morse-bott-theory/zh/">
   
     
@@ -40,7 +40,7 @@
       
     
   
-  <link rel="icon" href="/favicon.ico?v=1796752373" sizes="any">
+  <link rel="icon" href="/favicon.ico?v=1796771156" sizes="any">
   <link rel="alternate" type="application/rss+xml" title="Junda Wang" href="/feed.xml">
 
   <!-- Accent color from config -->
@@ -523,7 +523,7 @@ p,&amp;f(p)\in(-\infty,a]\\
   <li>重复这一过程获得嵌套空间<span class="math-inline" role="math">\(X^{(0)}\subseteq X^{(1)} \subseteq X^{(2)}\subseteq\cdots\)</span>，而最终的CW复形<span class="math-inline" role="math">\(X=\bigcup_{k=0}^\infty X^{(k)}\)</span>具有弱拓扑。</li>
 </ol>
 
-<p>可以注意到，我们先前构造次水平集和CW复形还存在一个显著差异，即胞腔并不一定总是按从低维到高维的顺序粘接的，因此还不能说次水平集构造的流形<span class="math-inline" role="math">\(\man\)</span>一定是CW复形——实际上也不是，虽然<strong>同伦等价却有可能不同胚</strong>。所以接下来我们的讨论总是在<strong>同伦等价</strong>意义下进行。首先不加证明地给出两个引理（证明见<em>Morse Theory</em>, Milnor, 1968）：</p>
+<p>可以注意到，我们先前构造次水平集和CW复形还存在一个显著差异，即胞腔并不一定总是按从低维到高维的顺序粘接的，因此还不能说次水平集构造的流形<span class="math-inline" role="math">\(\man\)</span>一定是CW复形——实际上也不是，虽然<strong>同伦等价却有可能不同胚</strong>。所以接下来我们的讨论总是在<strong>同伦等价</strong>意义下进行。首先不加证明地给出三个引理（证明见<em>Morse Theory</em>, Milnor, 1968）：</p>
 
 <aside class="callout callout-math" data-callout="math" aria-label="(1.4.1) 粘合方法可变">
 <div class="callout-title"><span class="callout-icon" aria-hidden="true"></span>(1.4.1) 粘合方法可变</div>
@@ -539,14 +539,67 @@ p,&amp;f(p)\in(-\infty,a]\\
 </div>
 </aside>
 
-<p>现在我们可以给出本节的主要定理并加以证明：</p>
-
-<aside class="callout callout-math" data-callout="math" aria-label="(1.4.3)">
-<div class="callout-title"><span class="callout-icon" aria-hidden="true"></span>(1.4.3)</div>
+<aside class="callout callout-math" data-callout="math" aria-label="(1.4.3) 胞腔逼近定理（Cellular Approximation Theorem）">
+<div class="callout-title"><span class="callout-icon" aria-hidden="true"></span>(1.4.3) 胞腔逼近定理（Cellular Approximation Theorem）</div>
 <div class="callout-content">
-
+<p>设<span class="math-inline" role="math">\(X,Y\)</span>为 CW 复形，且<span class="math-inline" role="math">\(f:X\rightarrow Y\)</span> 为连续映射。则存在一个胞腔映射<span class="math-inline" role="math">\(\widetilde f:X\longrightarrow Y\)</span>使得<span class="math-inline" role="math">\(f\simeq\widetilde f\)</span>，且对于任意 <span class="math-inline" role="math">\(k\geq0\)</span>，均有<span class="math-inline" role="math">\(\widetilde f(X^{(k)})\subseteq Y^{(k)}\)</span>其中<span class="math-inline" role="math">\(X^{(k)}\)</span>和<span class="math-inline" role="math">\(Y^{(k)}\)</span>分别表示两个 CW 复形的<span class="math-inline" role="math">\(k\)</span>维骨架。</p>
 </div>
 </aside>
+
+<p>现在我们可以给出本节的主要定理并加以证明：</p>
+
+<aside class="callout callout-math" data-callout="math" aria-label="(1.4.4) CW复形同伦定理">
+<div class="callout-title"><span class="callout-icon" aria-hidden="true"></span>(1.4.4) CW复形同伦定理</div>
+<div class="callout-content">
+<p>对于一个光滑流形<span class="math-inline" role="math">\(\man\)</span>，其上一个光滑实值函数<span class="math-inline" role="math">\(f\)</span>存在一系列非退化临界点，该函数定义出的<span class="math-inline" role="math">\(\man^a\)</span>都是紧集，则可知对于任意的次水平集<span class="math-inline" role="math">\(\man^a\)</span>都存在一个CW复形<span class="math-inline" role="math">\(K^a\)</span>，满足</p>
+<ul>
+    <li>次水平集与CW复形同伦等价，即<span class="math-inline" role="math">\(\man^a\simeq K^a\)</span>；</li>
+    <li>其中指数为<span class="math-inline" role="math">\(\lambda\)</span>的每个临界点对应<span class="math-inline" role="math">\(K^a\)</span>中的一个<span class="math-inline" role="math">\(\lambda\)</span>维胞腔。</li>
+  </ul>
+
+  <p>同样地，对整体流形<span class="math-inline" role="math">\(\man\)</span>存在一个CW复形<span class="math-inline" role="math">\(K\)</span>，满足</p>
+  <ul>
+    <li><span class="math-inline" role="math">\(\man\simeq K\)</span>；</li>
+    <li>指数为<span class="math-inline" role="math">\(\lambda\)</span>的每个临界点对应<span class="math-inline" role="math">\(K\)</span>中的一个<span class="math-inline" role="math">\(\lambda\)</span>维胞腔，有数量关系<span class="math-inline" role="math">\(c_\lambda(K)=m_\lambda(f,\man)\)</span>。</li>
+  </ul>
+</div>
+</aside>
+
+<p><strong>证明：</strong> 令<span class="math-inline" role="math">\(c_1&lt;c_2&lt;c_3&lt;\cdots\)</span>为<span class="math-inline" role="math">\(f\)</span>的临界值，因为<span class="math-inline" role="math">\(\man^a\)</span>紧致以及临界点非退化，有限临界值必须对应有限数量的临界点，因此<span class="math-inline" role="math">\(\{c_i\}\)</span>不存在有限聚点。选择另一序列<span class="math-inline" role="math">\(\{a_i\}\)</span>满足</p>
+
+<div class="math-display" role="math">\[a_0&lt;c_1&lt;a_1&lt;c_2&lt;\cdots&lt;c_i&lt;a_i&lt;\cdots
+\tag{31}\]</div>
+
+<p>则对应的次水平集满足</p>
+
+<div class="math-display" role="math">\[\varnothing=\man^{a_0}\subset \man^{a_1} \subset \man^{a_2}\subset\cdots
+\tag{32}\]</div>
+
+<p>空次水平集合作为归纳法起点，对应空CW复形。假设已经存在CW复形<span class="math-inline" role="math">\(K^{a_i}\)</span>以及由映射<span class="math-inline" role="math">\(h_i\)</span>定义的同伦等价<span class="math-inline" role="math">\(\man^{a_i}\simeq K^{a_i}\)</span>，且根据定理(1.3.1)和定理(1.3.3)很容易知道<span class="math-inline" role="math">\(\man^{a_{i+1}}\simeq \man^{a_i}\cup_\varphi e^\lambda\)</span>。可用引理(1.4.2)替换右侧的粘合空间</p>
+
+<div class="math-display" role="math">\[\man^{a_{i+1}}\simeq \man^{a_i}\cup_\varphi e^\lambda\simeq K^{a_i}\cup_{h_i\circ\varphi} e^\lambda
+\tag{33}\]</div>
+
+<p>随后替换粘合方法，要求胞腔的只能粘到<span class="math-inline" role="math">\(K^{a_i}\)</span>复形的<span class="math-inline" role="math">\((\lambda-1)\)</span>维骨架上，即<span class="math-inline" role="math">\(\psi:\partial e^\lambda \rightarrow (K^{a_i})^{(\lambda-1)}\subset K^{a_i}\)</span>。引理(1.4.3)保证该粘合映射与原映射同伦<span class="math-inline" role="math">\(\psi\simeq h_i\circ\varphi\)</span>，而引理(1.4.1)保证该替换能维持同伦等价</p>
+
+<div class="math-display" role="math">\[K^{a_i}\cup_{h_i\circ\varphi} e^\lambda \simeq K^{a_i}\cup_{\psi} e^\lambda
+\tag{34}\]</div>
+
+<p>新粘合映射只作用于<span class="math-inline" role="math">\((\lambda-1)\)</span>维骨架，因此右侧仍然是CW复形，且同伦等价于原次水平集，记为<span class="math-inline" role="math">\(K^{a_{i+1}}\simeq \man^{a_{i+1}}\)</span>。至此我们完成一次归纳。上述过程实际上构成了一个交换图</p>
+
+<div class="math-display" role="math">\[\begin{CD}
+\man^{a_0} @&gt;&gt;&gt; \man^{a_1} @&gt;&gt;&gt; \man^{a_2} @&gt;&gt;&gt; \cdots @&gt;&gt;&gt; \man\\
+@V{h_0}V{\simeq}V @V{h_1}V{\simeq}V @V{h_2}V{\simeq}V
+@. @V{h}V{\simeq}V\\
+K_0 @&gt;&gt;&gt; K_1 @&gt;&gt;&gt; K_2 @&gt;&gt;&gt; \cdots @&gt;&gt;&gt; K
+\end{CD}
+\tag{35}\]</div>
+
+<ul>
+  <li>若临界点有限而<span class="math-inline" role="math">\(\man\)</span>紧致，定理已经得到证明；</li>
+  <li>若临界点有限而<span class="math-inline" role="math">\(\man\)</span>非紧致，可将其收缩到包含所有临界点的最小紧致次水平集，定理显然也成立；</li>
+  <li>若临界点无限，可构造直积限并使用Whitehead定理同样证明，这里不再赘述。</li>
+</ul>
 
     </div>
   </article>
@@ -588,10 +641,10 @@ p,&amp;f(p)\in(-\infty,a]\\
 </footer>
 
 <script src="/assets/javascript/bootstrap/bootstrap.bundle.min.js"></script>
-<script src="/assets/js/site.js?v=1796752373"></script>
+<script src="/assets/js/site.js?v=1796771156"></script>
 
 <div id="mermaid-config" hidden data-site="{&quot;theme&quot;:&quot;base&quot;}" data-page="null"></div>
-<script type="module" src="/assets/js/mermaid.js?v=1796752373"></script>
+<script type="module" src="/assets/js/mermaid.js?v=1796771156"></script>
 
 
 
