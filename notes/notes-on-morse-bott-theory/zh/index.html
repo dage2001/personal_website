@@ -31,7 +31,7 @@
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/jpswalsh/academicons@1/css/academicons.min.css">
 
   <!-- Styles -->
-  <link rel="stylesheet" href="/assets/main.css?v=1796771156">
+  <link rel="stylesheet" href="/assets/main.css?v=1796845628">
   <link rel="canonical" href="https://jordan-wang.win/notes/notes-on-morse-bott-theory/zh/">
   
     
@@ -40,7 +40,7 @@
       
     
   
-  <link rel="icon" href="/favicon.ico?v=1796771156" sizes="any">
+  <link rel="icon" href="/favicon.ico?v=1796845628" sizes="any">
   <link rel="alternate" type="application/rss+xml" title="Junda Wang" href="https://jordan-wang.win/feed.xml">
 
   <!-- Accent color from config -->
@@ -166,7 +166,7 @@ window.MathJax = {
     <header class="post-header">
     <h1 itemprop="name headline">【札记】Morse-Bott理论</h1>
     <p class="post-meta text-muted">
-      <time datetime="2026-12-08T00:00:00+00:00" itemprop="datePublished">Dec 8, 2026</time>
+      <time datetime="2026-12-09T00:00:00+00:00" itemprop="datePublished">Dec 9, 2026</time>
       
     </p>
     
@@ -574,7 +574,7 @@ p,&amp;f(p)\in(-\infty,a]\\
 \man^{a_0} @&gt;&gt;&gt; \man^{a_1} @&gt;&gt;&gt; \man^{a_2} @&gt;&gt;&gt; \cdots @&gt;&gt;&gt; \man\\
 @V{h_0}V{\simeq}V @V{h_1}V{\simeq}V @V{h_2}V{\simeq}V
 @. @V{h}V{\simeq}V\\
-K_0 @&gt;&gt;&gt; K_1 @&gt;&gt;&gt; K_2 @&gt;&gt;&gt; \cdots @&gt;&gt;&gt; K
+K^0 @&gt;&gt;&gt; K^1 @&gt;&gt;&gt; K^2 @&gt;&gt;&gt; \cdots @&gt;&gt;&gt; K
 \end{CD}
 \tag{35}\]</div>
 
@@ -583,6 +583,120 @@ K_0 @&gt;&gt;&gt; K_1 @&gt;&gt;&gt; K_2 @&gt;&gt;&gt; \cdots @&gt;&gt;&gt; K
   <li>若临界点有限而<span class="math-inline" role="math">\(\man\)</span>非紧致，可将其收缩到包含所有临界点的最小紧致次水平集，定理显然也成立；</li>
   <li>若临界点无限，可构造直积限并使用Whitehead定理同样证明，这里不再赘述。</li>
 </ul>
+
+<hr />
+<h3 id="15-morse不等式">1.5 Morse不等式</h3>
+<p>时间回到Morse最初建立该理论的1920年前后，彼时CW复形理论并未完全成型，因此最初的Morse走的是一个比1.4节略弱的路线。相较于直接研究同伦等价，Morse选择了用<strong>相对同调（relative homology）</strong> 的方法构造<strong>长正合列（long exact sequence）</strong>，并最终将各阶临界点数量与流形的Betti数<span class="math-inline" role="math">\(b_k=\dim H_k(\man;\mathbb{F})\)</span>建立联系。</p>
+<h4 id="151-相对同调">1.5.1 相对同调</h4>
+<p>在进入正题之前，先回顾一下相对同调和正合链的基础概念。我们知道，基础的奇异同调（singular homology）中链复形上的一系列边界算子<span class="math-inline" role="math">\(\partial_k: C_k\rightarrow C_{k-1}\)</span>因为满足<span class="math-inline" role="math">\(\partial_{k}\circ\partial_{k+1}\)</span>，因此可以很自然地诱导出一个长正合列</p>
+
+<div class="math-display" role="math">\[\begin{CD}
+\cdots @&gt;{\partial_{k+1}}&gt;&gt; C_k @&gt;{\partial_k}&gt;&gt; C_{k-1} @&gt;{\partial_{k-1}}&gt;&gt; \cdots @&gt;{\partial_2}&gt;&gt; C_1 @&gt;{\partial_1}&gt;&gt; C_0 @&gt;{\partial_0}&gt;&gt;0
+\end{CD}
+\tag{36}\]</div>
+
+<p>通常的拓扑研究一个拓扑空间<span class="math-inline" role="math">\(X\)</span>上的链，而相对拓扑则研究相对其子空间<span class="math-inline" role="math">\(A\subseteq X\)</span>的链。此时可以定义出三个天然构成短正合列的链复形，即</p>
+
+<div class="math-display" role="math">\[\begin{CD}
+0 @&gt;&gt;&gt; C_k(A) @&gt;{i_k}&gt;&gt; C_k(X) @&gt;{\pi_k}&gt;&gt; C_k(X,A)\equiv \frac{C_k(X)}{C_k(A)} @&gt;&gt;&gt; 0
+\end{CD}
+\tag{37}\]</div>
+
+<p>其中涉及两个映射</p>
+<ul>
+  <li><strong>包含映射（inclusion map）：</strong> <span class="math-inline" role="math">\(i_k(a)=a,\,a\in A\subseteq X\)</span>仅是将<span class="math-inline" role="math">\(A\)</span>嵌入到<span class="math-inline" role="math">\(X\)</span>中，显然是单射；</li>
+  <li><strong>商映射（quotient map）：</strong> <span class="math-inline" role="math">\(\pi_k(x)=[x],\,x\in X\)</span>将<span class="math-inline" role="math">\(X\)</span>中相差一个<span class="math-inline" role="math">\(A\)</span>中元素的两者等同，显然是满射。</li>
+</ul>
+
+<p>此二者均与边界算子对易，即<span class="math-inline" role="math">\(\partial\circ i=i\circ \partial\)</span>和<span class="math-inline" role="math">\(\bar{\partial}\circ\pi =\pi\circ \partial\)</span>，因此自然存在交换图</p>
+
+<div class="math-display" role="math">\[\begin{CD}
+@. \vdots @. \vdots @. \vdots\\
+@. @V{\partial}VV @V{\partial}VV
+@V{\overline{\partial}}VV @.\\
+0 @&gt;&gt;&gt; C_{k+1}(A) @&gt;{i}&gt;&gt; C_{k+1}(X)
+@&gt;{\pi}&gt;&gt; C_{k+1}(X,A) @&gt;&gt;&gt; 0\\
+@. @V{\partial}VV @V{\partial}VV
+@V{\overline{\partial}}VV @.\\
+0 @&gt;&gt;&gt; C_k(A) @&gt;{i}&gt;&gt; C_k(X)
+@&gt;{\pi}&gt;&gt; C_k(X,A) @&gt;&gt;&gt; 0\\
+@. @V{\partial}VV @V{\partial}VV
+@V{\overline{\partial}}VV @.\\
+0 @&gt;&gt;&gt; C_{k-1}(A) @&gt;{i}&gt;&gt; C_{k-1}(X)
+@&gt;{\pi}&gt;&gt; C_{k-1}(X,A) @&gt;&gt;&gt; 0\\
+@. @V{\partial}VV @V{\partial}VV
+@V{\overline{\partial}}VV @.\\
+@. \vdots @. \vdots @. \vdots\\
+\end{CD}
+\tag{38}\]</div>
+
+<p>但对于对应的同调群<span class="math-inline" role="math">\(H_k(\cdot)=\ker \partial_k / \mathrm{im}\, \partial_{k+1}\)</span>，则不一定存在类似的短正合性，仅能写</p>
+
+<div class="math-display" role="math">\[\begin{CD}
+H_k(A) @&gt;{i_k}&gt;&gt; H_k(X) @&gt;{\pi_k}&gt;&gt; H_k(X,A)
+\end{CD}
+\tag{39}\]</div>
+
+<p>原因是嵌入映射<span class="math-inline" role="math">\(i\)</span>不一定单射，且商映射<span class="math-inline" role="math">\(\pi\)</span>也不一定满射。例如取<span class="math-inline" role="math">\(A=S^1\subset X=D^2\)</span></p>
+<ul>
+  <li><span class="math-inline" role="math">\(H_1(A)\cong \mathbb{F},\,H_1(X)=0, H_1(X,A)=0\)</span>，此时<span class="math-inline" role="math">\(i\)</span>必不单射；</li>
+  <li><span class="math-inline" role="math">\(H_2(A)=0, H_2(X)=0,\,H_2(X,A)\cong \mathbb{F}\)</span>，此时<span class="math-inline" role="math">\(\pi\)</span>必不满射。</li>
+</ul>
+
+<p>直观上讲，这说明非平凡的相对同调并不能直接对应非平凡的绝对同调，将<strong>相对同调提升为绝对同调可能存在障碍（obstruction）</strong>。而这种障碍可以反映到两个角度</p>
+<ul>
+  <li><strong>单射性障碍：</strong> 本身存在的同调在嵌入过程中被消灭；</li>
+  <li><strong>满射性障碍：</strong> 本应生成的同调在嵌入过程中未生成。</li>
+</ul>
+
+<p>注意到这种障碍总是由一类无法由添加<span class="math-inline" role="math">\(A\)</span>中链补全为<span class="math-inline" role="math">\(X\)</span>中闭链的相对闭链导致，如上述例子中，我们无法通过将<span class="math-inline" role="math">\(S^1\)</span>中的弧线段粘到圆盘<span class="math-inline" role="math">\(D^2\)</span>上使其变为闭合球面。为了描述这种障碍，我们可以引入第三种映射——<strong>连接同态（connecting homomorphism）</strong>，<span class="math-inline" role="math">\(\delta_k:H_k(X,A)\rightarrow H_{k-1}(A)\)</span>。该映射将一个相对闭链<span class="math-inline" role="math">\(\bar{c}\in C_k(X,A)\)</span>提升为一个<span class="math-inline" role="math">\(X\)</span>中的（不一定闭的）链<span class="math-inline" role="math">\(c\in C_k(X)\)</span>。根据商映射的定义，有<span class="math-inline" role="math">\(\pi_k(c)=\bar{c}\)</span>，因此</p>
+
+<div class="math-display" role="math">\[\pi_{k-1}(\partial_k c)=\bar{\partial}_k\pi_k(c)=\bar{\partial}_k\bar{c}=0\Rightarrow\partial_k c\in\ker \pi_{k-1}=\mathrm{im}\,i_{k-1}=C_{k-1}(A)
+\tag{40}\]</div>
+
+<p>这说明提升后<span class="math-inline" role="math">\(c\)</span>的边界一定完全位于<span class="math-inline" role="math">\(A\)</span>中。又因为<span class="math-inline" role="math">\(\partial_{k-1}\partial_k c=0\)</span>，可知<span class="math-inline" role="math">\(\partial_k c\)</span>必然是<span class="math-inline" role="math">\((k-1)\)</span>维闭链。可用其同调等价类定义映射</p>
+
+<div class="math-display" role="math">\[\delta_k([\bar{c}]) = [\partial_k c],\quad [\bar{c}]\in H_k(X,A),\,[\partial_k c]\in H_{k-1}(A)
+\tag{41}\]</div>
+
+<p>可验证其取值</p>
+<ul>
+  <li>当<span class="math-inline" role="math">\(c\)</span>本身为闭链时：<span class="math-inline" role="math">\(\partial_k c=0,\,\delta_k([\bar{c}])=0\)</span></li>
+  <li>当<span class="math-inline" role="math">\(c\)</span>本身不为闭链，但可以补全为<span class="math-inline" role="math">\(X\)</span>中闭链时：<span class="math-inline" role="math">\(\partial_k c\neq0\)</span>，但存在<span class="math-inline" role="math">\(a\in C_k(A)\)</span>使得<span class="math-inline" role="math">\(\partial_k (c+a)=0\)</span>，而因为<span class="math-inline" role="math">\(\partial_k a\in \mathrm{im}\,\partial_k\)</span>，因此<span class="math-inline" role="math">\(\delta_k([\bar{c}])=[\partial_k c]=0\)</span>；</li>
+  <li>当<span class="math-inline" role="math">\(c\)</span>本身不为闭链，且不能补全为<span class="math-inline" role="math">\(X\)</span>中闭链时：<span class="math-inline" role="math">\(\delta_k([\bar{c}])\neq0\)</span>。</li>
+</ul>
+
+<p>从链复形上的交换图看，我们完成了一个如下的图追踪（diagram chasing）</p>
+
+<div class="math-display" role="math">\[\begin{CD}
+C_k(A) @. C_k(X)
+@&lt;\text{(1) lift}&lt;&lt; C_k(X,A) \\
+@. @VV\text{(2) boundary}V
+@.\\
+ C_{k-1}(A) @&lt;\text{(3) restrict}&lt;&lt; C_{k-1}(X)
+@. C_{k-1}(X,A) 
+\end{CD}
+\tag{42}\]</div>
+
+<p>虽然短正合性不再被满足，但实际上可以继续保持长正合性。此时交换图可以诱导出一个关于各阶同调的长正合列</p>
+
+<div class="math-display" role="math">\[\begin{CD}
+0 @&gt;&gt;&gt; H_n(A) @&gt;{i_*}&gt;&gt; H_n(X) @&gt;{\pi_*}&gt;&gt; H_n(X,A) @&gt;{\delta_n}&gt;&gt; \\
+@.\\
+@&gt;{\delta_n}&gt;&gt; H_{n-1}(A) @&gt;{i_*}&gt;&gt; H_{n-1}(X) @&gt;{\pi_*}&gt;&gt; H_{n-1}(X,A) @&gt;{\delta_{n-1}}&gt;&gt; \\
+@.\\
+@. \vdots @. \vdots @. \vdots \\
+@.\\
+@&gt;{\delta_{n-1}}&gt;&gt; H_1(A) @&gt;{i_*}&gt;&gt; H_1(X) @&gt;{\pi_*}&gt;&gt; H_1(X,A) @&gt;{\delta_1}&gt;&gt;\\
+@.\\
+@&gt;{\delta_1}&gt;&gt; H_0(A) @&gt;{i_*}&gt;&gt; H_0(X) @&gt;{\pi_*}&gt;&gt; H_0(X,A) @&gt;&gt;&gt; 0
+\end{CD}
+\tag{43}\]</div>
+
+<p>而Morse不等式正是基于这一长正合列。</p>
+
+<hr />
+<h4 id="152-次水平集过滤--morse不等式">1.5.2 次水平集过滤 &amp; Morse不等式</h4>
 
     </div>
   </article>
@@ -624,10 +738,10 @@ K_0 @&gt;&gt;&gt; K_1 @&gt;&gt;&gt; K_2 @&gt;&gt;&gt; \cdots @&gt;&gt;&gt; K
 </footer>
 
 <script src="/assets/javascript/bootstrap/bootstrap.bundle.min.js"></script>
-<script src="/assets/js/site.js?v=1796771156"></script>
+<script src="/assets/js/site.js?v=1796845628"></script>
 
 <div id="mermaid-config" hidden data-site="{&quot;theme&quot;:&quot;base&quot;}" data-page="null"></div>
-<script type="module" src="/assets/js/mermaid.js?v=1796771156"></script>
+<script type="module" src="/assets/js/mermaid.js?v=1796845628"></script>
 
 
 
