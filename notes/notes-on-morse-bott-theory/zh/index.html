@@ -31,7 +31,7 @@
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/jpswalsh/academicons@1/css/academicons.min.css">
 
   <!-- Styles -->
-  <link rel="stylesheet" href="/assets/main.css?v=1796925385">
+  <link rel="stylesheet" href="/assets/main.css?v=1796944863">
   <link rel="canonical" href="https://jordan-wang.win/notes/notes-on-morse-bott-theory/zh/">
   
     
@@ -40,7 +40,7 @@
       
     
   
-  <link rel="icon" href="/favicon.ico?v=1796925385" sizes="any">
+  <link rel="icon" href="/favicon.ico?v=1796944863" sizes="any">
   <link rel="alternate" type="application/rss+xml" title="Junda Wang" href="https://jordan-wang.win/feed.xml">
 
   <!-- Accent color from config -->
@@ -802,7 +802,7 @@ C_k(A) @. C_k(X)
 </aside>
 
 <h3 id="20-微扰与对称性">2.0 微扰与对称性</h3>
-<p>相较于经典Morse理论，Morse-Bott理论允许临界点退化，此时孤立的临界点获得简并，构成连续的临界流形。简单的胞腔附加方案在此时不再有效，因而我们无法完全照搬先前建立的CW复形定理研究流形的同伦结构。一种思路是人为给光滑函数<span class="math-inline" role="math">\(f\)</span>引入足够小的<strong>微扰</strong>，既能破坏简并的临界流形，又能不损失原有高阶临界点提供的拓扑信息。下面我们处理一个包含极小值位于<span class="math-inline" role="math">\(0\)</span>的光滑退化临界流形（基态简并）的简单情况</p>
+<p>相较于经典Morse理论，Morse-Bott理论允许临界点退化，此时孤立的临界点获得连续简并，构成临界子流形。简单的胞腔附加方案在此时不再有效，因而我们无法完全照搬先前建立的CW复形来研究流形的同伦结构。一种思路是人为给光滑函数<span class="math-inline" role="math">\(f\)</span>引入足够小的<strong>微扰</strong>，既能破坏简并的临界流形使其重新符合Morse理论的使用条件，又能尽可能多地保留原有拓扑信息。下面的例子展示了如何通过引入微扰并套用Morse理论，将退化临界流形（简并基态）的同伦贡献从整体流形的同伦群中隔离出来</p>
 
 <aside class="callout callout-math" data-callout="math" aria-label="(2.0.1) 同伦群稳定性（Homotopy Stability）">
 <div class="callout-title"><span class="callout-icon" aria-hidden="true"></span>(2.0.1) 同伦群稳定性（Homotopy Stability）</div>
@@ -848,7 +848,9 @@ C_k(A) @. C_k(X)
 <div class="math-display" role="math">\[\pi_r(\man,\man^0)=0,\quad r&lt;\lambda_0
 \tag{65}\]</div>
 
-<p>这一定理说明即使函数出现退化临界点，我们实际上也可以通过将临界子流形认同为一个点来恢复Morse理论的适用条件。只要高能临界点的指标足够大，其低阶同伦几乎不会受到简并基态本身的拓扑影响。</p>
+<p>这一定理说明高阶临界点相对于简并基态不贡献任何低阶同伦，一个体系的低阶同伦群完全取决于简并基态的内部同伦结构。特别地，对于一系列维数<span class="math-inline" role="math">\(N\)</span>不断增大的系统，且随着维数不断增大，非基态的临界点将获得越来越多的不稳定方向，即<span class="math-inline" role="math">\(\lambda_{N\rightarrow\infty}(p\notin \man^0)\rightarrow\infty\)</span>，此时非基态临界点对于整个系统的同伦结构贡献越来越少。固定某一同伦阶数<span class="math-inline" role="math">\(r\)</span>，几乎必然地可以说<span class="math-inline" role="math">\(\pi_r(\man)\cong\pi_r(\man^0)\)</span>，这正是Bott周期律的关键机制。而正是借助微扰思想，Milnor在完全没有触及Morse-Bott理论的情况下，也能在一定程度上讨论存在退化临界点的情况。</p>
+
+<p>一个自然的问题是：既然微扰法确实能在某些条件下给出正确的同伦，那为什么我们还需要Morse-Bott理论？或者换句话说，如果Morse-Bott理论是必要的，什么信息被微扰丢掉了？</p>
 
     </div>
   </article>
@@ -890,10 +892,10 @@ C_k(A) @. C_k(X)
 </footer>
 
 <script src="/assets/javascript/bootstrap/bootstrap.bundle.min.js"></script>
-<script src="/assets/js/site.js?v=1796925385"></script>
+<script src="/assets/js/site.js?v=1796944863"></script>
 
 <div id="mermaid-config" hidden data-site="{&quot;theme&quot;:&quot;base&quot;}" data-page="null"></div>
-<script type="module" src="/assets/js/mermaid.js?v=1796925385"></script>
+<script type="module" src="/assets/js/mermaid.js?v=1796944863"></script>
 
 
 
