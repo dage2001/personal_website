@@ -31,7 +31,7 @@
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/jpswalsh/academicons@1/css/academicons.min.css">
 
   <!-- Styles -->
-  <link rel="stylesheet" href="/assets/main.css?v=1796858658">
+  <link rel="stylesheet" href="/assets/main.css?v=1796868854">
   <link rel="canonical" href="/notes/notes-on-morse-bott-theory/zh/">
   
     
@@ -40,7 +40,7 @@
       
     
   
-  <link rel="icon" href="/favicon.ico?v=1796858658" sizes="any">
+  <link rel="icon" href="/favicon.ico?v=1796868854" sizes="any">
   <link rel="alternate" type="application/rss+xml" title="Junda Wang" href="/feed.xml">
 
   <!-- Accent color from config -->
@@ -183,7 +183,7 @@ window.MathJax = {
     <header class="post-header">
     <h1 itemprop="name headline">【札记】Morse-Bott理论</h1>
     <p class="post-meta text-muted">
-      <time datetime="2026-12-09T00:00:00+00:00" itemprop="datePublished">Dec 9, 2026</time>
+      <time datetime="2026-12-10T00:00:00+00:00" itemprop="datePublished">Dec 10, 2026</time>
       
     </p>
     
@@ -243,6 +243,7 @@ window.MathJax = {
 \newcommand{\tp}{\mathrm{T}}
 \newcommand{\man}{\mathcal{M}}
 \newcommand{\hess}{\mathcal{H}}
+\newcommand{\im}{\mathrm{im}\,}
 m_0-m_1+m_2=2
 \tag{1}\]</div>
 
@@ -647,7 +648,7 @@ K^0 @&gt;&gt;&gt; K^1 @&gt;&gt;&gt; K^2 @&gt;&gt;&gt; \cdots @&gt;&gt;&gt; K
 \end{CD}
 \tag{38}\]</div>
 
-<p>但对于对应的同调群<span class="math-inline" role="math">\(H_k(\cdot)=\ker \partial_k / \mathrm{im}\, \partial_{k+1}\)</span>，则不一定存在类似的短正合性，仅能写</p>
+<p>但对于对应的同调群<span class="math-inline" role="math">\(H_k(\cdot)=\ker \partial_k / \im \partial_{k+1}\)</span>，则不一定存在类似的短正合性，仅能写</p>
 
 <div class="math-display" role="math">\[\begin{CD}
 H_k(A) @&gt;{i_k}&gt;&gt; H_k(X) @&gt;{\pi_k}&gt;&gt; H_k(X,A)
@@ -668,7 +669,7 @@ H_k(A) @&gt;{i_k}&gt;&gt; H_k(X) @&gt;{\pi_k}&gt;&gt; H_k(X,A)
 
 <p>注意到这种障碍总是由一类无法由添加<span class="math-inline" role="math">\(A\)</span>中链补全为<span class="math-inline" role="math">\(X\)</span>中闭链的相对闭链导致，如上述例子中，我们无法通过将<span class="math-inline" role="math">\(S^1\)</span>中的弧线段粘到圆盘<span class="math-inline" role="math">\(D^2\)</span>上使其变为闭合球面。为了描述这种障碍，我们可以引入第三种映射——<strong>连接同态（connecting homomorphism）</strong>，<span class="math-inline" role="math">\(\delta_k:H_k(X,A)\rightarrow H_{k-1}(A)\)</span>。该映射将一个相对闭链<span class="math-inline" role="math">\(\bar{c}\in C_k(X,A)\)</span>提升为一个<span class="math-inline" role="math">\(X\)</span>中的（不一定闭的）链<span class="math-inline" role="math">\(c\in C_k(X)\)</span>。根据商映射的定义，有<span class="math-inline" role="math">\(\pi_k(c)=\bar{c}\)</span>，因此</p>
 
-<div class="math-display" role="math">\[\pi_{k-1}(\partial_k c)=\bar{\partial}_k\pi_k(c)=\bar{\partial}_k\bar{c}=0\Rightarrow\partial_k c\in\ker \pi_{k-1}=\mathrm{im}\,i_{k-1}=C_{k-1}(A)
+<div class="math-display" role="math">\[\pi_{k-1}(\partial_k c)=\bar{\partial}_k\pi_k(c)=\bar{\partial}_k\bar{c}=0\Rightarrow\partial_k c\in\ker \pi_{k-1}=\im i_{k-1}=C_{k-1}(A)
 \tag{40}\]</div>
 
 <p>这说明提升后<span class="math-inline" role="math">\(c\)</span>的边界一定完全位于<span class="math-inline" role="math">\(A\)</span>中。又因为<span class="math-inline" role="math">\(\partial_{k-1}\partial_k c=0\)</span>，可知<span class="math-inline" role="math">\(\partial_k c\)</span>必然是<span class="math-inline" role="math">\((k-1)\)</span>维闭链。可用其同调等价类定义映射</p>
@@ -679,7 +680,7 @@ H_k(A) @&gt;{i_k}&gt;&gt; H_k(X) @&gt;{\pi_k}&gt;&gt; H_k(X,A)
 <p>可验证其取值</p>
 <ul>
   <li>当<span class="math-inline" role="math">\(c\)</span>本身为闭链时：<span class="math-inline" role="math">\(\partial_k c=0,\,\delta_k([\bar{c}])=0\)</span></li>
-  <li>当<span class="math-inline" role="math">\(c\)</span>本身不为闭链，但可以补全为<span class="math-inline" role="math">\(X\)</span>中闭链时：<span class="math-inline" role="math">\(\partial_k c\neq0\)</span>，但存在<span class="math-inline" role="math">\(a\in C_k(A)\)</span>使得<span class="math-inline" role="math">\(\partial_k (c+a)=0\)</span>，而因为<span class="math-inline" role="math">\(\partial_k a\in \mathrm{im}\,\partial_k\)</span>，因此<span class="math-inline" role="math">\(\delta_k([\bar{c}])=[\partial_k c]=0\)</span>；</li>
+  <li>当<span class="math-inline" role="math">\(c\)</span>本身不为闭链，但可以补全为<span class="math-inline" role="math">\(X\)</span>中闭链时：<span class="math-inline" role="math">\(\partial_k c\neq0\)</span>，但存在<span class="math-inline" role="math">\(a\in C_k(A)\)</span>使得<span class="math-inline" role="math">\(\partial_k (c+a)=0\)</span>，而因为<span class="math-inline" role="math">\(\partial_k a\in \im\partial_k\)</span>，因此<span class="math-inline" role="math">\(\delta_k([\bar{c}])=[\partial_k c]=0\)</span>；</li>
   <li>当<span class="math-inline" role="math">\(c\)</span>本身不为闭链，且不能补全为<span class="math-inline" role="math">\(X\)</span>中闭链时：<span class="math-inline" role="math">\(\delta_k([\bar{c}])\neq0\)</span>。</li>
 </ul>
 
@@ -717,12 +718,7 @@ C_k(A) @. C_k(X)
 <aside class="callout callout-math" data-callout="math" aria-label="(1.5.1) 切除定理（Excision Theorem）">
 <div class="callout-title"><span class="callout-icon" aria-hidden="true"></span>(1.5.1) 切除定理（Excision Theorem）</div>
 <div class="callout-content">
-<p>若存在<span class="math-inline" role="math">\(U\subseteq A\subseteq X\)</span>，且<span class="math-inline" role="math">\(\bar{U}\subseteq \mathrm{Int}_X(A)\)</span>，则包含映射<span class="math-inline" role="math">\(j:(X\setminus U,A\setminus U) \hookrightarrow (X,A)\)</span>诱导了一个同调群同构
-<span class="math-display math-display-flow" role="math">\[&gt;H_k(X\setminus U,A\setminus U) \cong H_k (X,A)
-&gt;
-
-\tag{44}\]</span>
-即相对同调不变。</p>
+<p>若存在<span class="math-inline" role="math">\(U\subseteq A\subseteq X\)</span>，且<span class="math-inline" role="math">\(\bar{U}\subseteq \mathrm{Int}_X(A)\)</span>，则包含映射<span class="math-inline" role="math">\(j:(X\setminus U,A\setminus U) \hookrightarrow (X,A)\)</span>诱导了一个同调群同构<span class="math-display math-display-flow" role="math">\[H_k(X\setminus U,A\setminus U) \cong H_k (X,A) \tag{44}\]</span>即相对同调不变。</p>
 </div>
 </aside>
 
@@ -733,7 +729,7 @@ C_k(A) @. C_k(X)
 <div class="math-display" role="math">\[\varnothing=\man^{a_0}\subset \man^{a_1} \subset \man^{a_2}\subset\cdots\subset\man
 \tag{45}\]</div>
 
-<p>构造相对同调的拓扑空间对<span class="math-inline" role="math">\(A=\man^{a_{i-1}},\, X=\man^{a_i}\simeq\man^{a_{i-1}}\cup_{\varphi_i} e^{\lambda_i}\)</span>。选取粘合映射在<span class="math-inline" role="math">\(\man^{a_{i-1}}\)</span>的像<span class="math-inline" role="math">\(\mathrm{im}\,\varphi_i\)</span>的一个开邻域<span class="math-inline" role="math">\(V\)</span>并令<span class="math-inline" role="math">\(U=\man^{a_{i-1}}\setminus V\)</span>，此时其闭包在<span class="math-inline" role="math">\(X\)</span>的内部，即<span class="math-inline" role="math">\(\bar{U}\subseteq \mathrm{Int}_{\man^{a_i}}(\man^{a_{i-1}})\)</span>，我们可以使用切除定理并进一步将开邻域连续收缩到<span class="math-inline" role="math">\(\partial e^{\lambda_i}\)</span></p>
+<p>构造相对同调的拓扑空间对<span class="math-inline" role="math">\(A=\man^{a_{i-1}},\, X=\man^{a_i}\simeq\man^{a_{i-1}}\cup_{\varphi_i} e^{\lambda_i}\)</span>。选取粘合映射在<span class="math-inline" role="math">\(\man^{a_{i-1}}\)</span>的像<span class="math-inline" role="math">\(\im\varphi_i\)</span>的一个开邻域<span class="math-inline" role="math">\(V\)</span>并令<span class="math-inline" role="math">\(U=\man^{a_{i-1}}\setminus V\)</span>，此时其闭包在<span class="math-inline" role="math">\(X\)</span>的内部，即<span class="math-inline" role="math">\(\bar{U}\subseteq \mathrm{Int}_{\man^{a_i}}(\man^{a_{i-1}})\)</span>，我们可以使用切除定理并进一步将开邻域连续收缩到<span class="math-inline" role="math">\(\partial e^{\lambda_i}\)</span></p>
 
 <div class="math-display" role="math">\[H_k(\man^{a_i},\man^{a_{i-1}})\cong H_k(V\cup_\varphi e^{\lambda_i},V)\cong H_k(e^{\lambda_i},\partial e^{\lambda_i})\cong\begin{cases}\mathbb{F}, &amp;k=\lambda_i\\0, &amp;k\neq\lambda_i\end{cases}
 \tag{46}\]</div>
@@ -741,11 +737,70 @@ C_k(A) @. C_k(X)
 <p>注意这种收缩不一定总是存在，因为任意的粘合映射可能阻碍邻域收缩。但我们在证明定理(1.3.3)时看到<span class="math-inline" role="math">\(\partial e^\lambda_i\)</span>以单射嵌入到<span class="math-inline" role="math">\(\man^{a_{i-1}}\)</span>，所以这里总是能收缩。该相对同调可以构成长正合列</p>
 
 <div class="math-display" role="math">\[\begin{CD} 
-\cdots @&gt;&gt;&gt; H_{k+1}(\man^{a_i},\man^{a_{i-1}})@&gt;{\delta_{k+1}^{(i)}}&gt;&gt; H_k(\man^{a_{i-1}})
-@&gt;{j_k^{(i)}}&gt;&gt;H_k(\man^{a_i}) @&gt;{\pi_k^{(i)}}&gt;&gt; H_k(\man^{a_i},\man^{a_{i-1}}) @&gt;{\delta_k^{(i)}}&gt;&gt; H_{k-1}(\man^{a_{i-1}}) @&gt;&gt;&gt; \cdots
+\cdots @&gt;{\pi_{k+1}^{(i)}}&gt;&gt; H_{k+1}(\man^{a_i},\man^{a_{i-1}})\\
+@.@V{\delta_{k+1}^{(i)}}VV \\
+@. H_k(\man^{a_{i-1}})@&gt;{j_k^{(i)}}&gt;&gt;H_k(\man^{a_i}) @&gt;{\pi_k^{(i)}}&gt;&gt; H_k(\man^{a_i},\man^{a_{i-1}}) \\
+@.@.@.@V{\delta_k^{(i)}}VV\\
+@.@.@.H_{k-1}(\man^{a_{i-1}}) @&gt;{j_{k-1}^{(i)}}&gt;&gt; \cdots
 \end{CD}
 \tag{47}\]</div>
 
+<p>定义三个整数：次水平集Betti数<span class="math-inline" role="math">\(b_k^{(i)}=\dim H_k(\man^{a_i})\)</span>，相对同调群维数<span class="math-inline" role="math">\(r_k^{(i)}=\dim  H_k(\man^{a_i},\man^{a_{i-1}})\)</span>和连接同态秩<span class="math-inline" role="math">\(q_k^{(i)}=\mathrm{rank}\,\delta_k^{(i)}\)</span>。根据正合性可得</p>
+
+<div class="math-display" role="math">\[\im \delta_{k+1}^{(i)}=\ker j_k^{(i)},\quad \im j_k^{(i)}=\ker\pi_k^{(i)},\quad\im \pi_k^{(i)}=\ker\delta_k^{(i)}
+\tag{48}\]</div>
+
+<p>又对同一行的三个同调群使用秩-零化数定理</p>
+
+<div class="math-display" role="math">\[b_k^{(i-1)}=q_{k+1}^{(i)}+\mathrm{rank}\,j_k^{(i)},\quad b_k^{(i)}=\mathrm{rank}\,j_k^{(i)}+\mathrm{rank}\,\pi_k^{(i)},\quad r_k^{(i)}=\mathrm{rank}\,\pi_k^{(i)}+q_k^{(i)}
+\tag{49}\]</div>
+
+<p>消去未知数后最终得到</p>
+
+<div class="math-display" role="math">\[b_k^{(i)}-b_k^{(i-1)}=r_k^{(i)}-\underbrace{q_{k+1}^{(i)}}_\text{mono}-\underbrace{q_k^{(i)}}_\text{epi}
+\tag{50}\]</div>
+
+<p>这里可以直观看到相对同调对绝对同调的贡献存在两个障碍项，分别对应单射型（mono-type）和满射型（epi-type），这也是Morse不等式无法取等的原因。对所有临界点求和并代入<span class="math-inline" role="math">\(b_k^{0}=0\)</span>，得到</p>
+
+<div class="math-display" role="math">\[b_k = m_k-q_{k+1}-q_k
+\tag{51}\]</div>
+
+<p>于是我们可以给出本章的最终定理——Morse不等式。</p>
+
+<aside class="callout callout-math" data-callout="math" aria-label="(1.5.2) Morse不等式">
+<div class="callout-title"><span class="callout-icon" aria-hidden="true"></span>(1.5.2) Morse不等式</div>
+<div class="callout-content">
+<p>对于具有Betti数<span class="math-inline" role="math">\(b_k\)</span>的光滑流形<span class="math-inline" role="math">\(\man\)</span>以及其上有<span class="math-inline" role="math">\(m_k\)</span>个<span class="math-inline" role="math">\(k\)</span>阶非退化临界点的光滑实函数<span class="math-inline" role="math">\(f\)</span>，总有：</p>
+<ul>
+    <li>弱Morse不等式：<span class="math-display math-display-flow" role="math">\[b_k\leq m_k \tag{52}\]</span></li>
+    <li>强Morse不等式：<span class="math-display math-display-flow" role="math">\[\sum_{j=0}^k(-1)^{k-j} b_j\leq\sum_{j=0}^k(-1)^{k-j} m_j \tag{53}\]</span></li>
+    <li>Euler等式：<span class="math-display math-display-flow" role="math">\[\chi(\man)=\sum_{j=0}^n(-1)^{j} m_j \tag{54}\]</span></li>
+  </ul>
+</div>
+</aside>
+
+<p><strong>证明：</strong> 因为<span class="math-inline" role="math">\(q_k\geq 0\)</span>，因此弱不等式自然成立。对于强不等式，计算如下和式</p>
+
+<div class="math-display" role="math">\[\sum_{j=0}^k(-1)^{k-j}(m_j-b_j)=\sum_{j=0}^k(-1)^{k-j}(q_{j+1}+q_{j})=q_{k+1}+(-1)^kq_0
+\tag{55}\]</div>
+
+<p>注意到<span class="math-inline" role="math">\(q_{n+1}=q_0=0\)</span>，且<span class="math-inline" role="math">\(q_{k+1}\geq 0\)</span>，因此强不等式成立。特别地，当<span class="math-inline" role="math">\(k\)</span>取<span class="math-inline" role="math">\(n\)</span>时取到等号，给出Euler示性数。</p>
+
+<aside class="callout callout-note" data-callout="note" aria-label="简记 - Poincaré多项式和Morse多项式">
+<div class="callout-title"><span class="callout-icon" aria-hidden="true"></span>简记 - Poincaré多项式和Morse多项式</div>
+<div class="callout-content">
+<p>定义两个生成函数</p>
+<div class="math-display" role="math">\[\man_f(t)=\sum_{k=0}^n m_k t^k \tag{56}\]</div>
+
+  <div class="math-display" role="math">\[\mathcal{P}_\man(t)=\sum_{k=0}^n b_k t^k \tag{57}\]</div>
+
+  <p>上面的结果也可总结为</p>
+
+  <div class="math-display" role="math">\[\man_f(t)=\mathcal{P}_\man(t)+(1+t)\mathcal{Q}(t) \tag{58}\]</div>
+
+  <p><span class="math-inline" role="math">\(\mathcal{Q}(t)\)</span>为一个有非负系数的多项式。当<span class="math-inline" role="math">\(\mathcal{Q}(t)=0\)</span>时，函数<span class="math-inline" role="math">\(f\)</span>被称为<strong>完美Morse函数（perfect Morse function）</strong>。</p>
+</div>
+</aside>
 
     </div>
   </article>
@@ -787,10 +842,10 @@ C_k(A) @. C_k(X)
 </footer>
 
 <script src="/assets/javascript/bootstrap/bootstrap.bundle.min.js"></script>
-<script src="/assets/js/site.js?v=1796858658"></script>
+<script src="/assets/js/site.js?v=1796868854"></script>
 
 <div id="mermaid-config" hidden data-site="{&quot;theme&quot;:&quot;base&quot;}" data-page="null"></div>
-<script type="module" src="/assets/js/mermaid.js?v=1796858658"></script>
+<script type="module" src="/assets/js/mermaid.js?v=1796868854"></script>
 
 
 
