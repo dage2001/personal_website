@@ -31,7 +31,7 @@
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/jpswalsh/academicons@1/css/academicons.min.css">
 
   <!-- Styles -->
-  <link rel="stylesheet" href="/assets/main.css?v=1797273557">
+  <link rel="stylesheet" href="/assets/main.css?v=1797290754">
   <link rel="canonical" href="/notes/notes-on-morse-bott-theory/zh/">
   
     
@@ -40,7 +40,7 @@
       
     
   
-  <link rel="icon" href="/favicon.ico?v=1797273557" sizes="any">
+  <link rel="icon" href="/favicon.ico?v=1797290754" sizes="any">
   <link rel="alternate" type="application/rss+xml" title="Junda Wang" href="/feed.xml">
 
   <!-- Accent color from config -->
@@ -962,7 +962,22 @@ C_k(A) @. C_k(X)
 H_k(E\setminus B) @&gt;&gt;&gt; H_k(E) @&gt;&gt;&gt; H_k(E,E\setminus B) @&gt;&gt;&gt; H_{k-1}(E\setminus B) @&gt;&gt;&gt; H_{k-1}(E) \end{CD}
 \tag{78}\]</div>
 
-<p>由正合列的五引理（five lemma）可知中间的嵌入映射也是同构。</p>
+<p>由正合列的五引理（five lemma）可知中间的嵌入映射也是同构，即<span class="math-inline" role="math">\(H_k(E,E\setminus B)\cong H_k(D(E),S(E))\)</span>。对负法丛应用该定理，则最终得到</p>
+
+<div class="math-display" role="math">\[H_k(\man^{c+\varepsilon},\man^{c-\varepsilon})\cong H_k(D(E^-),S(E^-))\cong H_{k-\lambda}(\subman)
+\tag{79}\]</div>
+
+<p>这说明临界子流形对次水平集的<span class="math-inline" role="math">\(k\)</span>阶同调贡献为其<span class="math-inline" role="math">\((k-\lambda)\)</span>阶的Betti数<span class="math-inline" role="math">\(b_{k-\lambda}(\subman)\)</span>。套用Morse不等式的证明过程，设临界子流形<span class="math-inline" role="math">\(\subman_\alpha\)</span>的指标为<span class="math-inline" role="math">\(\lambda_\alpha\)</span>且其Poincaré多项式为</p>
+
+<div class="math-display" role="math">\[\mathcal{P}_{\subman_\alpha}(t)=\sum_{k\geq 0}b_k(\subman_\alpha) t^k
+\tag{80}\]</div>
+
+<p>可得<strong>Morse-Bott不等式的多项式形式</strong></p>
+
+<div class="math-display" role="math">\[\sum_\alpha t^{\lambda_\alpha} \mathcal{P}_{\subman_\alpha}(t) = \mathcal{P}_\man(t)+(1+t)\mathcal{Q}(t)
+\tag{81}\]</div>
+
+<p>其中<span class="math-inline" role="math">\(\mathcal{Q}(t)\)</span>为有非负系数的多项式。</p>
 
     </div>
   </article>
@@ -1004,10 +1019,10 @@ H_k(E\setminus B) @&gt;&gt;&gt; H_k(E) @&gt;&gt;&gt; H_k(E,E\setminus B) @&gt;&g
 </footer>
 
 <script src="/assets/javascript/bootstrap/bootstrap.bundle.min.js"></script>
-<script src="/assets/js/site.js?v=1797273557"></script>
+<script src="/assets/js/site.js?v=1797290754"></script>
 
 <div id="mermaid-config" hidden data-site="{&quot;theme&quot;:&quot;base&quot;}" data-page="null"></div>
-<script type="module" src="/assets/js/mermaid.js?v=1797273557"></script>
+<script type="module" src="/assets/js/mermaid.js?v=1797290754"></script>
 
 
 
