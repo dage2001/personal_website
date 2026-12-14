@@ -31,7 +31,7 @@
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/jpswalsh/academicons@1/css/academicons.min.css">
 
   <!-- Styles -->
-  <link rel="stylesheet" href="/assets/main.css?v=1796944863">
+  <link rel="stylesheet" href="/assets/main.css?v=1797273557">
   <link rel="canonical" href="/notes/notes-on-morse-bott-theory/zh/">
   
     
@@ -40,7 +40,7 @@
       
     
   
-  <link rel="icon" href="/favicon.ico?v=1796944863" sizes="any">
+  <link rel="icon" href="/favicon.ico?v=1797273557" sizes="any">
   <link rel="alternate" type="application/rss+xml" title="Junda Wang" href="/feed.xml">
 
   <!-- Accent color from config -->
@@ -183,7 +183,7 @@ window.MathJax = {
     <header class="post-header">
     <h1 itemprop="name headline">【札记】Morse-Bott理论</h1>
     <p class="post-meta text-muted">
-      <time datetime="2026-12-10T00:00:00+00:00" itemprop="datePublished">Dec 10, 2026</time>
+      <time datetime="2026-12-14T00:00:00+00:00" itemprop="datePublished">Dec 14, 2026</time>
       
     </p>
     
@@ -242,6 +242,7 @@ window.MathJax = {
 <div class="math-display" role="math">\[\newcommand{\dif}{\mathrm{d}}
 \newcommand{\tp}{\mathrm{T}}
 \newcommand{\man}{\mathcal{M}}
+\newcommand{\subman}{\mathcal{S}}
 \newcommand{\hess}{\mathcal{H}}
 \newcommand{\im}{\mathrm{im}\,}
 m_0-m_1+m_2=2
@@ -819,7 +820,7 @@ C_k(A) @. C_k(X)
 </aside>
 
 <h3 id="20-微扰与对称性">2.0 微扰与对称性</h3>
-<p>相较于经典Morse理论，Morse-Bott理论允许临界点退化，此时孤立的临界点获得连续简并，构成临界子流形。简单的胞腔附加方案在此时不再有效，因而我们无法完全照搬先前建立的CW复形来研究流形的同伦结构。一种思路是人为给光滑函数<span class="math-inline" role="math">\(f\)</span>引入足够小的<strong>微扰</strong>，既能破坏简并的临界流形使其重新符合Morse理论的使用条件，又能尽可能多地保留原有拓扑信息。下面的例子展示了如何通过引入微扰并套用Morse理论，将退化临界流形（简并基态）的同伦贡献从整体流形的同伦群中隔离出来</p>
+<p>相较于经典Morse理论，Morse-Bott理论允许临界点退化，此时孤立的临界点获得连续简并，构成临界子流形。简单的胞腔附加方案在此时不再有效，因而我们无法完全照搬先前建立的CW复形来研究流形的同伦结构。一种思路是人为给光滑函数<span class="math-inline" role="math">\(f\)</span>引入足够小的<strong>微扰</strong>，既能破坏简并的临界流形使其重新符合Morse理论的使用条件，又能尽可能多地保留原有拓扑信息。下面的例子展示了如何通过引入微扰并套用Morse理论，将临界流形（简并基态）的同伦贡献从整体流形的同伦群中隔离出来</p>
 
 <aside class="callout callout-math" data-callout="math" aria-label="(2.0.1) 同伦群稳定性（Homotopy Stability）">
 <div class="callout-title"><span class="callout-icon" aria-hidden="true"></span>(2.0.1) 同伦群稳定性（Homotopy Stability）</div>
@@ -837,12 +838,12 @@ C_k(A) @. C_k(X)
 
 <p><strong>证明：</strong> 这里注意到施加充分小的<span class="math-inline" role="math">\(C^2\)</span>微扰后，退化临界点的Morse指标不会减小，即其有稳定的下界。即对于紧集<span class="math-inline" role="math">\(K\in\man\setminus\man^0\)</span>，若如下条件成立</p>
 
-<div class="math-display" role="math">\[\lambda_f(p)\geq\lambda_0,\quad p\in\mathrm{Crit}(f)\cap K
+<div class="math-display" role="math">\[\lambda_f(p)\geq\lambda_0,\quad p\in\mathrm{Cr}_f\cap K
 \tag{60}\]</div>
 
 <p>则充分接近<span class="math-inline" role="math">\(f\)</span>的光滑函数<span class="math-inline" role="math">\(g\)</span>总有</p>
 
-<div class="math-display" role="math">\[\lambda_g(q)\geq\lambda_0,\quad q\in\mathrm{Crit}(g)\cap K
+<div class="math-display" role="math">\[\lambda_g(q)\geq\lambda_0,\quad q\in\mathrm{Cr}_g\cap K
 \tag{61}\]</div>
 
 <p>取一个同伦等价于基态流形的邻域<span class="math-inline" role="math">\(U\simeq\man^0\)</span>，由于次水平集紧致，可以选择充分小的<span class="math-inline" role="math">\(\varepsilon&gt;0\)</span>使得<span class="math-inline" role="math">\(\man^{3\varepsilon}\subset U\)</span>。随后在任意给定的<span class="math-inline" role="math">\(\man^{c+2\varepsilon}\)</span>附近构造一个<span class="math-inline" role="math">\(g\)</span>使得<span class="math-inline" role="math">\(|g-f|&lt;\epsilon\)</span>，且其仅有非退化临界点。记该函数定义的次水平集为<span class="math-inline" role="math">\(\man_g^{a}\)</span>，有</p>
@@ -867,7 +868,101 @@ C_k(A) @. C_k(X)
 
 <p>这一定理说明高阶临界点相对于简并基态不贡献任何低阶同伦，一个体系的低阶同伦群完全取决于简并基态的内部同伦结构。特别地，对于一系列维数<span class="math-inline" role="math">\(N\)</span>不断增大的系统，且随着维数不断增大，非基态的临界点将获得越来越多的不稳定方向，即<span class="math-inline" role="math">\(\lambda_{N\rightarrow\infty}(p\notin \man^0)\rightarrow\infty\)</span>，此时非基态临界点对于整个系统的同伦结构贡献越来越少。固定某一同伦阶数<span class="math-inline" role="math">\(r\)</span>，几乎必然地可以说<span class="math-inline" role="math">\(\pi_r(\man)\cong\pi_r(\man^0)\)</span>，这正是Bott周期律的关键机制。而正是借助微扰思想，Milnor在完全没有触及Morse-Bott理论的情况下，也能在一定程度上讨论存在退化临界点的情况。</p>
 
-<p>一个自然的问题是：既然微扰法确实能在某些条件下给出正确的同伦，那为什么我们还需要Morse-Bott理论？或者换句话说，如果Morse-Bott理论是必要的，什么信息被微扰丢掉了？</p>
+<p>一个自然的问题是：既然微扰法确实能在某些条件下给出正确的拓扑信息，那为什么我们还需要Morse-Bott理论？最典型的一点是，当我们的研究对象为某种<strong>连续对称性</strong>保护下的系统时，不一定保证临界流形能被微扰解除简并。假设某个Lie群作用在流形<span class="math-inline" role="math">\(\man\)</span>上，且有<span class="math-inline" role="math">\(f(g\cdot x)=f(x),\,\forall g\in G\)</span>，则可知群轨道<span class="math-inline" role="math">\(G\cdot p=\{g\cdot p:\forall g\in G,\,p\in \mathrm{Cr}_f\}\)</span>必然构成临界流形。如果要求微扰函数<span class="math-inline" role="math">\(h\)</span>具有<span class="math-inline" role="math">\(G\)</span>对称性，即<span class="math-inline" role="math">\(h(g\cdot x)=h(x),\,\forall h\in G\)</span>，则微扰后的流形仍然是连续简并的。反过来说也成立，一个临界流形必然对应一种局域的连续对称性（但不一定能扩展为全局Lie群），因此解除简并一定会导致对称性被打破。若本身关注的是临界流形对称性，则微扰法无法保留相应的信息，而Morse-Bott理论则不存在这个问题。当然，Morse-Bott理论还存在一些如严谨性和便利性的其他好处，可留到本节末尾再讨论。</p>
+
+<h3 id="21-基本概念">2.1 基本概念</h3>
+<p>与Morse理论一样，设<span class="math-inline" role="math">\(\man\)</span>为光滑流形，<span class="math-inline" role="math">\(f:\man\rightarrow \mathbb{R}\)</span>为其上光滑实数函数。定义其<strong>临界集合（critical set）</strong></p>
+
+<div class="math-display" role="math">\[\mathrm{Cr}_f=\{p\in\man: \dif f_p=0\}
+\tag{66}\]</div>
+
+<p>若存在一个光滑嵌入<span class="math-inline" role="math">\(i:\subman\hookrightarrow \man\)</span>，使得<span class="math-inline" role="math">\(\subman\)</span>满足：①紧致连通；②是临界集合的子集，<span class="math-inline" role="math">\(\subman\subseteq \mathrm{Cr}_f\)</span>；③<span class="math-inline" role="math">\(\forall s\in \subman\)</span>，均有<span class="math-inline" role="math">\(T_s \subman=\ker \hess_{f,s}\)</span>，则称<span class="math-inline" role="math">\(\subman\)</span>为<span class="math-inline" role="math">\(f\)</span>的<strong>非退化临界子流形（non-degenerate critical submanifold）</strong>，也称为<strong>Morse-Bott临界流形</strong>。注意这里的非退化与Morse理论的非退化有所差异，指的是除切向外无退化方向，这一条件也称为<strong>Morse-Bott条件</strong>。对于光滑的临界子流形，<span class="math-inline" role="math">\(T_s \subman\subseteq\ker \hess_{f,s}\)</span>自动成立，Morse-Bott条件要求反方向也成立则需要另外条件保证。若<span class="math-inline" role="math">\(f\)</span>的整个临界集合都由这样的非退化临界子流形构成，则<span class="math-inline" role="math">\(f\)</span>称为<strong>Morse-Bott函数</strong>。</p>
+
+<p>若将Morse-Bott临界子流形上除子流形切向外的其他方向视为纤维，则可以定义以<span class="math-inline" role="math">\(\subman\)</span>为底流形的<strong>商法丛（normal bundle）</strong>，点<span class="math-inline" role="math">\(s\in \subman\)</span>处的纤维由模去底流形切向分量的等价类<span class="math-inline" role="math">\([v]\in F=T_s\man/T_s\subman\cong\mathbb{R}^{n-d}\)</span>给出，全空间为</p>
+
+<div class="math-display" role="math">\[E\equiv T_\subman \man=\frac{T\man |_\subman}{T\subman}
+\tag{67}\]</div>
+
+<p>其上的投影映射<span class="math-inline" role="math">\(\pi:E\rightarrow \subman\)</span>给出<span class="math-inline" role="math">\((s,[v])\mapsto s\)</span>，因此在<span class="math-inline" role="math">\(U\subset \subman\)</span>中局部平凡化后，法丛结构可写为</p>
+
+<div class="math-display" role="math">\[\begin{CD}
+\pi^{-1}(U) @&gt;{\cong}&gt;&gt; U\times\mathbb R^{m-d}\\ @V{\pi}VV @VV{\operatorname{pr}_1}V\\ U @&gt;{\operatorname{id}}&gt;&gt; U
+\end{CD}
+\tag{68}\]</div>
+
+<p>类似于上面的Morse引理，Morse-Bott引理同样给出临界流形附近的精确标准型。</p>
+
+<aside class="callout callout-math" data-callout="math" aria-label="(2.1.1) Morse-Bott引理">
+<div class="callout-title"><span class="callout-icon" aria-hidden="true"></span>(2.1.1) Morse-Bott引理</div>
+<div class="callout-content">
+<p>如果<span class="math-inline" role="math">\(\subman\)</span>是一个<span class="math-inline" role="math">\(d\)</span>维Morse–Bott临界流形，且嵌入的环境流形<span class="math-inline" role="math">\(\man\)</span>为<span class="math-inline" role="math">\(n\)</span>维，那么在管状邻域<span class="math-inline" role="math">\(U\)</span>中总可以选择坐标<span class="math-inline" role="math">\((u,v)\in \mathbb{R}^{\lambda}\times\mathbb{R}^{n-d-\lambda}\)</span>，使得函数可以精确地写成<span class="math-display math-display-flow" role="math">\[f(s,u,v)=f(s) -\sum_{i=1}^{\lambda}u_i^2 +\sum_{i=\lambda+1}^{n-d}v_i^2 \tag{69}\]</span>注意这里负法丛未必平凡，因此坐标选择可能依赖于<span class="math-inline" role="math">\(s\)</span>。</p>
+</div>
+</aside>
+
+<p><strong>证明：</strong> 为了简化后续讨论，我们直接选定一个<span class="math-inline" role="math">\(\man\)</span>上的Riemann度规，后续只需证明存坐标变换即可。此时商法丛可识别为正交法丛</p>
+
+<div class="math-display" role="math">\[E=T_\subman\man\cong(T\subman)^\perp
+\tag{70}\]</div>
+
+<p>首先将子流形<span class="math-inline" role="math">\(\subman\)</span>在原流形<span class="math-inline" role="math">\(\man\)</span>中的管状邻域<span class="math-inline" role="math">\(U\)</span>转化为其法丛零截面的管状邻域<span class="math-inline" role="math">\(U_0\)</span>。根据管状邻域定理（tabular neighborhood theorem）存在微分同胚为<span class="math-inline" role="math">\(\psi: U_0\rightarrow U,\,U_0\subset E ,U\subset \man\)</span>，满足<span class="math-inline" role="math">\(\psi(s,0)=s\)</span>。拉回函数则可定义为<span class="math-inline" role="math">\(F=f\circ \psi\)</span>，满足<span class="math-inline" role="math">\(F(s,0)=0,\,\dif F(s,0)=0\)</span>，这里不失一般性设<span class="math-inline" role="math">\(f(s)=0\)</span>。仍然利用带积分余项的Taylor公式，仅沿纤维方向展开拉回函数</p>
+
+<div class="math-display" role="math">\[F(s,w)=\int_0^1 \dif t\,(1-t)D_w^2(s,tw)[w,w]\equiv \frac{1}{2}B(s,w)[w,w]
+\tag{71}\]</div>
+
+<p>其中<span class="math-inline" role="math">\(B(s,w)\)</span>定义为对称双线性算符，在零截面上回到Hessian矩阵<span class="math-inline" role="math">\(B(s,0)=(\hess_{f,s})_{E_s}\)</span>。Morse-Bott条件保证这个投影到纤维方向的算符非退化，且仍然可设</p>
+
+<div class="math-display" role="math">\[B(s,0)/2=( \underbrace{-1,\ldots,-1}_{\lambda}, \underbrace{1,\ldots,1}_{n-d-\lambda})
+\tag{72}\]</div>
+
+<p>此时得到了和Morse引理证明中完全一致的形式二次型，虽依赖于纤维坐标<span class="math-inline" role="math">\(w\)</span>，但仍然可以用完全一样的微分同胚消除依赖。设坐标变换为<span class="math-inline" role="math">\(\phi(s,w)=(s,L(s,w)w)=(s,z)\)</span>，复合管状邻域的同胚最终可得</p>
+
+<div class="math-display" role="math">\[(f\circ\psi\circ\phi^{-1})(s,z)=\frac{1}{2}B(s,0)[z,z]
+\tag{73}\]</div>
+
+<p>可按照<span class="math-inline" role="math">\(B(s,0)\)</span>的本征值符号将纤维坐标分解为两组，即设<span class="math-inline" role="math">\(z=(u,v)\in E_s^-\oplus E_s^+\)</span>，二者分别与底流形<span class="math-inline" role="math">\(\subman\)</span>构成纤维丛，称为<strong>负法丛</strong>和<strong>正法丛</strong>。负法丛纤维的维数<span class="math-inline" role="math">\(\lambda\)</span>为对应临界流形的指标。</p>
+
+<h3 id="22-morse-bott不等式">2.2 Morse-Bott不等式</h3>
+<p>拿到临界子流形附近的局部标准型后，我们可以进一步考虑胞腔附加和同调变化。直观地看，我们可以完全仿照Morse理论，给临界子流形逐点粘合<span class="math-inline" role="math">\(\lambda\)</span>维胞腔，并证明上次水平集与下次水平集粘合胞腔后同伦等价，随后用形变收缩与切除定理将其反映到相对同调的变化上去。唯一的不同是粘合后的胞腔与底流形整体构成纤维丛，因而其同调比单个胞腔更加复杂。定义负法丛的<strong>圆盘丛（disk bundle）</strong></p>
+
+<div class="math-display" role="math">\[D(E^-)\equiv\{(s,u)\in E^-:\|u\|\leq1\}
+\tag{74}\]</div>
+
+<p>以及<strong>球面丛（sphere bundle）</strong></p>
+
+<div class="math-display" role="math">\[\partial D(E^-)= S(E^-) \equiv\{(s,u)\in E^-:\|u\|=1\}
+\tag{75}\]</div>
+
+<aside class="callout callout-math" data-callout="math" aria-label="(2.1.2) 圆盘丛粘合定理">
+<div class="callout-title"><span class="callout-icon" aria-hidden="true"></span>(2.1.2) 圆盘丛粘合定理</div>
+<div class="callout-content">
+<p>设<span class="math-inline" role="math">\(\subman\)</span>是<span class="math-inline" role="math">\(f\)</span>的一个指标为<span class="math-inline" role="math">\(\lambda\)</span>的Morse-Bott临界流形，设<span class="math-inline" role="math">\(f(\subman)=c\)</span>。对于一些<span class="math-inline" role="math">\(\varepsilon&gt;0\)</span>，集合<span class="math-inline" role="math">\(f^{-1}[c-\varepsilon,c+\varepsilon]\)</span>是紧致的，并且其中仅包含<span class="math-inline" role="math">\(\subman\)</span>一个临界流形。则对于足够小的<span class="math-inline" role="math">\(\varepsilon\)</span>，次水平集<span class="math-inline" role="math">\(\man^{c+\varepsilon}\)</span>与<span class="math-inline" role="math">\(\man^{c-\varepsilon}\)</span>粘合其圆盘丛<span class="math-inline" role="math">\(D(E^-)\)</span>后<strong>同伦等价</strong>，即<span class="math-inline" role="math">\(\man^{c+\varepsilon}\simeq\man^{c-\varepsilon}\cup D(E^-)\)</span>。</p>
+</div>
+</aside>
+
+<p><strong>证明：</strong> 定义半径为<span class="math-inline" role="math">\(\sqrt{\varepsilon}\)</span>的负法圆盘丛<span class="math-inline" role="math">\(D_\varepsilon(E^-)\)</span>以及其对应的球面丛<span class="math-inline" role="math">\(S_\varepsilon(E^-)=\partial D_\varepsilon(E^-)\)</span>，注意到<span class="math-inline" role="math">\(D_\varepsilon\cap \man^{c-\varepsilon}=S_\varepsilon\hookrightarrow \man^{c-\varepsilon}\)</span>仍然成立，因此证明步骤与前述定理(1.3.3)完全一致。</p>
+
+<p>同样地应用切除定理和连续收缩即可得到相对同调群</p>
+
+<div class="math-display" role="math">\[H_k(\man^{c+\varepsilon},\man^{c-\varepsilon})\cong H_k(D(E^-),S(E^-))
+\tag{76}\]</div>
+
+<p>接下来需要计算这一相对同调群，先不加证明地介绍同调版本的Thom同构定理</p>
+
+<aside class="callout callout-math" data-callout="math" aria-label="(2.1.3) Thom同构（Thom Isomorphism）">
+<div class="callout-title"><span class="callout-icon" aria-hidden="true"></span>(2.1.3) Thom同构（Thom Isomorphism）</div>
+<div class="callout-content">
+<p>设<span class="math-inline" role="math">\(\pi:E\rightarrow B\)</span>为秩<span class="math-inline" role="math">\(r\)</span>的实向量丛，关于系数域<span class="math-inline" role="math">\(\mathbb{F}\)</span>可定向，则存在Thom类<span class="math-inline" role="math">\(\tau\in H^r(E,E\setminus B;\mathbb{F})\)</span>，使得映射<span class="math-display math-display-flow" role="math">\[\begin{aligned}H_k(E,E\setminus B;\mathbb{F})&amp; \rightarrow H_{k-r}(B;\mathbb{F})\\z&amp;\mapsto\pi_*(\tau\frown z)\end{aligned} \tag{77}\]</span>为<strong>同构</strong>，其中<span class="math-inline" role="math">\(\frown\)</span>为帽积。记为<span class="math-inline" role="math">\(H_k(E,E\setminus B;\mathbb{F}) \cong H_{k-r}(B;\mathbb{F})\)</span>。</p>
+</div>
+</aside>
+
+<p>该定理指出可定向实向量丛的纤维部分除了将底流形“增厚”，几乎不产生新的同调信息。将纤维粘成一个点后纤维丛的相对同调群同构于底流形平移<span class="math-inline" role="math">\(r\)</span>阶后的绝对同调群。特别地，当向量丛平凡时，Thom同构退化为Künneth定理，即<span class="math-inline" role="math">\(H_k(E=F\times B;\mathbb{F})\cong H_r(F;\mathbb{F})\otimes H_{k-r}(B;\mathbb{F})\cong H_{k-r}(B;\mathbb{F})\)</span>。接下来为了对圆盘丛和球面丛的相对同调群应用Thom同构定理，我们需要证明该相对同调群同构于原定理中的相对同调群。注意到存在自然包含映射<span class="math-inline" role="math">\(j:(D(E),S(E))\hookrightarrow (E,E\setminus B)\)</span>，且<span class="math-inline" role="math">\(E\)</span>和<span class="math-inline" role="math">\(E\setminus B\)</span>可沿着纤维方向分别收缩到<span class="math-inline" role="math">\(D(E)\)</span>和<span class="math-inline" role="math">\(S(E)\)</span>，因此有<span class="math-inline" role="math">\(H_k(D(E))\cong H_k(E)\)</span>和<span class="math-inline" role="math">\(H_k(S(E))\cong H_k(E\setminus B)\)</span>。构造如下交换图</p>
+
+<div class="math-display" role="math">\[\begin{CD} H_k(S(E)) @&gt;&gt;&gt; H_k(D(E)) @&gt;&gt;&gt; H_k(D(E),S(E)) @&gt;&gt;&gt; H_{k-1}(S(E)) @&gt;&gt;&gt; H_{k-1}(D(E))\\ 
+@V{\cong}VV @V{\cong}VV @V{j_*}VV @V{\cong}VV @V{\cong}VV\\ 
+H_k(E\setminus B) @&gt;&gt;&gt; H_k(E) @&gt;&gt;&gt; H_k(E,E\setminus B) @&gt;&gt;&gt; H_{k-1}(E\setminus B) @&gt;&gt;&gt; H_{k-1}(E) \end{CD}
+\tag{78}\]</div>
+
+<p>由正合列的五引理（five lemma）可知中间的嵌入映射也是同构。</p>
 
     </div>
   </article>
@@ -909,10 +1004,10 @@ C_k(A) @. C_k(X)
 </footer>
 
 <script src="/assets/javascript/bootstrap/bootstrap.bundle.min.js"></script>
-<script src="/assets/js/site.js?v=1796944863"></script>
+<script src="/assets/js/site.js?v=1797273557"></script>
 
 <div id="mermaid-config" hidden data-site="{&quot;theme&quot;:&quot;base&quot;}" data-page="null"></div>
-<script type="module" src="/assets/js/mermaid.js?v=1796944863"></script>
+<script type="module" src="/assets/js/mermaid.js?v=1797273557"></script>
 
 
 
