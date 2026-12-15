@@ -1,0 +1,844 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+
+  <head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>【札记】李群（一） - Junda Wang</title>
+  <meta name="description" content="本系列为物理系李群与李代数课程笔记誊清。李群（一）主要介绍李群总论、子群的基础概念和案例分析。">
+
+  <!-- Open Graph / Social Sharing -->
+  <meta property="og:title" content="【札记】李群（一）">
+  <meta property="og:description" content="Junda Wang is a PhD Candidate at EPFL working on Floquet photonics, computational electromagnetics, and complex wave systems.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="/notes/lie-groups-1/zh/">
+  <meta property="og:image" content="/images/headshot.jpg">
+  <meta name="twitter:card" content="summary">
+  <meta name="twitter:title" content="【札记】李群（一）">
+  <meta name="twitter:description" content="Junda Wang is a PhD Candidate at EPFL working on Floquet photonics, computational electromagnetics, and complex wave systems.">
+  <meta name="twitter:image" content="/images/headshot.jpg">
+
+  <!-- Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,500;0,9..40,600;0,9..40,700;1,9..40,400&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,700;0,8..60,800;1,8..60,400&family=JetBrains+Mono:wght@400&display=swap" rel="stylesheet">
+  
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Serif+SC:wght@400;500;600;700&display=swap" rel="stylesheet">
+  
+
+  <!-- Icons -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" integrity="sha512-DTOQO9RWCH3ppGqcWaEA1BIZOC6xxalwEsw9c2QQeAIftl+Vegovlnee1c9QX4TctnWMn13TZye+giMm8e2LwA==" crossorigin="anonymous">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/jpswalsh/academicons@1/css/academicons.min.css">
+
+  <!-- Styles -->
+  <link rel="stylesheet" href="/assets/main.css?v=1797355465">
+  <link rel="canonical" href="/notes/lie-groups-1/zh/">
+  
+    
+    
+  <link rel="alternate" hreflang="zh-CN" href="/notes/lie-groups-1/zh/">
+      
+    
+  
+  <link rel="icon" href="/favicon.ico?v=1797355465" sizes="any">
+  <link rel="alternate" type="application/rss+xml" title="Junda Wang" href="/feed.xml">
+
+  <!-- Accent color from config -->
+  
+  <style>
+    :root { --accent: #111111; --accent-hover: #111111; }
+  </style>
+  
+
+  
+  
+
+  
+
+  
+  <script>
+window.MathJax = {
+  tex: {
+    inlineMath: [['\\(', '\\)'], ['$', '$']],
+    displayMath: [['\\[', '\\]'], ['$$', '$$']],
+    processEscapes: true,
+    processEnvironments: true,
+    tags: 'ams'
+  },
+  output: {
+    displayOverflow: 'scroll'
+  },
+  options: {
+    skipHtmlTags: ['script', 'noscript', 'style', 'textarea', 'pre', 'code']
+  }
+};
+</script>
+<script id="MathJax-script" defer
+  src="https://cdn.jsdelivr.net/npm/mathjax@4.0.0/tex-chtml.js"></script>
+
+  
+
+  <!-- JSON-LD Structured Data -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "WebPage",
+    "name": "【札记】李群（一）",
+    "url": "/notes/lie-groups-1/zh/",
+    "description": "Junda Wang is a PhD Candidate at EPFL working on Floquet photonics, computational electromagnetics, and complex wave systems.",
+    "author": {
+      "@type": "Person",
+      "name": "Junda Wang",
+      "jobTitle": "PhD Candidate",
+      "affiliation": {
+        "@type": "Organization",
+        "name": "EPFL"
+      }
+    }
+  }
+  </script>
+</head>
+
+
+  <body class="">
+
+    <a class="skip-link" href="#main-content">Skip to content</a>
+<nav class="navbar sticky-top navbar-expand-md" aria-label="Primary navigation">
+  <div class="container" style="max-width: var(--container-max);">
+    <a class="navbar-brand" href="/">
+      Junda Wang
+    </a>
+    <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav" aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation">
+      <span class="navbar-toggler-icon"></span>
+    </button>
+
+    <div class="collapse navbar-collapse" id="navbarNav">
+      <ul class="navbar-nav ms-auto">
+        
+        
+        
+        
+        <li class="nav-item">
+          <a class="nav-link" href="/">Home</a>
+        </li>
+        
+        
+        
+        
+        <li class="nav-item">
+          <a class="nav-link" href="/research/">Research</a>
+        </li>
+        
+        
+        
+        
+        <li class="nav-item">
+          <a class="nav-link" href="/publications/">Publications</a>
+        </li>
+        
+        
+        
+        
+        <li class="nav-item">
+          <a class="nav-link" href="/tools/">Tools</a>
+        </li>
+        
+        
+        
+        
+        <li class="nav-item">
+          <a class="nav-link active" href="/notes/" aria-current="page">Notes</a>
+        </li>
+        
+        
+        
+        
+        <li class="nav-item">
+          <a class="nav-link" href="/cv/">CV</a>
+        </li>
+        
+      </ul>
+    </div>
+  </div>
+</nav>
+
+
+    <main class="site-container site-container--post" id="main-content">
+      
+
+<div class="post-shell">
+  <aside class="post-toc" data-note-toc hidden>
+    <button class="post-toc-backdrop" type="button" tabindex="-1" aria-label="Close Content"></button>
+    <button class="post-toc-toggle" type="button" aria-expanded="false" aria-controls="post-toc-list" aria-label="Open Content">
+      <span aria-hidden="true">&gt;</span>
+    </button>
+    <div class="post-toc-inner">
+      <p class="post-toc-title">Content</p>
+      <nav class="post-toc-nav" id="post-toc-list" aria-label="Content"></nav>
+    </div>
+  </aside>
+
+  <article class="post" itemscope itemtype="http://schema.org/BlogPosting">
+    <a class="category-back post-category-back" href="/notes/">← All categories</a>
+    <header class="post-header">
+    <h1 itemprop="name headline">【札记】李群（一）</h1>
+    <p class="post-meta text-muted">
+      <time datetime="2026-12-15T00:00:00+00:00" itemprop="datePublished">Dec 15, 2026</time>
+      
+    </p>
+    
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+
+
+    </header>
+    <div itemprop="articleBody">
+      <h2 id="1-从拓扑角度理解李群">1. 从拓扑角度理解李群</h2>
+
+<p>在平面上将一个向量逆时针旋转<span class="math-inline" role="math">\(\theta\)</span>角，我们有两种很方便的写法。若将平面视为复平面，只需将复数乘以<span class="math-inline" role="math">\(e^{i\theta}\)</span>。若将向量写成行向量，则只需右乘一个矩阵</p>
+
+<div class="math-display" role="math">\[R(\theta)=
+\begin{pmatrix}
+\cos\theta &amp; \sin\theta\\
+-\sin\theta &amp; \cos\theta
+\end{pmatrix}.
+\tag{1}\]</div>
+
+<p>特别地，<span class="math-inline" role="math">\((1,0)R(\theta)=(\cos\theta,\sin\theta)\)</span>。这样一来，只要知道<span class="math-inline" role="math">\((1,0)\)</span>被送到单位圆上的哪一点，我们就知道整个平面怎样旋转。</p>
+
+<p><img src="/images/notes/lie-groups-1/lie_unit_circle.svg" alt="单位圆上的相位与平面旋转" width="380" /></p>
+
+<p>先后作两次旋转，转角相加。于是单位复数的乘法、圆周上的角度相加（模<span class="math-inline" role="math">\(2\pi\)</span>）和平面旋转的复合给出了同一个群</p>
+
+<div class="math-display" role="math">\[\mathrm U(1)\cong S^1\cong\mathrm{SO}(2).
+\tag{2}\]</div>
+
+<p>将问题提高一维，情形就有趣了。<span class="math-inline" role="math">\(\mathrm{SU}(2)\)</span>中任意一个矩阵都可以写成</p>
+
+<div class="math-display" role="math">\[\begin{pmatrix}
+a+ib &amp; c+id\\
+-c+id &amp; a-ib
+\end{pmatrix},
+\qquad a^2+b^2+c^2+d^2=1.
+\tag{3}\]</div>
+
+<p>因此<span class="math-inline" role="math">\(\mathrm{SU}(2)\)</span>作为流形是<span class="math-inline" role="math">\(S^3\)</span>。它也可以用来描述三维空间中的旋转，但这次每个旋转恰好对应球面上<strong>一对对径点</strong>。把这两个点看作同一点，对空间的拓扑究竟有什么影响？</p>
+
+<hr />
+
+<h3 id="11-拓扑空间上的矩阵群">1.1 拓扑空间上的矩阵群</h3>
+
+<h4 id="111-开集度量与闭集">1.1.1 开集、度量与闭集</h4>
+
+<aside class="callout callout-math" data-callout="math" aria-label="(1.1.1) 拓扑空间（topological space）">
+<div class="callout-title"><span class="callout-icon" aria-hidden="true"></span>(1.1.1) 拓扑空间（topological space）</div>
+<div class="callout-content">
+<p>给定集合<span class="math-inline" role="math">\(X\)</span>及其子集族<span class="math-inline" role="math">\(\mathcal T\)</span>。若<span class="math-inline" role="math">\(\varnothing,X\in\mathcal T\)</span>，且<span class="math-inline" role="math">\(\mathcal T\)</span>对任意并及有限交封闭，即
+<span class="math-display math-display-flow" role="math">\[&gt;\bigcup_{j\in J}U_j\in\mathcal T,\qquad
+&gt;\bigcap_{j=1}^{k}U_j\in\mathcal T
+&gt;\quad (U_j\in\mathcal T),
+&gt;
+
+\tag{4}\]</span>
+则称<span class="math-inline" role="math">\(\mathcal T\)</span>为<span class="math-inline" role="math">\(X\)</span>上的一个<strong>拓扑</strong>，其中的元素称为<strong>开集</strong>。称<span class="math-inline" role="math">\((X,\mathcal T)\)</span>为拓扑空间。</p>
+</div>
+</aside>
+
+<p>矩阵空间中，我们往往先知道怎样度量两个矩阵的远近，再来定义开集。例如把一个复矩阵的各个矩阵元的实部与虚部依次排开，就可以直接用欧氏距离。</p>
+
+<aside class="callout callout-math" data-callout="math" aria-label="(1.1.2) 度量空间（metric space）">
+<div class="callout-title"><span class="callout-icon" aria-hidden="true"></span>(1.1.2) 度量空间（metric space）</div>
+<div class="callout-content">
+<p>若<span class="math-inline" role="math">\(d:X\times X\to\mathbb R\)</span>对任意<span class="math-inline" role="math">\(x,y,z\in X\)</span>满足
+<span class="math-display math-display-flow" role="math">\[&gt;\begin{aligned}
+&gt;d(x,y)&amp;=d(y,x),\\
+&gt;d(x,y)&amp;\geq 0,\qquad d(x,y)=0\iff x=y,\\
+&gt;d(x,z)&amp;\leq d(x,y)+d(y,z),
+&gt;\end{aligned}
+&gt;
+
+\tag{5}\]</span>
+则称<span class="math-inline" role="math">\(d\)</span>为<span class="math-inline" role="math">\(X\)</span>上的<strong>度量</strong>，<span class="math-inline" role="math">\((X,d)\)</span>为度量空间。以<span class="math-inline" role="math">\(x\)</span>为中心、<span class="math-inline" role="math">\(\varepsilon&gt;0\)</span>为半径的<strong>开球</strong>记为
+<span class="math-display math-display-flow" role="math">\[&gt;U_\varepsilon(x)=\{y\in X\mid d(x,y)&lt;\varepsilon\}.
+&gt;
+\tag{6}\]</span></p>
+</div>
+</aside>
+
+<p>在度量诱导的拓扑中，开集恰好是开球的任意并。以下两种构造会反复用到。</p>
+
+<ul>
+  <li><strong>子空间拓扑</strong>　给定<span class="math-inline" role="math">\(Y\subset X\)</span>，<span class="math-inline" role="math">\(Y\)</span>中的开集为<span class="math-inline" role="math">\(U\cap Y\)</span>，其中<span class="math-inline" role="math">\(U\)</span>是<span class="math-inline" role="math">\(X\)</span>中的开集。</li>
+  <li><strong>乘积拓扑</strong>　给定拓扑空间<span class="math-inline" role="math">\(X,Y\)</span>，以<span class="math-inline" role="math">\(U\times V\)</span>为基，其中<span class="math-inline" role="math">\(U,V\)</span>分别是<span class="math-inline" role="math">\(X,Y\)</span>中的开集。<span class="math-inline" role="math">\(X\times Y\)</span>中的开集就是这些集合的任意并。</li>
+</ul>
+
+<aside class="callout callout-math" data-callout="math" aria-label="(1.1.3) 闭集（closed set）">
+<div class="callout-title"><span class="callout-icon" aria-hidden="true"></span>(1.1.3) 闭集（closed set）</div>
+<div class="callout-content">
+<p>若<span class="math-inline" role="math">\(X\setminus Y\)</span>在<span class="math-inline" role="math">\(X\)</span>中开，称<span class="math-inline" role="math">\(Y\)</span>在<span class="math-inline" role="math">\(X\)</span>中闭。在度量空间中，这等价于对任意序列<span class="math-inline" role="math">\(x_j\in Y\)</span>，只要<span class="math-inline" role="math">\(x_j\)</span>在<span class="math-inline" role="math">\(X\)</span>中收敛，其极限就仍属于<span class="math-inline" role="math">\(Y\)</span>。</p>
+</div>
+</aside>
+
+<p>这里的“在<span class="math-inline" role="math">\(X\)</span>中收敛”很重要。譬如<span class="math-inline" role="math">\(\mathbb R\)</span>中的整数集是闭集，但整数序列<span class="math-inline" role="math">\(1,2,3,\ldots\)</span>并不收敛。开和闭也并非互斥，<span class="math-inline" role="math">\(\varnothing\)</span>和<span class="math-inline" role="math">\(X\)</span>总是既开又闭（clopen），而<span class="math-inline" role="math">\(\mathbb R\)</span>中的半开区间<span class="math-inline" role="math">\([a,b)\)</span>在<span class="math-inline" role="math">\(a&lt;b\)</span>时既不开也不闭。</p>
+
+<h4 id="112-连续映射同胚与拓扑群">1.1.2 连续映射、同胚与拓扑群</h4>
+
+<aside class="callout callout-math" data-callout="math" aria-label="(1.1.4) 连续映射与同胚">
+<div class="callout-title"><span class="callout-icon" aria-hidden="true"></span>(1.1.4) 连续映射与同胚</div>
+<div class="callout-content">
+<p>映射<span class="math-inline" role="math">\(f:X\to Y\)</span>连续，当且仅当对<span class="math-inline" role="math">\(Y\)</span>中任意开集<span class="math-inline" role="math">\(V\)</span>，原像<span class="math-inline" role="math">\(f^{-1}(V)\)</span>在<span class="math-inline" role="math">\(X\)</span>中开。若<span class="math-inline" role="math">\(f\)</span>还是双射且逆映射也连续，则称<span class="math-inline" role="math">\(f\)</span>为<strong>同胚</strong>（homeomorphism），称<span class="math-inline" role="math">\(X,Y\)</span>同胚。</p>
+</div>
+</aside>
+
+<p>例如，考虑下面的分段函数</p>
+
+<div class="math-display" role="math">\[f:\mathbb R\to\mathbb R,\qquad
+f(x)=\begin{cases}
+x,&amp;x\geq 0,\\
+x-1,&amp;x&lt;0.
+\end{cases}
+\tag{7}\]</div>
+
+<p>取原点的一个小邻域<span class="math-inline" role="math">\((-0.1,0.1)\)</span>，其原像为<span class="math-inline" role="math">\([0,0.1)\)</span>，于是<span class="math-inline" role="math">\(f\)</span>不连续。要判断两个空间不同胚，往往只需要找到一个在同胚下保持不变、在这两个空间上却不同的量。下面要讨论的连通分支数就是一个例子。</p>
+
+<aside class="callout callout-math" data-callout="math" aria-label="(1.1.5) 拓扑群（topological group）">
+<div class="callout-title"><span class="callout-icon" aria-hidden="true"></span>(1.1.5) 拓扑群（topological group）</div>
+<div class="callout-content">
+<p>群<span class="math-inline" role="math">\(G\)</span>同时是拓扑空间，且群乘法和取逆映射
+<span class="math-display math-display-flow" role="math">\[&gt;\begin{aligned}
+&gt;\mu:G\times G&amp;\longrightarrow G,&amp;(g,h)&amp;\longmapsto gh,\\
+&gt;\iota:G&amp;\longrightarrow G,&amp;g&amp;\longmapsto g^{-1}
+&gt;\end{aligned}
+&gt;
+
+\tag{8}\]</span>
+均连续，则称<span class="math-inline" role="math">\(G\)</span>为拓扑群。两个拓扑群间的同构要求同一个映射既是群同构又是同胚。</p>
+</div>
+</aside>
+
+<p>固定<span class="math-inline" role="math">\(a\in G\)</span>，我们有左乘<span class="math-inline" role="math">\(L_a(g)=ag\)</span>与右乘<span class="math-inline" role="math">\(R_a(g)=ga\)</span>。它们的逆映射分别为<span class="math-inline" role="math">\(L_{a^{-1}}\)</span>与<span class="math-inline" role="math">\(R_{a^{-1}}\)</span>，所以二者都是同胚。于是只要知道单位元附近的拓扑，就知道任意一点附近的拓扑。</p>
+
+<p>任意群也可以赋予<strong>离散拓扑</strong>，即每一个子集都开。取不同两点间距离为<span class="math-inline" role="math">\(1\)</span>，同一点到自身的距离为<span class="math-inline" role="math">\(0\)</span>，就得到了这个拓扑。此时群乘法与取逆自动连续。一个直观的例子是从实数加法群中取出整数点，得到离散子群<span class="math-inline" role="math">\(\mathbb Z\)</span>。</p>
+
+<hr />
+
+<h3 id="12-矩阵李群及其拓扑性质">1.2 矩阵李群及其拓扑性质</h3>
+
+<h4 id="121-矩阵李群">1.2.1 矩阵李群</h4>
+
+<p>记<span class="math-inline" role="math">\(\mathbb F=\mathbb R\)</span>或<span class="math-inline" role="math">\(\mathbb C\)</span>。由于行列式是矩阵元的多项式，可逆矩阵全体</p>
+
+<div class="math-display" role="math">\[\mathrm{GL}(n,\mathbb F)=\{A\in M_n(\mathbb F)\mid\det A\neq 0\}
+\tag{9}\]</div>
+
+<p>是矩阵空间中的开集。矩阵乘法的各个分量仍为多项式，而<span class="math-inline" role="math">\(A^{-1}=\operatorname{adj}(A)/\det A\)</span>，因此<span class="math-inline" role="math">\(\mathrm{GL}(n,\mathbb F)\)</span>是拓扑群。</p>
+
+<aside class="callout callout-math" data-callout="math" aria-label="(1.2.1) 矩阵李群（matrix Lie group）">
+<div class="callout-title"><span class="callout-icon" aria-hidden="true"></span>(1.2.1) 矩阵李群（matrix Lie group）</div>
+<div class="callout-content">
+<p>若子群<span class="math-inline" role="math">\(G\leq\mathrm{GL}(n,\mathbb C)\)</span>在<span class="math-inline" role="math">\(\mathrm{GL}(n,\mathbb C)\)</span>中闭，则称<span class="math-inline" role="math">\(G\)</span>为矩阵李群。等价地，若<span class="math-inline" role="math">\(A_j\in G\)</span>在矩阵空间中收敛到<span class="math-inline" role="math">\(A\)</span>，则
+<span class="math-display math-display-flow" role="math">\[&gt;A\in G\quad\text{或}\quad\det A=0.
+&gt;
+
+\tag{10}\]</span></p>
+</div>
+</aside>
+
+<p>例如<span class="math-inline" role="math">\(A_j=I_n/j\)</span>全都属于<span class="math-inline" role="math">\(\mathrm{GL}(n,\mathbb R)\)</span>，极限却是零矩阵。这并不妨碍<span class="math-inline" role="math">\(\mathrm{GL}(n,\mathbb R)\)</span>成为矩阵李群，因为只要极限仍然可逆，它就一定是实可逆矩阵。</p>
+
+<h4 id="122-紧致性">1.2.2 紧致性</h4>
+
+<aside class="callout callout-math" data-callout="math" aria-label="(1.2.2) 紧致性（compactness）">
+<div class="callout-title"><span class="callout-icon" aria-hidden="true"></span>(1.2.2) 紧致性（compactness）</div>
+<div class="callout-content">
+<p>称<span class="math-inline" role="math">\(X\)</span>紧致，若<span class="math-inline" role="math">\(X\)</span>的任意开覆盖都有有限子覆盖。在有限维欧氏空间中，子集紧致当且仅当它<strong>闭且有界</strong>。有界即存在<span class="math-inline" role="math">\(C&gt;0\)</span>，对任意<span class="math-inline" role="math">\(x,y\in X\)</span>均有<span class="math-inline" role="math">\(d(x,y)&lt;C\)</span>。</p>
+</div>
+</aside>
+
+<p>这里要在整个矩阵空间中检查闭性。以<span class="math-inline" role="math">\(\mathrm U(n)\)</span>为例，方程<span class="math-inline" role="math">\(A^\dagger A=I_n\)</span>定义了闭集，且矩阵的每一列长度均为<span class="math-inline" role="math">\(1\)</span>，故每个矩阵元的模都不超过<span class="math-inline" role="math">\(1\)</span>。同理可知</p>
+
+<ul>
+  <li><span class="math-inline" role="math">\(\mathrm O(n),\mathrm{SO}(n),\mathrm U(n),\mathrm{SU}(n)\)</span>以及紧辛群<span class="math-inline" role="math">\(\mathrm{Sp}(n)\cong\mathrm{USp}(2n)\)</span>都是紧致的。</li>
+  <li><span class="math-inline" role="math">\(\mathbb R,\mathrm{GL}(n,\mathbb F),\mathrm{SL}(n,\mathbb F)\)</span>（<span class="math-inline" role="math">\(n\geq 2\)</span>）以及<span class="math-inline" role="math">\(\mathrm{Sp}(2n,\mathbb F)\)</span>（<span class="math-inline" role="math">\(n\geq 1\)</span>）都是非紧致的。例如<span class="math-inline" role="math">\(\operatorname{diag}(t,t^{-1})\in\mathrm{SL}(2,\mathbb R)\)</span>在<span class="math-inline" role="math">\(t\to\infty\)</span>时无界。这里<span class="math-inline" role="math">\(\mathrm{Sp}(2n,\mathbb F)\)</span>表示保持辛形式的矩阵群。</li>
+  <li>Lorentz群<span class="math-inline" role="math">\(\mathrm O(1,3)\)</span>也是非紧致的。仅考虑一个空间方向的boost，其矩阵元就含有无界的<span class="math-inline" role="math">\(\cosh t\)</span>与<span class="math-inline" role="math">\(\sinh t\)</span>。</li>
+</ul>
+
+<aside class="callout callout-note" data-callout="note" aria-label="紧致性与幺正性">
+<div class="callout-title"><span class="callout-icon" aria-hidden="true"></span>紧致性与幺正性</div>
+<div class="callout-content">
+<p>给定紧群的有限维连续复表示<span class="math-inline" role="math">\(\rho\)</span>，将一个正定Hermite内积对归一化Haar测度作平均，
+<span class="math-display math-display-flow" role="math">\[&gt;\langle v,w\rangle_G=\int_G\langle\rho(g)v,\rho(g)w\rangle\,\mathrm d g,
+&gt;
+
+\tag{11}\]</span>
+就得到群作用下不变的正定内积，因而该表示可以幺正化。反过来，非紧群也可以有幺正表示，例如<span class="math-inline" role="math">\(\mathbb R\)</span>的表示<span class="math-inline" role="math">\(t\mapsto e^{it}\)</span>。单凭规范群的紧致性不能判定整个量子理论的幺正性。三维AdS引力的Chern–Simons表述中就会遇到非紧群<span class="math-inline" role="math">\(\mathrm{SL}(2,\mathbb R)\times\mathrm{SL}(2,\mathbb R)\)</span>。</p>
+</div>
+</aside>
+
+<h4 id="123-连通分支">1.2.3 连通分支</h4>
+
+<aside class="callout callout-math" data-callout="math" aria-label="(1.2.3) 连通与路径连通">
+<div class="callout-title"><span class="callout-icon" aria-hidden="true"></span>(1.2.3) 连通与路径连通</div>
+<div class="callout-content">
+<p>若<span class="math-inline" role="math">\(X\)</span>不能写成两个不相交的非空开集的并，称<span class="math-inline" role="math">\(X\)</span><strong>连通</strong>（connected）。若对任意<span class="math-inline" role="math">\(x,y\in X\)</span>，存在连续映射<span class="math-inline" role="math">\(f:[0,1]\to X\)</span>使<span class="math-inline" role="math">\(f(0)=x,f(1)=y\)</span>，称<span class="math-inline" role="math">\(X\)</span><strong>路径连通</strong>（path connected）。</p>
+</div>
+</aside>
+
+<p>路径连通蕴含连通。反过来，在流形上每一点都有路径连通的开邻域，因而每个路径分支都是开集，连通也就蕴含路径连通。</p>
+
+<aside class="callout callout-math" data-callout="math" aria-label="(1.2.4) 连通分支（connected component）">
+<div class="callout-title"><span class="callout-icon" aria-hidden="true"></span>(1.2.4) 连通分支（connected component）</div>
+<div class="callout-content">
+<p>所有包含<span class="math-inline" role="math">\(x\)</span>的连通子集之并是包含<span class="math-inline" role="math">\(x\)</span>的最大连通子集，记为
+<span class="math-display math-display-flow" role="math">\[&gt;C_x=\bigcup_{x\in A,\ A\text{ connected}}A.
+&gt;
+
+\tag{12}\]</span>
+每个连通分支都是闭集。若分支只有有限多个，则每个分支也都是开集。</p>
+</div>
+</aside>
+
+<p>这是因为连通集的闭包仍然连通，而当分支有限时，每个分支的补集是有限个闭集的并。对于拓扑群，左乘会将单位元所在的分支<span class="math-inline" role="math">\(G^0\)</span>搬到<span class="math-inline" role="math">\(g\)</span>所在的分支，即<span class="math-inline" role="math">\(C_g=gG^0\)</span>。</p>
+
+<p><span class="math-inline" role="math">\(\mathrm{GL}(n,\mathbb C),\mathrm{SL}(n,\mathbb C),\mathrm U(n),\mathrm{SU}(n),\mathrm{SO}(n)\)</span>都是连通的。对正交矩阵，行列式只能取<span class="math-inline" role="math">\(\pm1\)</span>，于是</p>
+
+<div class="math-display" role="math">\[\mathrm O(n)=\mathrm{SO}(n)\sqcup\mathrm O^-(n),\qquad
+\mathrm O^-(n)=\{A\in\mathrm O(n)\mid\det A=-1\}.
+\tag{13}\]</div>
+
+<p>连续地改变正交矩阵无法使行列式从<span class="math-inline" role="math">\(+1\)</span>跳到<span class="math-inline" role="math">\(-1\)</span>。另一方面，任取一个反射<span class="math-inline" role="math">\(P\)</span>，总有<span class="math-inline" role="math">\(\mathrm O^-(n)=P\,\mathrm{SO}(n)\)</span>，故这两部分恰好是两个连通分支。</p>
+
+<p><img src="/images/notes/lie-groups-1/lie_components.svg" alt="正交群 O(2) 的两个连通分支" width="550" /></p>
+
+<p>在二维，每个分支都是一个圆。图中右边的圆虽然与左边同胚，却不含单位元，两个反射相乘又回到了左边。对于不定正交群，当<span class="math-inline" role="math">\(p,q\geq1\)</span>时，<span class="math-inline" role="math">\(\mathrm O(p,q)\)</span>有四个连通分支，而<span class="math-inline" role="math">\(\mathrm{SO}(p,q)\)</span>仍有两个。可参看<a href="https://www.cis.upenn.edu/~cis6100/lie1.pdf#page=125">宾夕法尼亚大学讲义中对不定正交群的分解</a>。</p>
+
+<h4 id="124-单连通性">1.2.4 单连通性</h4>
+
+<aside class="callout callout-math" data-callout="math" aria-label="(1.2.5) 单连通（simply connected）">
+<div class="callout-title"><span class="callout-icon" aria-hidden="true"></span>(1.2.5) 单连通（simply connected）</div>
+<div class="callout-content">
+<p>若<span class="math-inline" role="math">\(X\)</span>路径连通，且其中任意回路<span class="math-inline" role="math">\(f:[0,1]\to X\)</span>，<span class="math-inline" role="math">\(f(0)=f(1)=p\)</span>，都可以连续收缩到<span class="math-inline" role="math">\(p\)</span>，则称<span class="math-inline" role="math">\(X\)</span>单连通。具体地，存在连续映射<span class="math-inline" role="math">\(F:[0,1]\times[0,1]\to X\)</span>满足
+<span class="math-display math-display-flow" role="math">\[&gt;\begin{aligned}
+&gt;F(0,t)&amp;=f(t),&amp;F(1,t)&amp;=p,\\
+&gt;F(s,0)&amp;=p,&amp;F(s,1)&amp;=p.
+&gt;\end{aligned}
+&gt;
+
+\tag{14}\]</span></p>
+</div>
+</aside>
+
+<p>沿<span class="math-inline" role="math">\(\mathrm U(1)\cong\mathrm{SO}(2)\cong S^1\)</span>绕一周得到的回路无法在圆周上缩成一点。相应地，<span class="math-inline" role="math">\(\mathrm U(1)\times G\)</span>也不单连通，否则固定第二个分量作上述回路，再将收缩过程投影到第一个分量，就能在圆周上收缩这个回路。</p>
+
+<p>现在回到开头的三维旋转。<span class="math-inline" role="math">\(\mathrm{SU}(2)\cong S^3\)</span>单连通，为什么<span class="math-inline" role="math">\(\mathrm{SO}(3)\)</span>却不单连通？把<span class="math-inline" role="math">\(S^3\)</span>看作单位四元数全体。对纯虚四元数<span class="math-inline" role="math">\(v\in\mathbb R^3\)</span>作共轭<span class="math-inline" role="math">\(v\mapsto qvq^{-1}\)</span>，所得旋转对于<span class="math-inline" role="math">\(q\)</span>和<span class="math-inline" role="math">\(-q\)</span>完全相同。事实上，绕单位轴<span class="math-inline" role="math">\(u\)</span>旋转<span class="math-inline" role="math">\(\theta\)</span>角可取<span class="math-inline" role="math">\(q=\cos(\theta/2)+u\sin(\theta/2)\)</span>，而与所有<span class="math-inline" role="math">\(v\)</span>交换的单位四元数只有<span class="math-inline" role="math">\(\pm1\)</span>。</p>
+
+<aside class="callout callout-math" data-callout="math" aria-label="(1.2.6) 三维旋转群的双覆盖">
+<div class="callout-title"><span class="callout-icon" aria-hidden="true"></span>(1.2.6) 三维旋转群的双覆盖</div>
+<div class="callout-content">
+<p>上述满同态<span class="math-inline" role="math">\(\mathrm{SU}(2)\to\mathrm{SO}(3)\)</span>的核为<span class="math-inline" role="math">\(\{\pm I_2\}\)</span>。因而
+<span class="math-display math-display-flow" role="math">\[&gt;\mathrm{SO}(3)\cong\mathrm{SU}(2)/\{\pm I_2\}
+&gt;\cong S^3/(q\sim -q)\cong\mathbb{RP}^3.
+&gt;
+
+\tag{15}\]</span>
+最后一个同构是流形意义下的。实射影空间<span class="math-inline" role="math">\(\mathbb{RP}^3\)</span>的点是<span class="math-inline" role="math">\(\mathbb R^4\)</span>中过原点的直线，每条直线恰与<span class="math-inline" role="math">\(S^3\)</span>交于一对对径点。</p>
+</div>
+</aside>
+
+<p>取<span class="math-inline" role="math">\(S^3\)</span>上的一条大圆弧</p>
+
+<div class="math-display" role="math">\[q(t)=(\cos\pi t,\sin\pi t,0,0),\qquad 0\leq t\leq1.
+\tag{16}\]</div>
+
+<p>它从<span class="math-inline" role="math">\((1,0,0,0)\)</span>走到<span class="math-inline" role="math">\((-1,0,0,0)\)</span>，投影到<span class="math-inline" role="math">\(\mathbb{RP}^3\)</span>后就成了回路。若这条回路能收缩为一点，将同伦提升到<span class="math-inline" role="math">\(S^3\)</span>，提升路径的终点要从<span class="math-inline" role="math">\(-1\)</span>连续移动到<span class="math-inline" role="math">\(1\)</span>，却只能在离散的两点<span class="math-inline" role="math">\(\{1,-1\}\)</span>中取值，矛盾。若再绕一周，提升路径便首尾相接，可以在<span class="math-inline" role="math">\(S^3\)</span>中收缩。由于这里是单连通空间给出的双覆盖，<span class="math-inline" role="math">\(\pi_1(\mathrm{SO}(3))\cong\mathbb Z_2\)</span>。</p>
+
+<hr />
+
+<h3 id="13-李群与微分流形">1.3 李群与微分流形</h3>
+
+<p>有了拓扑，我们可以问群乘法是否连续。若要讨论无穷小旋转，还要能对群中的曲线求导。为此，先在群上引入局部坐标。</p>
+
+<p><img src="/images/notes/lie-groups-1/lie_structure.svg" alt="从集合到李群和李代数" width="700" /></p>
+
+<h4 id="131-坐标卡与光滑映射">1.3.1 坐标卡与光滑映射</h4>
+
+<aside class="callout callout-math" data-callout="math" aria-label="(1.3.1) 光滑流形（smooth manifold）">
+<div class="callout-title"><span class="callout-icon" aria-hidden="true"></span>(1.3.1) 光滑流形（smooth manifold）</div>
+<div class="callout-content">
+<p>设<span class="math-inline" role="math">\(M\)</span>为Hausdorff且满足第二可数公理的拓扑空间。若有开覆盖<span class="math-inline" role="math">\(M=\bigcup_i U_i\)</span>及到<span class="math-inline" role="math">\(\mathbb R^n\)</span>中开集的同胚<span class="math-inline" role="math">\(\varphi_i:U_i\to U_i&#39;\)</span>，且每当<span class="math-inline" role="math">\(W=U_i\cap U_j\neq\varnothing\)</span>时，坐标变换
+<span class="math-display math-display-flow" role="math">\[&gt;\varphi_{ij}=\varphi_i\circ\varphi_j^{-1}:
+&gt;\varphi_j(W)\longrightarrow\varphi_i(W)
+&gt;
+
+\tag{17}\]</span>
+均为<span class="math-inline" role="math">\(C^\infty\)</span>映射，则这一组数据给出了<span class="math-inline" role="math">\(M\)</span>上的一个<span class="math-inline" role="math">\(n\)</span>维光滑流形结构。<span class="math-inline" role="math">\((U_i,\varphi_i)\)</span>称为<strong>坐标卡</strong>（chart），<span class="math-inline" role="math">\(\varphi_i\)</span>称为<strong>坐标映射</strong>（coordinate map），这些相容的坐标卡合称<strong>图册</strong>（atlas）。</p>
+</div>
+</aside>
+
+<p><img src="/images/notes/lie-groups-1/lie_charts.svg" alt="重叠坐标卡及其坐标变换" width="620" /></p>
+
+<p>在重叠区域<span class="math-inline" role="math">\(W\)</span>中，同一个点<span class="math-inline" role="math">\(p\)</span>有两组坐标<span class="math-inline" role="math">\(x_j=\varphi_j(p)\)</span>与<span class="math-inline" role="math">\(x_i=\varphi_i(p)\)</span>。从<span class="math-inline" role="math">\(x_j\)</span>出发，先用<span class="math-inline" role="math">\(\varphi_j^{-1}\)</span>找回<span class="math-inline" role="math">\(p\)</span>，再用<span class="math-inline" role="math">\(\varphi_i\)</span>读出<span class="math-inline" role="math">\(x_i\)</span>。坐标变换的下标按照这个复合顺序来写，即<span class="math-inline" role="math">\(x_i=\varphi_{ij}(x_j)\)</span>。</p>
+
+<aside class="callout callout-math" data-callout="math" aria-label="(1.3.2) 光滑映射与微分同胚">
+<div class="callout-title"><span class="callout-icon" aria-hidden="true"></span>(1.3.2) 光滑映射与微分同胚</div>
+<div class="callout-content">
+<p>给定<span class="math-inline" role="math">\(m\)</span>维流形<span class="math-inline" role="math">\(M\)</span>与<span class="math-inline" role="math">\(n\)</span>维流形<span class="math-inline" role="math">\(N\)</span>。若<span class="math-inline" role="math">\(f:M\to N\)</span>在每一点附近都可以选取坐标卡<span class="math-inline" role="math">\((U,\varphi)\)</span>与<span class="math-inline" role="math">\((V,\psi)\)</span>，使得<span class="math-inline" role="math">\(f(U)\subset V\)</span>且
+<span class="math-display math-display-flow" role="math">\[&gt;\psi\circ f\circ\varphi^{-1}:\varphi(U)\subset\mathbb R^m
+&gt;\longrightarrow\psi(V)\subset\mathbb R^n
+&gt;
+
+\tag{18}\]</span>
+为<span class="math-inline" role="math">\(C^\infty\)</span>映射，则称<span class="math-inline" role="math">\(f\)</span><strong>光滑</strong>。若<span class="math-inline" role="math">\(f\)</span>为双射且<span class="math-inline" role="math">\(f,f^{-1}\)</span>均光滑，称<span class="math-inline" role="math">\(f\)</span>为<strong>微分同胚</strong>（diffeomorphism）。</p>
+</div>
+</aside>
+
+<p>微分同胚必然是同胚，且由链式法则，两个互逆映射在对应点的微分也互逆，故<span class="math-inline" role="math">\(m=n\)</span>。</p>
+
+<aside class="callout callout-math" data-callout="math" aria-label="(1.3.3) 乘积流形与嵌入子流形">
+<div class="callout-title"><span class="callout-icon" aria-hidden="true"></span>(1.3.3) 乘积流形与嵌入子流形</div>
+<div class="callout-content">
+<p>若<span class="math-inline" role="math">\(M,N\)</span>的图册分别为<span class="math-inline" role="math">\(\{(U_i,\varphi_i)\},\{(V_j,\psi_j)\}\)</span>，则
+<span class="math-display math-display-flow" role="math">\[&gt;\{(U_i\times V_j,\varphi_i\times\psi_j)\}_{i,j}
+&gt;
+
+\tag{19}\]</span>
+给出<strong>乘积流形</strong><span class="math-inline" role="math">\(M\times N\)</span>的图册，维数为<span class="math-inline" role="math">\(m+n\)</span>。</p>
+<p>若<span class="math-inline" role="math">\(S\subset N\)</span>中每一点附近都能选取<span class="math-inline" role="math">\(N\)</span>的坐标卡<span class="math-inline" role="math">\((V,\psi)\)</span>，使
+<span class="math-display math-display-flow" role="math">\[&gt;\psi(S\cap V)=\psi(V)\cap(\mathbb R^k\times\{0\}),
+&gt;\qquad 0\leq k\leq n,
+&gt;
+\tag{20}\]</span>
+则称<span class="math-inline" role="math">\(S\)</span>为<span class="math-inline" role="math">\(N\)</span>的<span class="math-inline" role="math">\(k\)</span>维<strong>嵌入子流形</strong>（embedded submanifold）。换言之，可以选取局部坐标，使得<span class="math-inline" role="math">\(S\)</span>恰由最后<span class="math-inline" role="math">\(n-k\)</span>个坐标为零给出。</p>
+</div>
+</aside>
+
+<h4 id="132-李群同态与群作用">1.3.2 李群、同态与群作用</h4>
+
+<aside class="callout callout-math" data-callout="math" aria-label="(1.3.4) 李群（Lie group）">
+<div class="callout-title"><span class="callout-icon" aria-hidden="true"></span>(1.3.4) 李群（Lie group）</div>
+<div class="callout-content">
+<p>若群<span class="math-inline" role="math">\(G\)</span>同时是光滑流形，且群乘法<span class="math-inline" role="math">\(\mu:G\times G\to G\)</span>及取逆<span class="math-inline" role="math">\(\iota:G\to G\)</span>均光滑，则称<span class="math-inline" role="math">\(G\)</span>为李群。李群的实维数就是它作为实流形的维数。</p>
+</div>
+</aside>
+
+<p>例如<span class="math-inline" role="math">\(\dim_{\mathbb R}\mathrm U(1)=1\)</span>，<span class="math-inline" role="math">\(\dim_{\mathbb R}\mathrm{SU}(2)=3\)</span>。群的直积对应流形的乘积，<span class="math-inline" role="math">\(\mathrm U(1)^n\)</span>就是<span class="math-inline" role="math">\(n\)</span>维环面<span class="math-inline" role="math">\(T^n=(S^1)^n\)</span>。李群的左、右平移都是微分同胚，因此可以将各点的切空间搬回单位元<span class="math-inline" role="math">\(e\)</span>处。<span class="math-inline" role="math">\(T_eG\)</span>配上由左不变向量场诱导的Lie括号就得到了<strong>李代数</strong><span class="math-inline" role="math">\(\mathfrak g\)</span>。对矩阵李群，括号写作<span class="math-inline" role="math">\([X,Y]=XY-YX\)</span>。</p>
+
+<aside class="callout callout-math" data-callout="math" aria-label="(1.3.5) Cartan闭子群定理">
+<div class="callout-title"><span class="callout-icon" aria-hidden="true"></span>(1.3.5) Cartan闭子群定理</div>
+<div class="callout-content">
+<p>李群<span class="math-inline" role="math">\(G\)</span>的每个闭子群<span class="math-inline" role="math">\(H\)</span>都是<span class="math-inline" role="math">\(G\)</span>的嵌入子流形，并在此结构下成为李群。特别地，(1.2.1)中定义的矩阵李群都是李群。</p>
+</div>
+</aside>
+
+<aside class="callout callout-math" data-callout="math" aria-label="(1.3.6) 李群同态的光滑性">
+<div class="callout-title"><span class="callout-icon" aria-hidden="true"></span>(1.3.6) 李群同态的光滑性</div>
+<div class="callout-content">
+<p>李群之间的连续群同态自动光滑。因此一个同时为群同构和拓扑同胚的映射，连同它的逆映射都是光滑的。</p>
+</div>
+</aside>
+
+<p>这里的群同态条件不可省去。譬如实直线上的<span class="math-inline" role="math">\(x\mapsto |x|\)</span>连续，但在原点不可微。关于闭子群和双覆盖，可参阅Pavel Etingof的<a href="https://ocw.mit.edu/courses/18-755-lie-groups-and-lie-algebras-ii-spring-2024/mit18_755_s24_lec_full.pdf#page=26">李群与李代数讲义</a>。</p>
+
+<aside class="callout callout-math" data-callout="math" aria-label="(1.3.7) 李群的光滑左作用">
+<div class="callout-title"><span class="callout-icon" aria-hidden="true"></span>(1.3.7) 李群的光滑左作用</div>
+<div class="callout-content">
+<p>光滑映射<span class="math-inline" role="math">\(G\times M\to M,\ (g,p)\mapsto g\cdot p\)</span>称为李群<span class="math-inline" role="math">\(G\)</span>在流形<span class="math-inline" role="math">\(M\)</span>上的左作用，若对任意<span class="math-inline" role="math">\(g_1,g_2\in G\)</span>及<span class="math-inline" role="math">\(p\in M\)</span>有
+<span class="math-display math-display-flow" role="math">\[&gt;e\cdot p=p,\qquad
+&gt;g_1\cdot(g_2\cdot p)=(g_1g_2)\cdot p.
+&gt;
+
+\tag{21}\]</span></p>
+</div>
+</aside>
+
+<p>例如<span class="math-inline" role="math">\(\mathrm{SO}(3)\)</span>作用在单位球面<span class="math-inline" role="math">\(S^2\)</span>上。固定北极<span class="math-inline" role="math">\(p\)</span>，所有保持<span class="math-inline" role="math">\(p\)</span>不动的旋转构成一个子群，绕南北轴的转角刚好给出了这个子群与<span class="math-inline" role="math">\(\mathrm{SO}(2)\)</span>之间的同构。</p>
+
+<hr />
+
+<h2 id="2-子群">2. 子群</h2>
+
+<h3 id="21-经典矩阵群">2.1 经典矩阵群</h3>
+
+<p>许多矩阵子群都可以从同一个问题出发得到。给定一个线性空间，我们希望在线性变换下保持哪些量不变？</p>
+
+<p><img src="/images/notes/lie-groups-1/lie_classical.svg" alt="经典矩阵群及其保持的结构" width="690" /></p>
+
+<ul>
+  <li><strong>一般线性群与特殊线性群</strong>　<span class="math-inline" role="math">\(\mathrm{GL}(n,\mathbb F)\)</span>由可逆矩阵组成，要求行列式为<span class="math-inline" role="math">\(1\)</span>就得到<span class="math-inline" role="math">\(\mathrm{SL}(n,\mathbb F)\)</span>。在实向量空间中，这相当于保持有向体积。</li>
+  <li><strong>酉群与特殊酉群</strong>　量子力学中，保持Hermite内积的复线性变换满足<span class="math-inline" role="math">\(A^\dagger A=I\)</span>，构成<span class="math-inline" role="math">\(\mathrm U(n)\)</span>。再要求<span class="math-inline" role="math">\(\det A=1\)</span>就得到<span class="math-inline" role="math">\(\mathrm{SU}(n)\)</span>。</li>
+  <li><strong>正交群与特殊正交群</strong>　实欧氏空间中，保持内积的矩阵满足<span class="math-inline" role="math">\(A^{\mathsf T}A=I\)</span>，构成<span class="math-inline" role="math">\(\mathrm O(n)\)</span>。再要求保持定向就得到<span class="math-inline" role="math">\(\mathrm{SO}(n)\)</span>。</li>
+  <li><strong>辛群</strong>　在Hamilton力学中，保持的是相空间上的辛形式。写<span class="math-inline" role="math">\(x=(q,p),y=(Q,P)\)</span>，则</li>
+</ul>
+
+<div class="math-display" role="math">\[\omega(x,y)=\sum_{j=1}^n(q_jP_j-p_jQ_j)
+=x^{\mathsf T}Jy,\qquad
+J=\begin{pmatrix}0&amp;I_n\\-I_n&amp;0\end{pmatrix}.
+\tag{22}\]</div>
+
+<p>于是<span class="math-inline" role="math">\(\mathrm{Sp}(2n,\mathbb F)\)</span>由满足<span class="math-inline" role="math">\(A^{\mathsf T}JA=J\)</span>的矩阵组成。注意<span class="math-inline" role="math">\(\omega(x,x)=0\)</span>，它和前面出现的长度有很大区别。</p>
+
+<aside class="callout callout-math" data-callout="math" aria-label="(2.1.1) 辛矩阵的行列式">
+<div class="callout-title"><span class="callout-icon" aria-hidden="true"></span>(2.1.1) 辛矩阵的行列式</div>
+<div class="callout-content">
+<p>实或复辛矩阵都满足<span class="math-inline" role="math">\(\det A=1\)</span>。直接对<span class="math-inline" role="math">\(A^{\mathsf T}JA=J\)</span>两边取行列式只能得到<span class="math-inline" role="math">\((\det A)^2=1\)</span>。观察到<span class="math-inline" role="math">\(A\)</span>保持<span class="math-inline" role="math">\(\omega\)</span>，便也保持非零的最高次外积<span class="math-inline" role="math">\(\omega^{\wedge n}\)</span>。而<span class="math-inline" role="math">\(A\)</span>对最高次形式的拉回恰为乘上<span class="math-inline" role="math">\(\det A\)</span>，故只能取正号。</p>
+</div>
+</aside>
+
+<h3 id="22-直积群与商群">2.2 直积群与商群</h3>
+
+<aside class="callout callout-math" data-callout="math" aria-label="(2.2.1) 直积群（direct product）">
+<div class="callout-title"><span class="callout-icon" aria-hidden="true"></span>(2.2.1) 直积群（direct product）</div>
+<div class="callout-content">
+<p>两群<span class="math-inline" role="math">\(G,H\)</span>的外直积以有序对<span class="math-inline" role="math">\((g,h)\)</span>为元素，乘法逐分量进行
+<span class="math-display math-display-flow" role="math">\[&gt;(g,h)(g&#39;,h&#39;)=(gg&#39;,hh&#39;).
+&gt;
+
+\tag{23}\]</span>
+若<span class="math-inline" role="math">\(G,H\)</span>是同一群<span class="math-inline" role="math">\(K\)</span>中的子群，则乘法映射<span class="math-inline" role="math">\((g,h)\mapsto gh\)</span>给出<span class="math-inline" role="math">\(G\times H\)</span>到<span class="math-inline" role="math">\(K\)</span>的同构，当且仅当
+<span class="math-display math-display-flow" role="math">\[&gt;K=GH,\qquad gh=hg\quad(g\in G,h\in H),\qquad G\cap H=\{e\}.
+&gt;
+\tag{24}\]</span>
+这时称<span class="math-inline" role="math">\(K\)</span>为<span class="math-inline" role="math">\(G,H\)</span>的<strong>内直积</strong>。</p>
+</div>
+</aside>
+
+<p>三个条件各有用处。<span class="math-inline" role="math">\(K=GH\)</span>保证满射，两个子群逐元素交换保证乘法映射是同态。最后，若<span class="math-inline" role="math">\(gh=g&#39;h&#39;\)</span>，则<span class="math-inline" role="math">\(g&#39;^{-1}g=h&#39;h^{-1}\in G\cap H\)</span>，所以交集平凡恰好保证分解唯一。</p>
+
+<p>如果前两个条件都满足，唯独第三个不满足，怎样描述重复计数的部分？</p>
+
+<aside class="callout callout-math" data-callout="math" aria-label="(2.2.2) 商群（quotient group）">
+<div class="callout-title"><span class="callout-icon" aria-hidden="true"></span>(2.2.2) 商群（quotient group）</div>
+<div class="callout-content">
+<p>给定正规子群<span class="math-inline" role="math">\(N\triangleleft K\)</span>，定义<span class="math-inline" role="math">\(a\sim b\iff a^{-1}b\in N\)</span>。等价类为陪集<span class="math-inline" role="math">\(aN\)</span>，这些陪集在乘法
+<span class="math-display math-display-flow" role="math">\[&gt;(aN)(bN)=abN
+&gt;
+
+\tag{25}\]</span>
+下构成商群<span class="math-inline" role="math">\(K/N\)</span>。若<span class="math-inline" role="math">\(K\)</span>为李群且<span class="math-inline" role="math">\(N\)</span>为闭正规子群，则<span class="math-inline" role="math">\(K/N\)</span>自然成为李群。</p>
+</div>
+</aside>
+
+<p>例如<span class="math-inline" role="math">\(\mathrm{SU}(n)\)</span>的中心为</p>
+
+<div class="math-display" role="math">\[Z_n=\{\zeta^k I_n\mid k=0,\ldots,n-1\},\qquad
+\zeta=e^{2\pi i/n}.
+\tag{26}\]</div>
+
+<p>把相差中心元素的矩阵认同，就得到了<strong>射影特殊酉群</strong></p>
+
+<div class="math-display" role="math">\[\mathrm{PSU}(n)=\mathrm{SU}(n)/Z_n,\qquad
+aZ_n=\{a,\zeta a,\ldots,\zeta^{n-1}a\}.
+\tag{27}\]</div>
+
+<p><span class="math-inline" role="math">\(n=2\)</span>时这正是前面的对径点认同。</p>
+
+<aside class="callout callout-math" data-callout="math" aria-label="(2.2.3) 乘法映射的核">
+<div class="callout-title"><span class="callout-icon" aria-hidden="true"></span>(2.2.3) 乘法映射的核</div>
+<div class="callout-content">
+<p>若<span class="math-inline" role="math">\(G,H\)</span>逐元素交换，乘法映射<span class="math-inline" role="math">\(\Phi:G\times H\to GH\)</span>的核为
+<span class="math-display math-display-flow" role="math">\[&gt;\ker\Phi=\{(z,z^{-1})\mid z\in G\cap H\}.
+&gt;
+
+\tag{28}\]</span>
+因此<span class="math-inline" role="math">\(GH\cong(G\times H)/\ker\Phi\)</span>。取商时要指明交集怎样嵌入直积中。</p>
+</div>
+</aside>
+
+<h3 id="23-分块矩阵与实标量矩阵">2.3 分块矩阵与实标量矩阵</h3>
+
+<h4 id="231-例一分块对角嵌入">2.3.1 例一：分块对角嵌入</h4>
+
+<p>取<span class="math-inline" role="math">\(0&lt;m&lt;n\)</span>，令<span class="math-inline" role="math">\(r=n-m\)</span>。将<span class="math-inline" role="math">\(A\in\mathrm{GL}(m,\mathbb F)\)</span>和<span class="math-inline" role="math">\(B\in\mathrm{GL}(r,\mathbb F)\)</span>分置于两个对角块中，</p>
+
+<div class="math-display" role="math">\[\begin{pmatrix}A&amp;0\\0&amp;I_r\end{pmatrix}
+\begin{pmatrix}I_m&amp;0\\0&amp;B\end{pmatrix}
+=\begin{pmatrix}A&amp;0\\0&amp;B\end{pmatrix}.
+\tag{29}\]</div>
+
+<p>两种分块矩阵彼此交换，交集只有单位阵，故得到嵌入</p>
+
+<div class="math-display" role="math">\[\mathrm{GL}(m,\mathbb F)\times\mathrm{GL}(r,\mathbb F)
+\hookrightarrow\mathrm{GL}(n,\mathbb F).
+\tag{30}\]</div>
+
+<p>像只包含分块对角矩阵。令<span class="math-inline" role="math">\(B=I_r\)</span>便得到低阶群到高阶群的嵌入。同样的构造适用于正交群、酉群及相应的特殊群。对于辛群，取两个辛空间的直和并按辛基排列坐标即可。</p>
+
+<h4 id="232-例二实矩阵能否提出一个标量">2.3.2 例二：实矩阵能否提出一个标量？</h4>
+
+<p>识别<span class="math-inline" role="math">\(\mathrm{GL}(1,\mathbb R)=\mathbb R^\times\)</span>与标量矩阵群<span class="math-inline" role="math">\(\{aI_n\mid a\neq0\}\)</span>。给定<span class="math-inline" role="math">\(M\in\mathrm{GL}(n,\mathbb R)\)</span>，试将它写成<span class="math-inline" role="math">\(M=aA\)</span>，其中<span class="math-inline" role="math">\(\det A=1\)</span>。取行列式便知<span class="math-inline" role="math">\(a^n=\det M\)</span>。</p>
+
+<aside class="callout callout-math" data-callout="math" aria-label="(2.3.1) 实一般线性群的奇偶差别">
+<div class="callout-title"><span class="callout-icon" aria-hidden="true"></span>(2.3.1) 实一般线性群的奇偶差别</div>
+<div class="callout-content">
+<p>若<span class="math-inline" role="math">\(n\)</span>为奇数，任意非零实数都有唯一实<span class="math-inline" role="math">\(n\)</span>次根，因而
+<span class="math-display math-display-flow" role="math">\[&gt;\mathrm{GL}(n,\mathbb R)\cong\mathrm{SL}(n,\mathbb R)\times\mathbb R^\times.
+&gt;
+
+\tag{31}\]</span>
+若<span class="math-inline" role="math">\(n\)</span>为偶数，乘法映射的像只有<span class="math-inline" role="math">\(\mathrm{GL}^+(n,\mathbb R)\)</span>，即行列式为正的部分。此时两个子群交于<span class="math-inline" role="math">\(\{\pm I_n\}\)</span>，每个像中的矩阵都有两种分解<span class="math-inline" role="math">\((A,a)\)</span>与<span class="math-inline" role="math">\((-A,-a)\)</span>。</p>
+</div>
+</aside>
+
+<p>偶数阶时既有取不到的矩阵，也有被数了两遍的矩阵。下面的例子只剩下第二个问题。</p>
+
+<h3 id="24-例三酉群中的整体相位">2.4 例三：酉群中的整体相位</h3>
+
+<p>对<span class="math-inline" role="math">\(U\in\mathrm U(n)\)</span>，<span class="math-inline" role="math">\(\det U\)</span>为模长等于<span class="math-inline" role="math">\(1\)</span>的复数。任取一个<span class="math-inline" role="math">\(n\)</span>次根<span class="math-inline" role="math">\(z\)</span>，则<span class="math-inline" role="math">\(A=z^{-1}U\in\mathrm{SU}(n)\)</span>。所以</p>
+
+<div class="math-display" role="math">\[\Phi:\mathrm{SU}(n)\times\mathrm U(1)\longrightarrow\mathrm U(n),
+\qquad(A,z)\longmapsto zA
+\tag{32}\]</div>
+
+<p>是满同态。但<span class="math-inline" role="math">\(z\)</span>有<span class="math-inline" role="math">\(n\)</span>种选法，而把<span class="math-inline" role="math">\(z\)</span>换为<span class="math-inline" role="math">\(\zeta z\)</span>时，只需将<span class="math-inline" role="math">\(A\)</span>换成<span class="math-inline" role="math">\(\zeta^{-1}A\)</span>，乘积就保持不变。</p>
+
+<aside class="callout callout-math" data-callout="math" aria-label="(2.4.1) 酉群的中心商">
+<div class="callout-title"><span class="callout-icon" aria-hidden="true"></span>(2.4.1) 酉群的中心商</div>
+<div class="callout-content">
+<p><span class="math-display math-display-flow" role="math">\[&gt;\begin{aligned}
+&gt;\ker\Phi&amp;=\{(\zeta^{-k}I_n,\zeta^k)\mid k=0,\ldots,n-1\},\\
+&gt;\mathrm U(n)&amp;\cong
+&gt;\bigl(\mathrm{SU}(n)\times\mathrm U(1)\bigr)/\ker\Phi.
+&gt;\end{aligned}
+&gt;
+
+\tag{33}\]</span>
+这里<span class="math-inline" role="math">\(\ker\Phi\cong\mathbb Z_n\)</span>，它同时作用在两个因子上。</p>
+</div>
+</aside>
+
+<p>若只对第一个因子取商，得到的是<span class="math-inline" role="math">\(\mathrm{PSU}(n)\times\mathrm U(1)\)</span>。此时<span class="math-inline" role="math">\((I_n,1)\)</span>与<span class="math-inline" role="math">\((\zeta I_n,1)\)</span>已被认同，它们在<span class="math-inline" role="math">\(\Phi\)</span>下的像却分别为<span class="math-inline" role="math">\(I_n\)</span>和<span class="math-inline" role="math">\(\zeta I_n\)</span>。当<span class="math-inline" role="math">\(n&gt;1\)</span>时，原来的乘法映射甚至无法在这个商上良定义。</p>
+
+<h3 id="25-特殊酉群中的分块子群">2.5 特殊酉群中的分块子群</h3>
+
+<h4 id="251-例四两块之间的相对相位">2.5.1 例四：两块之间的相对相位</h4>
+
+<p>仍记<span class="math-inline" role="math">\(r=n-m\)</span>。在<span class="math-inline" role="math">\(\mathrm{SU}(n)\)</span>中，若要求两个对角块各自的行列式都等于<span class="math-inline" role="math">\(1\)</span>，自然得到<span class="math-inline" role="math">\(\mathrm{SU}(m)\times\mathrm{SU}(r)\)</span>。但整个矩阵的行列式为<span class="math-inline" role="math">\(1\)</span>，实际只要求两块的行列式<strong>互为倒数</strong>。所以我们还可以在两块之间分配一个相位。</p>
+
+<aside class="callout callout-math" data-callout="math" aria-label="(2.5.1) 分块特殊酉子群">
+<div class="callout-title"><span class="callout-icon" aria-hidden="true"></span>(2.5.1) 分块特殊酉子群</div>
+<div class="callout-content">
+<p><span class="math-display math-display-flow" role="math">\[&gt;S(\mathrm U(m)\times\mathrm U(r))=
+&gt;\{\operatorname{diag}(C,D)\mid C\in\mathrm U(m),\quad D\in\mathrm U(r),\ \det C\det D=1\}.
+&gt;
+
+\tag{34}\]</span>
+令<span class="math-inline" role="math">\(L=\operatorname{lcm}(m,r)\)</span>，则
+<span class="math-display math-display-flow" role="math">\[&gt;S(\mathrm U(m)\times\mathrm U(r))
+&gt;\cong\frac{\mathrm{SU}(m)\times\mathrm{SU}(r)\times\mathrm U(1)}
+&gt;{\mathbb Z_L},
+&gt;
+\tag{35}\]</span>
+这是<span class="math-inline" role="math">\(\mathrm{SU}(n)\)</span>的子群。其中<span class="math-inline" role="math">\(\mathbb Z_L\)</span>在三个因子中的嵌入由下面的核给出。</p>
+</div>
+</aside>
+
+<p>为什么会出现最小公倍数？令实参数<span class="math-inline" role="math">\(t\)</span>从<span class="math-inline" role="math">\(0\)</span>开始变化，考虑</p>
+
+<div class="math-display" role="math">\[D(t)=\operatorname{diag}
+\left(e^{2\pi it/m}I_m,e^{-2\pi it/r}I_r\right).
+\tag{36}\]</div>
+
+<p>两块的行列式分别为<span class="math-inline" role="math">\(e^{2\pi it}\)</span>与<span class="math-inline" role="math">\(e^{-2\pi it}\)</span>，乘积恒为<span class="math-inline" role="math">\(1\)</span>。要使两个矩阵块同时回到单位阵，<span class="math-inline" role="math">\(t\)</span>必须既是<span class="math-inline" role="math">\(m\)</span>的整数倍，又是<span class="math-inline" role="math">\(r\)</span>的整数倍，故最小正周期为<span class="math-inline" role="math">\(L\)</span>。这样<span class="math-inline" role="math">\(\mathbb R/L\mathbb Z\cong\mathrm U(1)\)</span>就参数化了一个圆子群。</p>
+
+<p>将这个圆子群和前面两个特殊酉群相乘，定义</p>
+
+<div class="math-display" role="math">\[\Psi(A,B,[t])=D(t)\operatorname{diag}(A,B).
+\tag{37}\]</div>
+
+<p>给定<span class="math-inline" role="math">\(\operatorname{diag}(C,D)\)</span>，取<span class="math-inline" role="math">\(t\)</span>使得<span class="math-inline" role="math">\(e^{2\pi it}=\det C\)</span>，就可以从两块中分别提出相位，剩下的两块行列式均为<span class="math-inline" role="math">\(1\)</span>，故<span class="math-inline" role="math">\(\Psi\)</span>满射。另一方面，若<span class="math-inline" role="math">\(\Psi(A,B,[t])=I_n\)</span>，对第一块取行列式便得到<span class="math-inline" role="math">\(t\in\mathbb Z\)</span>，于是</p>
+
+<div class="math-display" role="math">\[\ker\Psi=
+\left\{\left(e^{-2\pi ik/m}I_m,e^{2\pi ik/r}I_r,[k]\right)
+\ \middle|\ k=0,\ldots,L-1\right\}.
+\tag{38}\]</div>
+
+<p>所以<span class="math-inline" role="math">\(t\)</span>增加<span class="math-inline" role="math">\(1\)</span>时虽然<span class="math-inline" role="math">\(D(t)\)</span>通常尚未走完一周，却可以通过两块的中心元素把这一步补偿掉。这就是商掉<span class="math-inline" role="math">\(\mathbb Z_L\)</span>的由来。</p>
+
+<h4 id="252-标准模型与-su5">2.5.2 标准模型与 SU(5)</h4>
+
+<p>取<span class="math-inline" role="math">\(m=2,r=3\)</span>，有<span class="math-inline" role="math">\(L=6\)</span>。令<span class="math-inline" role="math">\(z=e^{2\pi it/6}\)</span>，上述映射可以具体写成</p>
+
+<div class="math-display" role="math">\[(A,B,z)\longmapsto
+\begin{pmatrix}z^3 A&amp;0\\0&amp;z^{-2}B\end{pmatrix}.
+\tag{39}\]</div>
+
+<p>两个对角块的行列式恰好为<span class="math-inline" role="math">\(z^6\)</span>和<span class="math-inline" role="math">\(z^{-6}\)</span>，而核由<span class="math-inline" role="math">\((-I_2,e^{2\pi i/3}I_3,e^{2\pi i/6})\)</span>生成。因此在<span class="math-inline" role="math">\(\mathrm{SU}(5)\)</span>大统一理论的这个分块嵌入中，得到的标准模型子群为</p>
+
+<div class="math-display" role="math">\[S(\mathrm U(2)\times\mathrm U(3))
+\cong\frac{\mathrm{SU}(2)\times\mathrm{SU}(3)\times\mathrm U(1)}
+{\mathbb Z_6}.
+\tag{40}\]</div>
+
+<aside class="callout callout-note" data-callout="note" aria-label="局部与整体">
+<div class="callout-title"><span class="callout-icon" aria-hidden="true"></span>局部与整体</div>
+<div class="callout-content">
+<p>这里的<span class="math-inline" role="math">\(\mathbb Z_6\)</span>由具体的分块映射决定。若只给定标准模型的李代数，则不能唯一确定规范群的整体形式，可参阅David Tong的<a href="https://arxiv.org/abs/1705.01853">Line Operators in the Standard Model</a>。</p>
+</div>
+</aside>
+
+<p>再回头看<span class="math-inline" role="math">\(\mathrm{SU}(2)\)</span>与<span class="math-inline" role="math">\(\mathrm{SO}(3)\)</span>，两个问题其实有同一个出发点。先把群元素写成我们熟悉的参数，再问哪些不同的参数表示同一个变换。例如在最后一个例子中，让<span class="math-inline" role="math">\(t\)</span>从<span class="math-inline" role="math">\(0\)</span>走到<span class="math-inline" role="math">\(1\)</span>，再让两块特殊酉矩阵从单位阵连续走到相应的补偿相位。此时分块矩阵已经回到单位阵，三个参数却走到了核中另一个元素。开头那条连接对径点的路径，正是这种现象最简单的例子。</p>
+
+    </div>
+  </article>
+</div>
+
+    </main>
+
+    <footer class="site-footer">
+  <div class="footer-grid">
+    <div>
+      <h5>About</h5>
+      <p>
+        Junda Wang<br>
+        PhD Candidate<br>
+        EPFL<br>
+        Laboratory of Wave Engineering
+      </p>
+    </div>
+    <div>
+      <h5>Contact</h5>
+      <p>
+        <a href="mailto:junda.wang@epfl.ch">junda.wang@epfl.ch</a><br>
+        <a href="https://github.com/dage2001">GitHub</a>
+      </p>
+    </div>
+    <div>
+      <h5>Links</h5>
+      <p>
+        
+        <a href="https://orcid.org/0009-0005-9998-7275">ORCID 0009-0005-9998-7275</a>
+      </p>
+    </div>
+  </div>
+  <div class="footer-grid">
+    <div class="footer-copyright" style="grid-column: 1 / -1;">
+      &copy; 2026 Junda Wang
+    </div>
+  </div>
+</footer>
+
+<script src="/assets/javascript/bootstrap/bootstrap.bundle.min.js"></script>
+<script src="/assets/js/site.js?v=1797355465"></script>
+
+<div id="mermaid-config" hidden data-site="{&quot;theme&quot;:&quot;base&quot;}" data-page="null"></div>
+<script type="module" src="/assets/js/mermaid.js?v=1797355465"></script>
+
+
+
+    
+    <!-- Cloudflare Web Analytics -->
+    <script type="module" src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "9d70c4e221d94625b6b13ed5736bcbce"}'></script>
+    <!-- End Cloudflare Web Analytics -->
+    
+
+  </body>
+
+</html>
