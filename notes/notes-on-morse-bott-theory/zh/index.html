@@ -31,7 +31,7 @@
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/jpswalsh/academicons@1/css/academicons.min.css">
 
   <!-- Styles -->
-  <link rel="stylesheet" href="/assets/main.css?v=1797290754">
+  <link rel="stylesheet" href="/assets/main.css?v=1797301379">
   <link rel="canonical" href="https://jordan-wang.win/notes/notes-on-morse-bott-theory/zh/">
   
     
@@ -40,7 +40,7 @@
       
     
   
-  <link rel="icon" href="/favicon.ico?v=1797290754" sizes="any">
+  <link rel="icon" href="/favicon.ico?v=1797301379" sizes="any">
   <link rel="alternate" type="application/rss+xml" title="Junda Wang" href="https://jordan-wang.win/feed.xml">
 
   <!-- Accent color from config -->
@@ -166,7 +166,7 @@ window.MathJax = {
     <header class="post-header">
     <h1 itemprop="name headline">【札记】Morse-Bott理论</h1>
     <p class="post-meta text-muted">
-      <time datetime="2026-12-14T00:00:00+00:00" itemprop="datePublished">Dec 14, 2026</time>
+      <time datetime="2026-12-15T00:00:00+00:00" itemprop="datePublished">Dec 15, 2026</time>
       
     </p>
     
@@ -960,7 +960,20 @@ H_k(E\setminus B) @&gt;&gt;&gt; H_k(E) @&gt;&gt;&gt; H_k(E,E\setminus B) @&gt;&g
 <div class="math-display" role="math">\[\sum_\alpha t^{\lambda_\alpha} \mathcal{P}_{\subman_\alpha}(t) = \mathcal{P}_\man(t)+(1+t)\mathcal{Q}(t)
 \tag{81}\]</div>
 
-<p>其中<span class="math-inline" role="math">\(\mathcal{Q}(t)\)</span>为有非负系数的多项式。</p>
+<p>其中<span class="math-inline" role="math">\(\mathcal{Q}(t)\)</span>为有非负系数的多项式。特殊地，对于单个临界点的情况，则可令<span class="math-inline" role="math">\(\mathcal{P}_{\subman_\alpha}=1\)</span>。按不同幂次列出，我们获得Morse-Bott不等式的系数形式。</p>
+
+<aside class="callout callout-math" data-callout="math" aria-label="(2.1.4) Morse-Bott不等式">
+<div class="callout-title"><span class="callout-icon" aria-hidden="true"></span>(2.1.4) Morse-Bott不等式</div>
+<div class="callout-content">
+<p>对于具有Betti数<span class="math-inline" role="math">\(b_k(\man)\)</span>的光滑流形<span class="math-inline" role="math">\(\man\)</span>，以及其上的光滑实函数<span class="math-inline" role="math">\(f\)</span>。假设<span class="math-inline" role="math">\(f\)</span>为Morse-Bott函数，其临界集合由一系列Betti数为<span class="math-inline" role="math">\(b_k(\subman_\alpha)\)</span>的临界流形构成，总有：</p>
+<ul>
+    <li>弱Morse不等式：<span class="math-display math-display-flow" role="math">\[b_k(\man)\leq \sum_{\alpha}b_{k-\lambda_\alpha} (\subman_\alpha) \tag{82}\]</span></li>
+    <li>强Morse不等式：<span class="math-display math-display-flow" role="math">\[\sum_{j=0}^k(-1)^{k-j} b_j(\man)\leq\sum_{j=0}^k(-1)^{k-j} \sum_\alpha b_{j-\lambda_\alpha}(\subman_\alpha) \tag{83}\]</span></li>
+    <li>Euler等式：<span class="math-display math-display-flow" role="math">\[\chi(\man)=\sum_{\alpha}(-1)^{\lambda_\alpha} \chi(\subman_\alpha) \tag{84}\]</span>
+Euler等式实际上不要求负法丛可定向，选<span class="math-inline" role="math">\(\mathbb{F}=\mathbb{Z}_2\)</span>即可严格证明。</li>
+  </ul>
+</div>
+</aside>
 
     </div>
   </article>
@@ -1002,10 +1015,10 @@ H_k(E\setminus B) @&gt;&gt;&gt; H_k(E) @&gt;&gt;&gt; H_k(E,E\setminus B) @&gt;&g
 </footer>
 
 <script src="/assets/javascript/bootstrap/bootstrap.bundle.min.js"></script>
-<script src="/assets/js/site.js?v=1797290754"></script>
+<script src="/assets/js/site.js?v=1797301379"></script>
 
 <div id="mermaid-config" hidden data-site="{&quot;theme&quot;:&quot;base&quot;}" data-page="null"></div>
-<script type="module" src="/assets/js/mermaid.js?v=1797290754"></script>
+<script type="module" src="/assets/js/mermaid.js?v=1797301379"></script>
 
 
 
