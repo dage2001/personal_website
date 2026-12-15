@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="840" height="140" viewBox="0 0 840 140" role="img" aria-labelledby="title">
+<title id="title">给群赋予相容的拓扑和光滑结构，在单位元处得到李代数</title>
+<defs>
+<style>
+text{font-size:22px;font-family: 'Times New Roman','Cambria','Microsoft YaHei',serif;fill:#243748;text-anchor:middle}
+.zh{font-size:19px;font-family: 'Microsoft YaHei','PingFang SC','Noto Sans CJK SC',sans-serif}
+.small{font-size:16px}.var{font-style:italic}.major{font-size:26px}.blue{fill:#28649d}.green{fill:#24755f}.red{fill:#b54b2d}
+</style>
+<marker id="a0" markerWidth="8" markerHeight="8" refX="7.5" refY="4" orient="auto" markerUnits="strokeWidth"><path d="M0 1L8 4 0 7 2 4Z" fill="#334756"/></marker>
+</defs>
+<rect width="100%" height="100%" fill="white"/>
+<g fill="none" stroke="#334756" stroke-width="1.8" marker-end="url(#a0)">
+<path d="M76 70H204"/><path d="M266 70H374"/><path d="M474 70H571"/><path d="M656 70H743"/></g>
+<g class="zh">
+<text x="42" y="78" class="zh">集合</text><text x="235" y="78" class="zh">群</text>
+<text x="424" y="78" class="zh blue">拓扑群</text><text x="613" y="78" class="zh green">李群</text><text x="791" y="78" class="zh red">李代数</text>
+<text x="140" y="54" class="zh small">群运算</text><text x="320" y="54" class="zh small">相容拓扑</text><text x="522" y="54" class="zh small">光滑结构</text><text x="700" y="54" class="zh small">取切空间</text>
+<text x="320" y="104" class="zh small blue">乘法、取逆连续</text><text x="522" y="104" class="zh small green">乘法、取逆光滑</text><text x="700" y="104" class="zh small red">单位元处，赋予括号</text></g>
+</svg>
+
