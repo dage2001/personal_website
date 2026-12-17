@@ -1,0 +1,826 @@
+<!DOCTYPE html>
+<html lang="en">
+
+  <head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>[Learnings] Lie Group (I) - Junda Wang</title>
+  <meta name="description" content="This series is a write-up of my notes from a physics course on Lie groups and Lie algebras. Part I introduces Lie groups and subgroups through a series of worked examples.">
+
+  <!-- Open Graph / Social Sharing -->
+  <meta property="og:title" content="[Learnings] Lie Group (I)">
+  <meta property="og:description" content="Junda Wang is a PhD Candidate at EPFL working on Floquet photonics, computational electromagnetics, and complex wave systems.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://jordan-wang.win/notes/lie-groups-1/">
+  <meta property="og:image" content="https://jordan-wang.win/images/headshot.jpg">
+  <meta name="twitter:card" content="summary">
+  <meta name="twitter:title" content="[Learnings] Lie Group (I)">
+  <meta name="twitter:description" content="Junda Wang is a PhD Candidate at EPFL working on Floquet photonics, computational electromagnetics, and complex wave systems.">
+  <meta name="twitter:image" content="https://jordan-wang.win/images/headshot.jpg">
+
+  <!-- Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,500;0,9..40,600;0,9..40,700;1,9..40,400&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,700;0,8..60,800;1,8..60,400&family=JetBrains+Mono:wght@400&display=swap" rel="stylesheet">
+  
+
+  <!-- Icons -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" integrity="sha512-DTOQO9RWCH3ppGqcWaEA1BIZOC6xxalwEsw9c2QQeAIftl+Vegovlnee1c9QX4TctnWMn13TZye+giMm8e2LwA==" crossorigin="anonymous">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/jpswalsh/academicons@1/css/academicons.min.css">
+
+  <!-- Styles -->
+  <link rel="stylesheet" href="/assets/main.css?v=1797536102">
+  <link rel="canonical" href="https://jordan-wang.win/notes/lie-groups-1/">
+  
+    
+    
+  <link rel="alternate" hreflang="zh-CN" href="https://jordan-wang.win/notes/lie-groups-1/zh/">
+      
+    
+  <link rel="alternate" hreflang="en" href="https://jordan-wang.win/notes/lie-groups-1/">
+      
+  <link rel="alternate" hreflang="x-default" href="https://jordan-wang.win/notes/lie-groups-1/">
+      
+    
+  
+  <link rel="icon" href="/favicon.ico?v=1797536102" sizes="any">
+  <link rel="alternate" type="application/rss+xml" title="Junda Wang" href="https://jordan-wang.win/feed.xml">
+
+  <!-- Accent color from config -->
+  
+  <style>
+    :root { --accent: #111111; --accent-hover: #111111; }
+  </style>
+  
+
+  
+  
+
+  
+
+  
+  <script>
+window.MathJax = {
+  tex: {
+    inlineMath: [['\\(', '\\)'], ['$', '$']],
+    displayMath: [['\\[', '\\]'], ['$$', '$$']],
+    processEscapes: true,
+    processEnvironments: true,
+    tags: 'ams'
+  },
+  output: {
+    displayOverflow: 'scroll'
+  },
+  options: {
+    skipHtmlTags: ['script', 'noscript', 'style', 'textarea', 'pre', 'code']
+  }
+};
+</script>
+<script id="MathJax-script" defer
+  src="https://cdn.jsdelivr.net/npm/mathjax@4.0.0/tex-chtml.js"></script>
+
+  
+
+  <!-- JSON-LD Structured Data -->
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebPage", "name": "[Learnings] Lie Group (I)", "url": "https://jordan-wang.win/notes/lie-groups-1/", "description": "Junda Wang is a PhD Candidate at EPFL working on Floquet photonics, computational electromagnetics, and complex wave systems.", "author": {"@type": "Person", "name": "Junda Wang", "jobTitle": "PhD Candidate", "affiliation": {"@type": "Organization", "name": "EPFL"}}}</script>
+</head>
+
+
+  <body class="">
+
+    <a class="skip-link" href="#main-content">Skip to content</a>
+<nav class="navbar sticky-top navbar-expand-md" aria-label="Primary navigation">
+  <div class="container" style="max-width: var(--container-max);">
+    <a class="navbar-brand" href="/">
+      Junda Wang
+    </a>
+    <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav" aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation">
+      <span class="navbar-toggler-icon"></span>
+    </button>
+
+    <div class="collapse navbar-collapse" id="navbarNav">
+      <ul class="navbar-nav ms-auto">
+        
+        
+        
+        
+        <li class="nav-item">
+          <a class="nav-link" href="/">Home</a>
+        </li>
+        
+        
+        
+        
+        <li class="nav-item">
+          <a class="nav-link" href="/research/">Research</a>
+        </li>
+        
+        
+        
+        
+        <li class="nav-item">
+          <a class="nav-link" href="/publications/">Publications</a>
+        </li>
+        
+        
+        
+        
+        <li class="nav-item">
+          <a class="nav-link" href="/tools/">Tools</a>
+        </li>
+        
+        
+        
+        
+        <li class="nav-item">
+          <a class="nav-link active" href="/notes/" aria-current="page">Notes</a>
+        </li>
+        
+        
+        
+        
+        <li class="nav-item">
+          <a class="nav-link" href="/cv/">CV</a>
+        </li>
+        
+      </ul>
+    </div>
+  </div>
+</nav>
+
+
+    <main class="site-container site-container--post" id="main-content">
+      
+
+<div class="post-shell">
+  <aside class="post-toc" data-note-toc hidden>
+    <button class="post-toc-backdrop" type="button" tabindex="-1" aria-label="Close Content"></button>
+    <button class="post-toc-toggle" type="button" aria-expanded="false" aria-controls="post-toc-list" aria-label="Open Content">
+      <span aria-hidden="true">&gt;</span>
+    </button>
+    <div class="post-toc-inner">
+      <p class="post-toc-title">Content</p>
+      <nav class="post-toc-nav" id="post-toc-list" aria-label="Content"></nav>
+    </div>
+  </aside>
+
+  <article class="post" itemscope itemtype="http://schema.org/BlogPosting">
+    <a class="category-back post-category-back" href="/notes/">← All categories</a>
+    <header class="post-header">
+    <h1 itemprop="name headline">[Learnings] Lie Group (I)</h1>
+    <p class="post-meta text-muted">
+      <time datetime="2026-12-15T00:00:00+00:00" itemprop="datePublished">Dec 15, 2026</time>
+      
+    </p>
+    
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  <nav class="post-languages" aria-label="Article languages">
+    
+    
+      <a href="/notes/lie-groups-1/" hreflang="en" class="is-current" aria-current="page">English</a>
+      
+    
+    
+      <span aria-hidden="true">·</span>
+      <a href="/notes/lie-groups-1/zh/" hreflang="zh-CN">中文</a>
+      
+    
+    
+  </nav>
+  
+
+
+    </header>
+    <div itemprop="articleBody">
+      <h2 id="1-lie-groups-from-a-topological-perspective">1. Lie groups from a topological perspective</h2>
+
+<p>There are two convenient ways to rotate a vector in the plane counterclockwise through an angle <span class="math-inline" role="math">\(\theta\)</span>. If we identify the plane with the complex plane, we simply multiply the corresponding complex number by <span class="math-inline" role="math">\(e^{i\theta}\)</span>. If we write the vector as a row vector, we multiply it on the right by the matrix</p>
+
+<div class="math-display" role="math">\[R(\theta)=
+\begin{pmatrix}
+\cos\theta &amp; \sin\theta\\
+-\sin\theta &amp; \cos\theta
+\end{pmatrix}.
+\tag{1}\]</div>
+
+<p>In particular, <span class="math-inline" role="math">\((1,0)R(\theta)=(\cos\theta,\sin\theta)\)</span>. So once we know where <span class="math-inline" role="math">\((1,0)\)</span> lands on the unit circle, we know how the entire plane rotates.</p>
+
+<p><img src="/images/notes/lie-groups-1/lie_unit_circle.svg" alt="Phase on the unit circle and rotation in the plane" width="380" /></p>
+
+<p>When we perform two rotations in succession, their angles add. Multiplying complex numbers of unit modulus, adding angles on the circle modulo <span class="math-inline" role="math">\(2\pi\)</span>, and composing rotations of the plane all give us the same group</p>
+
+<div class="math-display" role="math">\[\mathrm U(1)\cong S^1\cong\mathrm{SO}(2).
+\tag{2}\]</div>
+
+<p>Things get more interesting when we move up one dimension. Every matrix in <span class="math-inline" role="math">\(\mathrm{SU}(2)\)</span> can be written as</p>
+
+<div class="math-display" role="math">\[\begin{pmatrix}
+a+ib &amp; c+id\\
+-c+id &amp; a-ib
+\end{pmatrix},
+\qquad a^2+b^2+c^2+d^2=1.
+\tag{3}\]</div>
+
+<p>Thus, as a manifold, <span class="math-inline" role="math">\(\mathrm{SU}(2)\)</span> is <span class="math-inline" role="math">\(S^3\)</span>. It also describes rotations in three-dimensional space, but this time each rotation corresponds to exactly <strong>one pair of antipodal points</strong> on the sphere. What happens to the topology of the space when we identify the two points in each pair?</p>
+
+<hr />
+
+<h3 id="11-matrix-groups-as-topological-spaces">1.1 Matrix groups as topological spaces</h3>
+
+<h4 id="111-open-sets-metrics-and-closed-sets">1.1.1 Open sets, metrics, and closed sets</h4>
+
+<aside class="callout callout-math" data-callout="math" aria-label="(1.1.1) Topological space">
+<div class="callout-title"><span class="callout-icon" aria-hidden="true"></span>(1.1.1) Topological space</div>
+<div class="callout-content">
+<p>Let <span class="math-inline" role="math">\(X\)</span> be a set and <span class="math-inline" role="math">\(\mathcal T\)</span> a collection of its subsets. Suppose <span class="math-inline" role="math">\(\varnothing,X\in\mathcal T\)</span> and that <span class="math-inline" role="math">\(\mathcal T\)</span> is closed under arbitrary unions and finite intersections, i.e.,</p>
+<div class="math-display" role="math">\[\bigcup_{j\in J}U_j\in\mathcal T,\qquad
+\bigcap_{j=1}^{k}U_j\in\mathcal T
+\quad (U_j\in\mathcal T),
+\tag{4}\]</div>
+
+  <p>Then <span class="math-inline" role="math">\(\mathcal T\)</span> is a <strong>topology</strong> on <span class="math-inline" role="math">\(X\)</span>, and its elements are called <strong>open sets</strong>. The pair <span class="math-inline" role="math">\((X,\mathcal T)\)</span> is a topological space.</p>
+</div>
+</aside>
+
+<p>In a space of matrices, we usually know how to measure the distance between two matrices before we define open sets. For instance, we can list the real and imaginary parts of the entries of each complex matrix in a fixed order and use the ordinary Euclidean distance between the resulting vectors.</p>
+
+<aside class="callout callout-math" data-callout="math" aria-label="(1.1.2) Metric space">
+<div class="callout-title"><span class="callout-icon" aria-hidden="true"></span>(1.1.2) Metric space</div>
+<div class="callout-content">
+<p>Suppose that <span class="math-inline" role="math">\(d:X\times X\to\mathbb R\)</span> satisfies the following conditions for all <span class="math-inline" role="math">\(x,y,z\in X\)</span></p>
+<div class="math-display" role="math">\[\begin{aligned}
+d(x,y)&amp;=d(y,x),\\
+d(x,y)&amp;\geq 0,\qquad d(x,y)=0\iff x=y,\\
+d(x,z)&amp;\leq d(x,y)+d(y,z),
+\end{aligned}
+\tag{5}\]</div>
+
+  <p>Then <span class="math-inline" role="math">\(d\)</span> is a <strong>metric</strong> on <span class="math-inline" role="math">\(X\)</span>, and <span class="math-inline" role="math">\((X,d)\)</span> is a metric space. We write the <strong>open ball</strong> with center <span class="math-inline" role="math">\(x\)</span> and radius <span class="math-inline" role="math">\(\varepsilon&gt;0\)</span> as</p>
+
+  <div class="math-display" role="math">\[U_\varepsilon(x)=\{y\in X\mid d(x,y)&lt;\varepsilon\}.
+\tag{6}\]</div>
+</div>
+</aside>
+
+<p>In the topology induced by a metric, the open sets are precisely the arbitrary unions of open balls. We will use the following two constructions repeatedly.</p>
+
+<ul>
+  <li><strong>Subspace topology.</strong> Given <span class="math-inline" role="math">\(Y\subset X\)</span>, the open sets in <span class="math-inline" role="math">\(Y\)</span> are the sets <span class="math-inline" role="math">\(U\cap Y\)</span>, where <span class="math-inline" role="math">\(U\)</span> is open in <span class="math-inline" role="math">\(X\)</span>.</li>
+  <li><strong>Product topology.</strong> Given topological spaces <span class="math-inline" role="math">\(X,Y\)</span>, take as a basis the products <span class="math-inline" role="math">\(U\times V\)</span>, where <span class="math-inline" role="math">\(U,V\)</span> are open in <span class="math-inline" role="math">\(X,Y\)</span>, respectively. The open sets in <span class="math-inline" role="math">\(X\times Y\)</span> are arbitrary unions of these products.</li>
+</ul>
+
+<aside class="callout callout-math" data-callout="math" aria-label="(1.1.3) Closed set">
+<div class="callout-title"><span class="callout-icon" aria-hidden="true"></span>(1.1.3) Closed set</div>
+<div class="callout-content">
+<p>If <span class="math-inline" role="math">\(X\setminus Y\)</span> is open in <span class="math-inline" role="math">\(X\)</span>, we say that <span class="math-inline" role="math">\(Y\)</span> is closed in <span class="math-inline" role="math">\(X\)</span>. In a metric space, this is equivalent to the following condition. For every sequence <span class="math-inline" role="math">\(x_j\in Y\)</span>, if <span class="math-inline" role="math">\(x_j\)</span> converges in <span class="math-inline" role="math">\(X\)</span>, its limit belongs to <span class="math-inline" role="math">\(Y\)</span>.</p>
+</div>
+</aside>
+
+<p>The phrase “converges in <span class="math-inline" role="math">\(X\)</span>” matters. For instance, the integers form a closed subset of <span class="math-inline" role="math">\(\mathbb R\)</span>, yet the sequence of integers <span class="math-inline" role="math">\(1,2,3,\ldots\)</span> does not converge. A set can also be both open and closed (clopen), as <span class="math-inline" role="math">\(\varnothing\)</span> and <span class="math-inline" role="math">\(X\)</span> always are. In <span class="math-inline" role="math">\(\mathbb R\)</span>, the half-open interval <span class="math-inline" role="math">\([a,b)\)</span> is neither open nor closed when <span class="math-inline" role="math">\(a&lt;b\)</span>.</p>
+
+<h4 id="112-continuous-maps-homeomorphisms-and-topological-groups">1.1.2 Continuous maps, homeomorphisms, and topological groups</h4>
+
+<aside class="callout callout-math" data-callout="math" aria-label="(1.1.4) Continuous maps and homeomorphisms">
+<div class="callout-title"><span class="callout-icon" aria-hidden="true"></span>(1.1.4) Continuous maps and homeomorphisms</div>
+<div class="callout-content">
+<p>A map <span class="math-inline" role="math">\(f:X\to Y\)</span> is continuous if and only if, for every open set in <span class="math-inline" role="math">\(Y\)</span>, say <span class="math-inline" role="math">\(V\)</span>, the preimage <span class="math-inline" role="math">\(f^{-1}(V)\)</span> is open in <span class="math-inline" role="math">\(X\)</span>. If <span class="math-inline" role="math">\(f\)</span> is also a bijection with a continuous inverse, we call <span class="math-inline" role="math">\(f\)</span> a <strong>homeomorphism</strong> and say that <span class="math-inline" role="math">\(X,Y\)</span> are homeomorphic.</p>
+</div>
+</aside>
+
+<p>For example, consider the piecewise function</p>
+
+<div class="math-display" role="math">\[f:\mathbb R\to\mathbb R,\qquad
+f(x)=\begin{cases}
+x,&amp;x\geq 0,\\
+x-1,&amp;x&lt;0.
+\end{cases}
+\tag{7}\]</div>
+
+<p>Take a small neighborhood of the origin, <span class="math-inline" role="math">\((-0.1,0.1)\)</span>. Its preimage is <span class="math-inline" role="math">\([0,0.1)\)</span>, which is not open, so <span class="math-inline" role="math">\(f\)</span> is discontinuous. To show that two spaces are not homeomorphic, it often suffices to find a quantity preserved by homeomorphisms that takes different values on the two spaces. The number of connected components, which we will discuss shortly, is one such quantity.</p>
+
+<aside class="callout callout-math" data-callout="math" aria-label="(1.1.5) Topological group">
+<div class="callout-title"><span class="callout-icon" aria-hidden="true"></span>(1.1.5) Topological group</div>
+<div class="callout-content">
+<p>Suppose a group <span class="math-inline" role="math">\(G\)</span> is also a topological space. If the group multiplication and inversion maps</p>
+<div class="math-display" role="math">\[\begin{aligned}
+\mu:G\times G&amp;\longrightarrow G,&amp;(g,h)&amp;\longmapsto gh,\\
+\iota:G&amp;\longrightarrow G,&amp;g&amp;\longmapsto g^{-1}
+\end{aligned}
+\tag{8}\]</div>
+
+  <p>are both continuous, we call <span class="math-inline" role="math">\(G\)</span> a topological group. An isomorphism of topological groups must be both a group isomorphism and a homeomorphism.</p>
+</div>
+</aside>
+
+<p>Fix <span class="math-inline" role="math">\(a\in G\)</span> and consider left translation <span class="math-inline" role="math">\(L_a(g)=ag\)</span> and right translation <span class="math-inline" role="math">\(R_a(g)=ga\)</span>. Their inverses are <span class="math-inline" role="math">\(L_{a^{-1}}\)</span> and <span class="math-inline" role="math">\(R_{a^{-1}}\)</span>, respectively, so both translations are homeomorphisms. Knowing the topology near the identity therefore tells us the topology near any point.</p>
+
+<p>We can equip any group with the <strong>discrete topology</strong>, in which every subset is open. The metric that assigns distance <span class="math-inline" role="math">\(1\)</span> to distinct points and distance <span class="math-inline" role="math">\(0\)</span> from each point to itself induces this topology. Multiplication and inversion are then automatically continuous. A simple example is the discrete subgroup <span class="math-inline" role="math">\(\mathbb Z\)</span> obtained by taking the integer points in the additive group of real numbers.</p>
+
+<hr />
+
+<h3 id="12-matrix-lie-groups-and-their-topological-properties">1.2 Matrix Lie groups and their topological properties</h3>
+
+<h4 id="121-matrix-lie-groups">1.2.1 Matrix Lie groups</h4>
+
+<p>Let <span class="math-inline" role="math">\(\mathbb F=\mathbb R\)</span> or <span class="math-inline" role="math">\(\mathbb C\)</span>. Since the determinant is a polynomial in the matrix entries, the set of all invertible matrices</p>
+
+<div class="math-display" role="math">\[\mathrm{GL}(n,\mathbb F)=\{A\in M_n(\mathbb F)\mid\det A\neq 0\}
+\tag{9}\]</div>
+
+<p>is open in the space of matrices. Each entry of a matrix product is also a polynomial in the entries of the factors, and <span class="math-inline" role="math">\(A^{-1}=\operatorname{adj}(A)/\det A\)</span>. It follows that <span class="math-inline" role="math">\(\mathrm{GL}(n,\mathbb F)\)</span> is a topological group.</p>
+
+<aside class="callout callout-math" data-callout="math" aria-label="(1.2.1) Matrix Lie group">
+<div class="callout-title"><span class="callout-icon" aria-hidden="true"></span>(1.2.1) Matrix Lie group</div>
+<div class="callout-content">
+<p>If a subgroup <span class="math-inline" role="math">\(G\leq\mathrm{GL}(n,\mathbb C)\)</span> is closed in <span class="math-inline" role="math">\(\mathrm{GL}(n,\mathbb C)\)</span>, we call <span class="math-inline" role="math">\(G\)</span> a matrix Lie group. Equivalently, whenever a sequence <span class="math-inline" role="math">\(A_j\in G\)</span> converges in the space of matrices to <span class="math-inline" role="math">\(A\)</span>, the limit either belongs to the group or is singular.</p>
+<div class="math-display" role="math">\[A\in G\quad\text{或}\quad\det A=0.
+\tag{10}\]</div>
+</div>
+</aside>
+
+<p>For example, the matrices <span class="math-inline" role="math">\(A_j=I_n/j\)</span> all belong to <span class="math-inline" role="math">\(\mathrm{GL}(n,\mathbb R)\)</span>, yet their limit is the zero matrix. This is perfectly consistent with <span class="math-inline" role="math">\(\mathrm{GL}(n,\mathbb R)\)</span> being a matrix Lie group. Whenever the limit is invertible, it is necessarily an invertible real matrix.</p>
+
+<h4 id="122-compactness">1.2.2 Compactness</h4>
+
+<aside class="callout callout-math" data-callout="math" aria-label="(1.2.2) Compactness">
+<div class="callout-title"><span class="callout-icon" aria-hidden="true"></span>(1.2.2) Compactness</div>
+<div class="callout-content">
+<p>A space <span class="math-inline" role="math">\(X\)</span> is compact if every open cover of <span class="math-inline" role="math">\(X\)</span> has a finite subcover. In a finite-dimensional Euclidean space, a subset is compact if and only if it is <strong>closed and bounded</strong>. Boundedness means that there exists <span class="math-inline" role="math">\(C&gt;0\)</span> such that for all <span class="math-inline" role="math">\(x,y\in X\)</span> we have <span class="math-inline" role="math">\(d(x,y)&lt;C\)</span>.</p>
+</div>
+</aside>
+
+<p>Here we must check closedness in the full space of matrices. Take <span class="math-inline" role="math">\(\mathrm U(n)\)</span>, for example. The equation <span class="math-inline" role="math">\(A^\dagger A=I_n\)</span> defines a closed set, and each column has length <span class="math-inline" role="math">\(1\)</span>, so every entry has modulus at most <span class="math-inline" role="math">\(1\)</span>. Similar arguments give the following results.</p>
+
+<ul>
+  <li>The groups <span class="math-inline" role="math">\(\mathrm O(n),\mathrm{SO}(n),\mathrm U(n),\mathrm{SU}(n)\)</span> and the compact symplectic group <span class="math-inline" role="math">\(\mathrm{Sp}(n)\cong\mathrm{USp}(2n)\)</span> are all compact.</li>
+  <li>The groups <span class="math-inline" role="math">\(\mathbb R,\mathrm{GL}(n,\mathbb F),\mathrm{SL}(n,\mathbb F)\)</span> (with <span class="math-inline" role="math">\(n\geq 2\)</span> for the special linear group) and <span class="math-inline" role="math">\(\mathrm{Sp}(2n,\mathbb F)\)</span> (for <span class="math-inline" role="math">\(n\geq 1\)</span>) are all noncompact. For example, <span class="math-inline" role="math">\(\operatorname{diag}(t,t^{-1})\in\mathrm{SL}(2,\mathbb R)\)</span> becomes unbounded as <span class="math-inline" role="math">\(t\to\infty\)</span>. Here <span class="math-inline" role="math">\(\mathrm{Sp}(2n,\mathbb F)\)</span> denotes the matrix group preserving the symplectic form.</li>
+  <li>The Lorentz group <span class="math-inline" role="math">\(\mathrm O(1,3)\)</span> is also noncompact. Even a boost along a single spatial axis has matrix entries involving the unbounded functions <span class="math-inline" role="math">\(\cosh t\)</span> and <span class="math-inline" role="math">\(\sinh t\)</span>.</li>
+</ul>
+
+<aside class="callout callout-note" data-callout="note" aria-label="Compactness and unitarity">
+<div class="callout-title"><span class="callout-icon" aria-hidden="true"></span>Compactness and unitarity</div>
+<div class="callout-content">
+<p>Given a continuous finite-dimensional complex representation <span class="math-inline" role="math">\(\rho\)</span> of a compact group, average a positive-definite Hermitian inner product over the group using normalized Haar measure.</p>
+<div class="math-display" role="math">\[\langle v,w\rangle_G=\int_G\langle\rho(g)v,\rho(g)w\rangle\,\mathrm d g,
+\tag{11}\]</div>
+
+  <p>The resulting positive-definite inner product is invariant under the group action, so the representation can be made unitary. Noncompact groups can also have unitary representations, as illustrated by the representation of <span class="math-inline" role="math">\(\mathbb R\)</span> given by <span class="math-inline" role="math">\(t\mapsto e^{it}\)</span>. Compactness of the gauge group alone cannot tell us whether the full quantum theory is unitary. For instance, the Chern–Simons formulation of three-dimensional AdS gravity involves the noncompact group <span class="math-inline" role="math">\(\mathrm{SL}(2,\mathbb R)\times\mathrm{SL}(2,\mathbb R)\)</span>.</p>
+</div>
+</aside>
+
+<h4 id="123-connected-components">1.2.3 Connected components</h4>
+
+<aside class="callout callout-math" data-callout="math" aria-label="(1.2.3) Connectedness and path connectedness">
+<div class="callout-title"><span class="callout-icon" aria-hidden="true"></span>(1.2.3) Connectedness and path connectedness</div>
+<div class="callout-content">
+<p>If <span class="math-inline" role="math">\(X\)</span> cannot be written as the union of two disjoint nonempty open sets, we say that <span class="math-inline" role="math">\(X\)</span> is <strong>connected</strong>. If for every <span class="math-inline" role="math">\(x,y\in X\)</span> there exists a continuous map <span class="math-inline" role="math">\(f:[0,1]\to X\)</span> such that <span class="math-inline" role="math">\(f(0)=x,f(1)=y\)</span>, we say that <span class="math-inline" role="math">\(X\)</span> is <strong>path connected</strong>.</p>
+</div>
+</aside>
+
+<p>Path connectedness implies connectedness. On a manifold, every point has a path-connected open neighborhood, so each path component is open. It follows that the converse also holds for manifolds.</p>
+
+<aside class="callout callout-math" data-callout="math" aria-label="(1.2.4) Connected component">
+<div class="callout-title"><span class="callout-icon" aria-hidden="true"></span>(1.2.4) Connected component</div>
+<div class="callout-content">
+<p>The union of all connected subsets containing <span class="math-inline" role="math">\(x\)</span> is the largest connected subset containing <span class="math-inline" role="math">\(x\)</span>. We denote it by</p>
+<div class="math-display" role="math">\[C_x=\bigcup_{x\in A,\ A\text{ connected}}A.
+\tag{12}\]</div>
+
+  <p>Every connected component is closed. If there are only finitely many components, each is also open.</p>
+</div>
+</aside>
+
+<p>Indeed, the closure of a connected set is connected. When there are finitely many components, the complement of each is a finite union of closed sets. In a topological group, left translation carries the identity component <span class="math-inline" role="math">\(G^0\)</span> onto the component containing <span class="math-inline" role="math">\(g\)</span>, so <span class="math-inline" role="math">\(C_g=gG^0\)</span>.</p>
+
+<p>The groups <span class="math-inline" role="math">\(\mathrm{GL}(n,\mathbb C),\mathrm{SL}(n,\mathbb C),\mathrm U(n),\mathrm{SU}(n),\mathrm{SO}(n)\)</span> are all connected. An orthogonal matrix can have determinant only <span class="math-inline" role="math">\(\pm1\)</span>, so</p>
+
+<div class="math-display" role="math">\[\mathrm O(n)=\mathrm{SO}(n)\sqcup\mathrm O^-(n),\qquad
+\mathrm O^-(n)=\{A\in\mathrm O(n)\mid\det A=-1\}.
+\tag{13}\]</div>
+
+<p>As we vary an orthogonal matrix continuously, its determinant cannot jump from <span class="math-inline" role="math">\(+1\)</span> to <span class="math-inline" role="math">\(-1\)</span>. Moreover, for any reflection <span class="math-inline" role="math">\(P\)</span>, we have <span class="math-inline" role="math">\(\mathrm O^-(n)=P\,\mathrm{SO}(n)\)</span>. These two pieces are therefore precisely the two connected components.</p>
+
+<p><img src="/images/notes/lie-groups-1/lie_components.svg" alt="The two connected components of the orthogonal group O(2)" width="550" /></p>
+
+<p>In two dimensions, each component is a circle. The circle on the right in the figure is homeomorphic to the one on the left, but it contains no identity element. Multiplying two reflections takes us back to the circle on the left. For indefinite orthogonal groups with <span class="math-inline" role="math">\(p,q\geq1\)</span>, the group <span class="math-inline" role="math">\(\mathrm O(p,q)\)</span> has four connected components, while <span class="math-inline" role="math">\(\mathrm{SO}(p,q)\)</span> still has two. See the <a href="https://www.cis.upenn.edu/~cis6100/lie1.pdf#page=125">decomposition of indefinite orthogonal groups in the University of Pennsylvania lecture notes</a>.</p>
+
+<h4 id="124-simple-connectedness">1.2.4 Simple connectedness</h4>
+
+<aside class="callout callout-math" data-callout="math" aria-label="(1.2.5) Simply connected space">
+<div class="callout-title"><span class="callout-icon" aria-hidden="true"></span>(1.2.5) Simply connected space</div>
+<div class="callout-content">
+<p>If <span class="math-inline" role="math">\(X\)</span> is path connected and every loop <span class="math-inline" role="math">\(f:[0,1]\to X\)</span> based at a point, with <span class="math-inline" role="math">\(f(0)=f(1)=p\)</span>, can be continuously contracted to <span class="math-inline" role="math">\(p\)</span> while keeping the base point fixed, we say that <span class="math-inline" role="math">\(X\)</span> is simply connected. More precisely, for each such loop there exists a continuous map <span class="math-inline" role="math">\(F:[0,1]\times[0,1]\to X\)</span> satisfying</p>
+<div class="math-display" role="math">\[\begin{aligned}
+F(0,t)&amp;=f(t),&amp;F(1,t)&amp;=p,\\
+F(s,0)&amp;=p,&amp;F(s,1)&amp;=p.
+\end{aligned}
+\tag{14}\]</div>
+</div>
+</aside>
+
+<p>A loop that winds once around <span class="math-inline" role="math">\(\mathrm U(1)\cong\mathrm{SO}(2)\cong S^1\)</span> cannot be contracted to a point within the circle. Consequently, <span class="math-inline" role="math">\(\mathrm U(1)\times G\)</span> is not simply connected either. Otherwise, we could trace the same loop while holding the second coordinate fixed, then project its contraction onto the first factor to obtain a contraction within the circle.</p>
+
+<p>Let us return to the three-dimensional rotations we started with. Given that <span class="math-inline" role="math">\(\mathrm{SU}(2)\cong S^3\)</span> is simply connected, why does <span class="math-inline" role="math">\(\mathrm{SO}(3)\)</span> fail to be simply connected? Think of <span class="math-inline" role="math">\(S^3\)</span> as the set of unit quaternions. Conjugating a purely imaginary quaternion <span class="math-inline" role="math">\(v\in\mathbb R^3\)</span> by the rule <span class="math-inline" role="math">\(v\mapsto qvq^{-1}\)</span> gives exactly the same rotation for <span class="math-inline" role="math">\(q\)</span> and <span class="math-inline" role="math">\(-q\)</span>. In fact, for a rotation about a unit axis <span class="math-inline" role="math">\(u\)</span> through an angle <span class="math-inline" role="math">\(\theta\)</span>, we can take <span class="math-inline" role="math">\(q=\cos(\theta/2)+u\sin(\theta/2)\)</span>. The only unit quaternions that commute with every <span class="math-inline" role="math">\(v\)</span> are <span class="math-inline" role="math">\(\pm1\)</span>.</p>
+
+<aside class="callout callout-math" data-callout="math" aria-label="(1.2.6) The double cover of the three-dimensional rotation group">
+<div class="callout-title"><span class="callout-icon" aria-hidden="true"></span>(1.2.6) The double cover of the three-dimensional rotation group</div>
+<div class="callout-content">
+<p>The surjective homomorphism <span class="math-inline" role="math">\(\mathrm{SU}(2)\to\mathrm{SO}(3)\)</span> above has kernel <span class="math-inline" role="math">\(\{\pm I_2\}\)</span>. Hence</p>
+<div class="math-display" role="math">\[\mathrm{SO}(3)\cong\mathrm{SU}(2)/\{\pm I_2\}
+\cong S^3/(q\sim -q)\cong\mathbb{RP}^3.
+\tag{15}\]</div>
+
+  <p>The last isomorphism is an isomorphism of manifolds. The points of real projective space <span class="math-inline" role="math">\(\mathbb{RP}^3\)</span> are lines through the origin in <span class="math-inline" role="math">\(\mathbb R^4\)</span>, and each such line meets <span class="math-inline" role="math">\(S^3\)</span> in exactly one pair of antipodal points.</p>
+</div>
+</aside>
+
+<p>Consider the following great-circle arc on <span class="math-inline" role="math">\(S^3\)</span></p>
+
+<div class="math-display" role="math">\[q(t)=(\cos\pi t,\sin\pi t,0,0),\qquad 0\leq t\leq1.
+\tag{16}\]</div>
+
+<p>It runs from <span class="math-inline" role="math">\((1,0,0,0)\)</span> to <span class="math-inline" role="math">\((-1,0,0,0)\)</span> and projects to a loop in <span class="math-inline" role="math">\(\mathbb{RP}^3\)</span>. If we could contract this loop to a point, lifting the homotopy to <span class="math-inline" role="math">\(S^3\)</span> would force the endpoint of the lifted path to move continuously from <span class="math-inline" role="math">\(-1\)</span> to <span class="math-inline" role="math">\(1\)</span> while remaining in the discrete two-point set <span class="math-inline" role="math">\(\{1,-1\}\)</span>. This is impossible. If we go around a second time, the lifted path closes up and can be contracted in <span class="math-inline" role="math">\(S^3\)</span>. Since this is a double cover by a simply connected space, <span class="math-inline" role="math">\(\pi_1(\mathrm{SO}(3))\cong\mathbb Z_2\)</span>.</p>
+
+<hr />
+
+<h3 id="13-lie-groups-and-differentiable-manifolds">1.3 Lie groups and differentiable manifolds</h3>
+
+<p>Once we have a topology, we can ask whether group multiplication is continuous. To discuss infinitesimal rotations, we also need to differentiate curves in the group. We begin by introducing local coordinates on the group.</p>
+
+<p><img src="/images/notes/lie-groups-1/lie_structure.svg" alt="From sets to Lie groups and Lie algebras" width="700" /></p>
+
+<h4 id="131-charts-and-smooth-maps">1.3.1 Charts and smooth maps</h4>
+
+<aside class="callout callout-math" data-callout="math" aria-label="(1.3.1) Smooth manifold">
+<div class="callout-title"><span class="callout-icon" aria-hidden="true"></span>(1.3.1) Smooth manifold</div>
+<div class="callout-content">
+<p>Let <span class="math-inline" role="math">\(M\)</span> be a second-countable Hausdorff topological space. Suppose we have an open cover <span class="math-inline" role="math">\(M=\bigcup_i U_i\)</span> and homeomorphisms onto open subsets of <span class="math-inline" role="math">\(\mathbb R^n\)</span>, written as <span class="math-inline" role="math">\(\varphi_i:U_i\to U_i&#39;\)</span>. Suppose further that whenever <span class="math-inline" role="math">\(W=U_i\cap U_j\neq\varnothing\)</span>, the transition maps</p>
+<div class="math-display" role="math">\[\varphi_{ij}=\varphi_i\circ\varphi_j^{-1}:
+\varphi_j(W)\longrightarrow\varphi_i(W)
+\tag{17}\]</div>
+
+  <p>are all of class <span class="math-inline" role="math">\(C^\infty\)</span>. These data give <span class="math-inline" role="math">\(M\)</span> the structure of an <span class="math-inline" role="math">\(n\)</span>-dimensional smooth manifold. Each pair <span class="math-inline" role="math">\((U_i,\varphi_i)\)</span> is a <strong>chart</strong>, and <span class="math-inline" role="math">\(\varphi_i\)</span> is its <strong>coordinate map</strong>. The collection of compatible charts is an <strong>atlas</strong>.</p>
+</div>
+</aside>
+
+<p><img src="/images/notes/lie-groups-1/lie_charts.svg" alt="Overlapping charts and the transition map between them" width="620" /></p>
+
+<p>In the overlap <span class="math-inline" role="math">\(W\)</span>, a single point <span class="math-inline" role="math">\(p\)</span> has two sets of coordinates, <span class="math-inline" role="math">\(x_j=\varphi_j(p)\)</span> and <span class="math-inline" role="math">\(x_i=\varphi_i(p)\)</span>. Starting from <span class="math-inline" role="math">\(x_j\)</span>, we first apply <span class="math-inline" role="math">\(\varphi_j^{-1}\)</span> to recover <span class="math-inline" role="math">\(p\)</span> and then apply <span class="math-inline" role="math">\(\varphi_i\)</span> to read off <span class="math-inline" role="math">\(x_i\)</span>. The subscripts on the transition map reflect this order of composition, so <span class="math-inline" role="math">\(x_i=\varphi_{ij}(x_j)\)</span>.</p>
+
+<aside class="callout callout-math" data-callout="math" aria-label="(1.3.2) Smooth maps and diffeomorphisms">
+<div class="callout-title"><span class="callout-icon" aria-hidden="true"></span>(1.3.2) Smooth maps and diffeomorphisms</div>
+<div class="callout-content">
+<p>Consider an <span class="math-inline" role="math">\(m\)</span>-dimensional manifold <span class="math-inline" role="math">\(M\)</span> and an <span class="math-inline" role="math">\(n\)</span>-dimensional manifold <span class="math-inline" role="math">\(N\)</span>. Suppose that for a map <span class="math-inline" role="math">\(f:M\to N\)</span> we can choose charts <span class="math-inline" role="math">\((U,\varphi)\)</span> and <span class="math-inline" role="math">\((V,\psi)\)</span> around each point and its image such that <span class="math-inline" role="math">\(f(U)\subset V\)</span> and the coordinate representation</p>
+<div class="math-display" role="math">\[\psi\circ f\circ\varphi^{-1}:\varphi(U)\subset\mathbb R^m
+\longrightarrow\psi(V)\subset\mathbb R^n
+\tag{18}\]</div>
+
+  <p>is of class <span class="math-inline" role="math">\(C^\infty\)</span>. Then <span class="math-inline" role="math">\(f\)</span> is <strong>smooth</strong>. If <span class="math-inline" role="math">\(f\)</span> is bijective and both <span class="math-inline" role="math">\(f,f^{-1}\)</span> are smooth, we call <span class="math-inline" role="math">\(f\)</span> a <strong>diffeomorphism</strong>.</p>
+</div>
+</aside>
+
+<p>Every diffeomorphism is a homeomorphism. By the chain rule, the differentials of mutually inverse maps at corresponding points are themselves inverses, so <span class="math-inline" role="math">\(m=n\)</span>.</p>
+
+<aside class="callout callout-math" data-callout="math" aria-label="(1.3.3) Product manifolds and embedded submanifolds">
+<div class="callout-title"><span class="callout-icon" aria-hidden="true"></span>(1.3.3) Product manifolds and embedded submanifolds</div>
+<div class="callout-content">
+<p>If <span class="math-inline" role="math">\(M,N\)</span> have respective atlases <span class="math-inline" role="math">\(\{(U_i,\varphi_i)\},\{(V_j,\psi_j)\}\)</span>, then</p>
+<div class="math-display" role="math">\[\{(U_i\times V_j,\varphi_i\times\psi_j)\}_{i,j}
+\tag{19}\]</div>
+
+  <p>is an atlas for the <strong>product manifold</strong> <span class="math-inline" role="math">\(M\times N\)</span>, which has dimension <span class="math-inline" role="math">\(m+n\)</span>.</p>
+
+  <p>Suppose that near each point of <span class="math-inline" role="math">\(S\subset N\)</span> we can choose a chart on <span class="math-inline" role="math">\(N\)</span>, denoted by <span class="math-inline" role="math">\((V,\psi)\)</span>, such that</p>
+
+  <div class="math-display" role="math">\[\psi(S\cap V)=\psi(V)\cap(\mathbb R^k\times\{0\}),
+\qquad 0\leq k\leq n,
+\tag{20}\]</div>
+
+  <p>Then <span class="math-inline" role="math">\(S\)</span> is an <strong>embedded submanifold</strong> of <span class="math-inline" role="math">\(N\)</span> of dimension <span class="math-inline" role="math">\(k\)</span>. In other words, we can choose local coordinates in which <span class="math-inline" role="math">\(S\)</span> is precisely the set where the last <span class="math-inline" role="math">\(n-k\)</span> coordinates vanish.</p>
+</div>
+</aside>
+
+<h4 id="132-lie-groups-homomorphisms-and-group-actions">1.3.2 Lie groups, homomorphisms, and group actions</h4>
+
+<aside class="callout callout-math" data-callout="math" aria-label="(1.3.4) Lie group">
+<div class="callout-title"><span class="callout-icon" aria-hidden="true"></span>(1.3.4) Lie group</div>
+<div class="callout-content">
+<p>If a group <span class="math-inline" role="math">\(G\)</span> is also a smooth manifold and both multiplication <span class="math-inline" role="math">\(\mu:G\times G\to G\)</span> and inversion <span class="math-inline" role="math">\(\iota:G\to G\)</span> are smooth, we call <span class="math-inline" role="math">\(G\)</span> a Lie group. Its real dimension is its dimension as a real manifold.</p>
+</div>
+</aside>
+
+<p>For example, <span class="math-inline" role="math">\(\dim_{\mathbb R}\mathrm U(1)=1\)</span> and <span class="math-inline" role="math">\(\dim_{\mathbb R}\mathrm{SU}(2)=3\)</span>. The direct product of groups corresponds to the product of manifolds, so <span class="math-inline" role="math">\(\mathrm U(1)^n\)</span> is the <span class="math-inline" role="math">\(n\)</span>-dimensional torus <span class="math-inline" role="math">\(T^n=(S^1)^n\)</span>. Left and right translations on a Lie group are diffeomorphisms, allowing us to transport the tangent space at any point back to the identity <span class="math-inline" role="math">\(e\)</span>. Equipping <span class="math-inline" role="math">\(T_eG\)</span> with the Lie bracket induced by left-invariant vector fields gives the <strong>Lie algebra</strong> <span class="math-inline" role="math">\(\mathfrak g\)</span>. For a matrix Lie group, the bracket is <span class="math-inline" role="math">\([X,Y]=XY-YX\)</span>.</p>
+
+<aside class="callout callout-math" data-callout="math" aria-label="(1.3.5) Cartan’s closed subgroup theorem">
+<div class="callout-title"><span class="callout-icon" aria-hidden="true"></span>(1.3.5) Cartan’s closed subgroup theorem</div>
+<div class="callout-content">
+<p>In a Lie group <span class="math-inline" role="math">\(G\)</span>, every closed subgroup <span class="math-inline" role="math">\(H\)</span> is an embedded submanifold of <span class="math-inline" role="math">\(G\)</span> and becomes a Lie group with this smooth structure. In particular, every matrix Lie group as defined in (1.2.1) is a Lie group.</p>
+</div>
+</aside>
+
+<aside class="callout callout-math" data-callout="math" aria-label="(1.3.6) Smoothness of Lie group homomorphisms">
+<div class="callout-title"><span class="callout-icon" aria-hidden="true"></span>(1.3.6) Smoothness of Lie group homomorphisms</div>
+<div class="callout-content">
+<p>Every continuous group homomorphism between Lie groups is automatically smooth. Thus, if a map is both a group isomorphism and a homeomorphism, the map and its inverse are both smooth.</p>
+</div>
+</aside>
+
+<p>The homomorphism hypothesis is essential. For example, the map <span class="math-inline" role="math">\(x\mapsto |x|\)</span> on the real line is continuous but fails to be differentiable at the origin. For more on closed subgroups and double covers, see Pavel Etingof’s <a href="https://ocw.mit.edu/courses/18-755-lie-groups-and-lie-algebras-ii-spring-2024/mit18_755_s24_lec_full.pdf#page=26">lecture notes on Lie groups and Lie algebras</a>.</p>
+
+<aside class="callout callout-math" data-callout="math" aria-label="(1.3.7) Smooth left action of a Lie group">
+<div class="callout-title"><span class="callout-icon" aria-hidden="true"></span>(1.3.7) Smooth left action of a Lie group</div>
+<div class="callout-content">
+<p>A smooth map <span class="math-inline" role="math">\(G\times M\to M,\ (g,p)\mapsto g\cdot p\)</span> is a left action of a Lie group <span class="math-inline" role="math">\(G\)</span> on a manifold <span class="math-inline" role="math">\(M\)</span> if, for all <span class="math-inline" role="math">\(g_1,g_2\in G\)</span> and <span class="math-inline" role="math">\(p\in M\)</span>, we have</p>
+<div class="math-display" role="math">\[e\cdot p=p,\qquad
+g_1\cdot(g_2\cdot p)=(g_1g_2)\cdot p.
+\tag{21}\]</div>
+</div>
+</aside>
+
+<p>For example, <span class="math-inline" role="math">\(\mathrm{SO}(3)\)</span> acts on the unit sphere <span class="math-inline" role="math">\(S^2\)</span>. Fix the north pole <span class="math-inline" role="math">\(p\)</span>. The rotations that leave <span class="math-inline" role="math">\(p\)</span> fixed form a subgroup. The angle of rotation about the north–south axis gives an isomorphism between this subgroup and <span class="math-inline" role="math">\(\mathrm{SO}(2)\)</span>.</p>
+
+<hr />
+
+<h2 id="2-subgroups">2. Subgroups</h2>
+
+<h3 id="21-classical-matrix-groups">2.1 Classical matrix groups</h3>
+
+<p>Many matrix subgroups arise from the same question. Given a vector space, what quantities do we want linear transformations to preserve?</p>
+
+<p><img src="/images/notes/lie-groups-1/lie_classical.svg" alt="Classical matrix groups and the structures they preserve" width="690" /></p>
+
+<ul>
+  <li><strong>General and special linear groups.</strong> The group <span class="math-inline" role="math">\(\mathrm{GL}(n,\mathbb F)\)</span> consists of all invertible matrices. Requiring the determinant to equal <span class="math-inline" role="math">\(1\)</span> gives <span class="math-inline" role="math">\(\mathrm{SL}(n,\mathbb F)\)</span>. On a real vector space, this amounts to preserving oriented volume.</li>
+  <li><strong>Unitary and special unitary groups.</strong> In quantum mechanics, complex linear transformations that preserve the Hermitian inner product satisfy <span class="math-inline" role="math">\(A^\dagger A=I\)</span> and form <span class="math-inline" role="math">\(\mathrm U(n)\)</span>. Imposing <span class="math-inline" role="math">\(\det A=1\)</span> gives <span class="math-inline" role="math">\(\mathrm{SU}(n)\)</span>.</li>
+  <li><strong>Orthogonal and special orthogonal groups.</strong> In a real Euclidean space, matrices that preserve the inner product satisfy <span class="math-inline" role="math">\(A^{\mathsf T}A=I\)</span> and form <span class="math-inline" role="math">\(\mathrm O(n)\)</span>. Requiring them to preserve orientation as well gives <span class="math-inline" role="math">\(\mathrm{SO}(n)\)</span>.</li>
+  <li><strong>Symplectic groups.</strong> In Hamiltonian mechanics, the structure we preserve is the symplectic form on phase space. Writing <span class="math-inline" role="math">\(x=(q,p),y=(Q,P)\)</span>, we have</li>
+</ul>
+
+<div class="math-display" role="math">\[\omega(x,y)=\sum_{j=1}^n(q_jP_j-p_jQ_j)
+=x^{\mathsf T}Jy,\qquad
+J=\begin{pmatrix}0&amp;I_n\\-I_n&amp;0\end{pmatrix}.
+\tag{22}\]</div>
+
+<p>Thus <span class="math-inline" role="math">\(\mathrm{Sp}(2n,\mathbb F)\)</span> consists of the matrices satisfying <span class="math-inline" role="math">\(A^{\mathsf T}JA=J\)</span>. Notice that <span class="math-inline" role="math">\(\omega(x,x)=0\)</span>, a striking difference from the notions of length we encountered earlier.</p>
+
+<aside class="callout callout-math" data-callout="math" aria-label="(2.1.1) The determinant of a symplectic matrix">
+<div class="callout-title"><span class="callout-icon" aria-hidden="true"></span>(2.1.1) The determinant of a symplectic matrix</div>
+<div class="callout-content">
+<p>Every real or complex symplectic matrix satisfies <span class="math-inline" role="math">\(\det A=1\)</span>. Taking determinants on both sides of <span class="math-inline" role="math">\(A^{\mathsf T}JA=J\)</span> gives us only <span class="math-inline" role="math">\((\det A)^2=1\)</span>. But since <span class="math-inline" role="math">\(A\)</span> preserves <span class="math-inline" role="math">\(\omega\)</span>, it also preserves the nonzero top exterior power <span class="math-inline" role="math">\(\omega^{\wedge n}\)</span>. Pullback by <span class="math-inline" role="math">\(A\)</span> multiplies a top-degree form by <span class="math-inline" role="math">\(\det A\)</span>, so only the positive sign is possible.</p>
+</div>
+</aside>
+
+<hr />
+<h3 id="22-direct-products-and-quotient-groups">2.2 Direct products and quotient groups</h3>
+
+<aside class="callout callout-math" data-callout="math" aria-label="(2.2.1) Direct product">
+<div class="callout-title"><span class="callout-icon" aria-hidden="true"></span>(2.2.1) Direct product</div>
+<div class="callout-content">
+<p>The external direct product of two groups <span class="math-inline" role="math">\(G,H\)</span> consists of ordered pairs <span class="math-inline" role="math">\((g,h)\)</span> with componentwise multiplication</p>
+<div class="math-display" role="math">\[(g,h)(g&#39;,h&#39;)=(gg&#39;,hh&#39;).
+\tag{23}\]</div>
+
+  <p>If <span class="math-inline" role="math">\(G,H\)</span> are subgroups of a common group <span class="math-inline" role="math">\(K\)</span>, the multiplication map <span class="math-inline" role="math">\((g,h)\mapsto gh\)</span> gives an isomorphism from <span class="math-inline" role="math">\(G\times H\)</span> to <span class="math-inline" role="math">\(K\)</span> if and only if</p>
+
+  <div class="math-display" role="math">\[K=GH,\qquad gh=hg\quad(g\in G,h\in H),\qquad G\cap H=\{e\}.
+\tag{24}\]</div>
+
+  <p>In this case we call <span class="math-inline" role="math">\(K\)</span> the <strong>internal direct product</strong> of <span class="math-inline" role="math">\(G,H\)</span>.</p>
+</div>
+</aside>
+
+<p>Each condition has a role. The equality <span class="math-inline" role="math">\(K=GH\)</span> ensures surjectivity, and elementwise commutativity between the two subgroups makes the multiplication map a homomorphism. Finally, if <span class="math-inline" role="math">\(gh=g&#39;h&#39;\)</span>, then <span class="math-inline" role="math">\(g&#39;^{-1}g=h&#39;h^{-1}\in G\cap H\)</span>, so a trivial intersection is precisely what guarantees a unique factorization.</p>
+
+<p>If the first two conditions hold but the third fails, how can we describe the overcounting?</p>
+
+<aside class="callout callout-math" data-callout="math" aria-label="(2.2.2) Quotient group">
+<div class="callout-title"><span class="callout-icon" aria-hidden="true"></span>(2.2.2) Quotient group</div>
+<div class="callout-content">
+<p>Given a normal subgroup <span class="math-inline" role="math">\(N\triangleleft K\)</span>, define <span class="math-inline" role="math">\(a\sim b\iff a^{-1}b\in N\)</span>. The equivalence classes are the cosets <span class="math-inline" role="math">\(aN\)</span>. Under the multiplication rule</p>
+<div class="math-display" role="math">\[(aN)(bN)=abN
+\tag{25}\]</div>
+
+  <p>these cosets form the quotient group <span class="math-inline" role="math">\(K/N\)</span>. If <span class="math-inline" role="math">\(K\)</span> is a Lie group and <span class="math-inline" role="math">\(N\)</span> a closed normal subgroup, then <span class="math-inline" role="math">\(K/N\)</span> naturally inherits a Lie group structure.</p>
+</div>
+</aside>
+
+<p>For example, the center of <span class="math-inline" role="math">\(\mathrm{SU}(n)\)</span> is</p>
+
+<div class="math-display" role="math">\[Z_n=\{\zeta^k I_n\mid k=0,\ldots,n-1\},\qquad
+\zeta=e^{2\pi i/n}.
+\tag{26}\]</div>
+
+<p>Identifying matrices that differ by a central factor gives the <strong>projective special unitary group</strong></p>
+
+<div class="math-display" role="math">\[\mathrm{PSU}(n)=\mathrm{SU}(n)/Z_n,\qquad
+aZ_n=\{a,\zeta a,\ldots,\zeta^{n-1}a\}.
+\tag{27}\]</div>
+
+<p>For <span class="math-inline" role="math">\(n=2\)</span>, this is precisely the identification of antipodal points we saw earlier.</p>
+
+<aside class="callout callout-math" data-callout="math" aria-label="(2.2.3) Kernel of the multiplication map">
+<div class="callout-title"><span class="callout-icon" aria-hidden="true"></span>(2.2.3) Kernel of the multiplication map</div>
+<div class="callout-content">
+<p>If <span class="math-inline" role="math">\(G,H\)</span> commute elementwise with each other, the multiplication map <span class="math-inline" role="math">\(\Phi:G\times H\to GH\)</span> has kernel</p>
+<div class="math-display" role="math">\[\ker\Phi=\{(z,z^{-1})\mid z\in G\cap H\}.
+\tag{28}\]</div>
+
+  <p>Hence <span class="math-inline" role="math">\(GH\cong(G\times H)/\ker\Phi\)</span>. When taking the quotient, we must specify how the intersection embeds into the direct product.</p>
+</div>
+</aside>
+
+<hr />
+<h3 id="23-worked-examples">2.3 Worked examples</h3>
+
+<h4 id="231-example-1-a-block-diagonal-embedding">2.3.1 Example 1. A block-diagonal embedding</h4>
+
+<p>Take <span class="math-inline" role="math">\(0&lt;m&lt;n\)</span> and let <span class="math-inline" role="math">\(r=n-m\)</span>. Place <span class="math-inline" role="math">\(A\in\mathrm{GL}(m,\mathbb F)\)</span> and <span class="math-inline" role="math">\(B\in\mathrm{GL}(r,\mathbb F)\)</span> in separate diagonal blocks,</p>
+
+<div class="math-display" role="math">\[\begin{pmatrix}A&amp;0\\0&amp;I_r\end{pmatrix}
+\begin{pmatrix}I_m&amp;0\\0&amp;B\end{pmatrix}
+=\begin{pmatrix}A&amp;0\\0&amp;B\end{pmatrix}.
+\tag{29}\]</div>
+
+<p>The two subgroups of block matrices commute with each other and intersect only at the identity, giving the embedding</p>
+
+<div class="math-display" role="math">\[\mathrm{GL}(m,\mathbb F)\times\mathrm{GL}(r,\mathbb F)
+\hookrightarrow\mathrm{GL}(n,\mathbb F).
+\tag{30}\]</div>
+
+<p>The image consists entirely of block-diagonal matrices. Setting <span class="math-inline" role="math">\(B=I_r\)</span> embeds the group of smaller matrices into the group of larger ones. The same construction works for orthogonal and unitary groups and their special counterparts. For symplectic groups, take the direct sum of two symplectic spaces and order the coordinates according to a symplectic basis.</p>
+
+<h4 id="232-example-2-can-we-factor-a-scalar-out-of-a-real-matrix">2.3.2 Example 2. Can we factor a scalar out of a real matrix?</h4>
+
+<p>Identify <span class="math-inline" role="math">\(\mathrm{GL}(1,\mathbb R)=\mathbb R^\times\)</span> with the group of scalar matrices <span class="math-inline" role="math">\(\{aI_n\mid a\neq0\}\)</span>. Given <span class="math-inline" role="math">\(M\in\mathrm{GL}(n,\mathbb R)\)</span>, try to write it as <span class="math-inline" role="math">\(M=aA\)</span> with <span class="math-inline" role="math">\(\det A=1\)</span>. Taking determinants gives <span class="math-inline" role="math">\(a^n=\det M\)</span>.</p>
+
+<aside class="callout callout-math" data-callout="math" aria-label="(2.3.1) Odd and even dimensions in the real general linear group">
+<div class="callout-title"><span class="callout-icon" aria-hidden="true"></span>(2.3.1) Odd and even dimensions in the real general linear group</div>
+<div class="callout-content">
+<p>If <span class="math-inline" role="math">\(n\)</span> is odd, every nonzero real number has a unique real <span class="math-inline" role="math">\(n\)</span>th root, so</p>
+<div class="math-display" role="math">\[\mathrm{GL}(n,\mathbb R)\cong\mathrm{SL}(n,\mathbb R)\times\mathbb R^\times.
+\tag{31}\]</div>
+
+  <p>If <span class="math-inline" role="math">\(n\)</span> is even, the image of the multiplication map is only <span class="math-inline" role="math">\(\mathrm{GL}^+(n,\mathbb R)\)</span>, the subset of matrices with positive determinant. The two subgroups now intersect in <span class="math-inline" role="math">\(\{\pm I_n\}\)</span>, and every matrix in the image has two factorizations, <span class="math-inline" role="math">\((A,a)\)</span> and <span class="math-inline" role="math">\((-A,-a)\)</span>.</p>
+</div>
+</aside>
+
+<p>In even dimensions, we miss some matrices entirely and count others twice. In the next example, only the second problem remains.</p>
+
+<h4 id="233-example-3-the-overall-phase-in-the-unitary-group">2.3.3 Example 3. The overall phase in the unitary group</h4>
+
+<p>For <span class="math-inline" role="math">\(U\in\mathrm U(n)\)</span>, the determinant <span class="math-inline" role="math">\(\det U\)</span> is a complex number of modulus <span class="math-inline" role="math">\(1\)</span>. Choose any <span class="math-inline" role="math">\(n\)</span>th root <span class="math-inline" role="math">\(z\)</span> of the determinant. Then <span class="math-inline" role="math">\(A=z^{-1}U\in\mathrm{SU}(n)\)</span>. It follows that the map</p>
+
+<div class="math-display" role="math">\[\Phi:\mathrm{SU}(n)\times\mathrm U(1)\longrightarrow\mathrm U(n),
+\qquad(A,z)\longmapsto zA
+\tag{32}\]</div>
+
+<p>is a surjective homomorphism. But for <span class="math-inline" role="math">\(z\)</span> there are <span class="math-inline" role="math">\(n\)</span> choices. If we replace <span class="math-inline" role="math">\(z\)</span> by <span class="math-inline" role="math">\(\zeta z\)</span>, we need only replace <span class="math-inline" role="math">\(A\)</span> by <span class="math-inline" role="math">\(\zeta^{-1}A\)</span> to keep the product unchanged.</p>
+
+<aside class="callout callout-math" data-callout="math" aria-label="(2.3.2) The unitary group as a central quotient">
+<div class="callout-title"><span class="callout-icon" aria-hidden="true"></span>(2.3.2) The unitary group as a central quotient</div>
+<div class="callout-content">
+<div class="math-display" role="math">\[\begin{aligned}
+\ker\Phi&amp;=\{(\zeta^{-k}I_n,\zeta^k)\mid k=0,\ldots,n-1\},\\
+\mathrm U(n)&amp;\cong
+\bigl(\mathrm{SU}(n)\times\mathrm U(1)\bigr)/\ker\Phi.
+\end{aligned}
+\tag{33}\]</div>
+
+  <p>Here <span class="math-inline" role="math">\(\ker\Phi\cong\mathbb Z_n\)</span> acts on both factors simultaneously.</p>
+</div>
+</aside>
+
+<p>Taking the quotient of the first factor alone gives <span class="math-inline" role="math">\(\mathrm{PSU}(n)\times\mathrm U(1)\)</span>. This identifies <span class="math-inline" role="math">\((I_n,1)\)</span> with <span class="math-inline" role="math">\((\zeta I_n,1)\)</span>, yet their images under <span class="math-inline" role="math">\(\Phi\)</span> are <span class="math-inline" role="math">\(I_n\)</span> and <span class="math-inline" role="math">\(\zeta I_n\)</span>, respectively. For <span class="math-inline" role="math">\(n&gt;1\)</span>, the original multiplication map is not even well defined on this quotient.</p>
+<h4 id="234-example-4-the-relative-phase-between-two-unitary-blocks">2.3.4 Example 4. The relative phase between two unitary blocks</h4>
+
+<p>Again, write <span class="math-inline" role="math">\(r=n-m\)</span>. Within <span class="math-inline" role="math">\(\mathrm{SU}(n)\)</span>, requiring each of the two diagonal blocks to have determinant <span class="math-inline" role="math">\(1\)</span> naturally gives <span class="math-inline" role="math">\(\mathrm{SU}(m)\times\mathrm{SU}(r)\)</span>. But for the full matrix to have determinant <span class="math-inline" role="math">\(1\)</span>, the two block determinants need only be <strong>reciprocals of each other</strong>. This leaves us free to distribute a phase between the two blocks.</p>
+
+<aside class="callout callout-math" data-callout="math" aria-label="(2.3.3) A block-diagonal subgroup of the special unitary group">
+<div class="callout-title"><span class="callout-icon" aria-hidden="true"></span>(2.3.3) A block-diagonal subgroup of the special unitary group</div>
+<div class="callout-content">
+<div class="math-display" role="math">\[S(\mathrm U(m)\times\mathrm U(r))=
+\{\operatorname{diag}(C,D)\mid C\in\mathrm U(m),\quad D\in\mathrm U(r),\ \det C\det D=1\}.
+\tag{34}\]</div>
+
+  <p>Let <span class="math-inline" role="math">\(L=\operatorname{lcm}(m,r)\)</span>. Then</p>
+
+  <div class="math-display" role="math">\[S(\mathrm U(m)\times\mathrm U(r))
+\cong\frac{\mathrm{SU}(m)\times\mathrm{SU}(r)\times\mathrm U(1)}
+{\mathbb Z_L},
+\tag{35}\]</div>
+
+  <p>This is a subgroup of <span class="math-inline" role="math">\(\mathrm{SU}(n)\)</span>. The kernel computed below specifies how <span class="math-inline" role="math">\(\mathbb Z_L\)</span> embeds into the three factors.</p>
+</div>
+</aside>
+
+<p>Why does the least common multiple appear? Let the real parameter <span class="math-inline" role="math">\(t\)</span> vary from <span class="math-inline" role="math">\(0\)</span> and consider</p>
+
+<div class="math-display" role="math">\[D(t)=\operatorname{diag}
+\left(e^{2\pi it/m}I_m,e^{-2\pi it/r}I_r\right).
+\tag{36}\]</div>
+
+<p>The two blocks have determinants <span class="math-inline" role="math">\(e^{2\pi it}\)</span> and <span class="math-inline" role="math">\(e^{-2\pi it}\)</span>, respectively, so their product is always <span class="math-inline" role="math">\(1\)</span>. For both blocks to return to the identity at the same time, <span class="math-inline" role="math">\(t\)</span> must be an integer multiple of both <span class="math-inline" role="math">\(m\)</span> and <span class="math-inline" role="math">\(r\)</span>. The smallest positive period is therefore <span class="math-inline" role="math">\(L\)</span>. Thus <span class="math-inline" role="math">\(\mathbb R/L\mathbb Z\cong\mathrm U(1)\)</span> parametrizes a circle subgroup.</p>
+
+<p>Multiplying this circle subgroup by the two special unitary groups above, we define</p>
+
+<div class="math-display" role="math">\[\Psi(A,B,[t])=D(t)\operatorname{diag}(A,B).
+\tag{37}\]</div>
+
+<p>Given <span class="math-inline" role="math">\(\operatorname{diag}(C,D)\)</span>, choose <span class="math-inline" role="math">\(t\)</span> so that <span class="math-inline" role="math">\(e^{2\pi it}=\det C\)</span>. We can then factor a phase out of each block, leaving two blocks of determinant <span class="math-inline" role="math">\(1\)</span>. This proves that <span class="math-inline" role="math">\(\Psi\)</span> is surjective. Conversely, if <span class="math-inline" role="math">\(\Psi(A,B,[t])=I_n\)</span>, taking the determinant of the first block gives <span class="math-inline" role="math">\(t\in\mathbb Z\)</span>, so</p>
+
+<div class="math-display" role="math">\[\ker\Psi=
+\left\{\left(e^{-2\pi ik/m}I_m,e^{2\pi ik/r}I_r,[k]\right)
+\ \middle|\ k=0,\ldots,L-1\right\}.
+\tag{38}\]</div>
+
+<p>Thus, when <span class="math-inline" role="math">\(t\)</span> increases by <span class="math-inline" role="math">\(1\)</span>, the matrix <span class="math-inline" role="math">\(D(t)\)</span> has generally yet to complete a full turn. But we can offset this step using central elements of the two blocks. This is why we take the quotient by <span class="math-inline" role="math">\(\mathbb Z_L\)</span>.</p>
+
+<h4 id="235-the-standard-model-and-su5">2.3.5 The Standard Model and SU(5)</h4>
+
+<p>Taking <span class="math-inline" role="math">\(m=2,r=3\)</span> gives <span class="math-inline" role="math">\(L=6\)</span>. With <span class="math-inline" role="math">\(z=e^{2\pi it/6}\)</span>, we can write the map explicitly as</p>
+
+<div class="math-display" role="math">\[(A,B,z)\longmapsto
+\begin{pmatrix}z^3 A&amp;0\\0&amp;z^{-2}B\end{pmatrix}.
+\tag{39}\]</div>
+
+<p>The two diagonal blocks have determinants <span class="math-inline" role="math">\(z^6\)</span> and <span class="math-inline" role="math">\(z^{-6}\)</span>, and the kernel is generated by <span class="math-inline" role="math">\((-I_2,e^{2\pi i/3}I_3,e^{2\pi i/6})\)</span>. Thus, for this block embedding in an <span class="math-inline" role="math">\(\mathrm{SU}(5)\)</span> grand unified theory, the Standard Model subgroup is</p>
+
+<div class="math-display" role="math">\[S(\mathrm U(2)\times\mathrm U(3))
+\cong\frac{\mathrm{SU}(2)\times\mathrm{SU}(3)\times\mathrm U(1)}
+{\mathbb Z_6}.
+\tag{40}\]</div>
+
+<aside class="callout callout-note" data-callout="note" aria-label="Local and global structure">
+<div class="callout-title"><span class="callout-icon" aria-hidden="true"></span>Local and global structure</div>
+<div class="callout-content">
+<p>The specific block map determines the <span class="math-inline" role="math">\(\mathbb Z_6\)</span> that appears here. The Lie algebra of the Standard Model alone does not uniquely determine the global form of the gauge group. See David Tong’s <a href="https://arxiv.org/abs/1705.01853">Line Operators in the Standard Model</a>.</p>
+</div>
+</aside>
+
+<p>Looking back at <span class="math-inline" role="math">\(\mathrm{SU}(2)\)</span> and <span class="math-inline" role="math">\(\mathrm{SO}(3)\)</span>, we can see that both problems start with the same idea. We first express the group elements in familiar parameters and then ask which distinct parameter values describe the same transformation. In the last example, let <span class="math-inline" role="math">\(t\)</span> run from <span class="math-inline" role="math">\(0\)</span> to <span class="math-inline" role="math">\(1\)</span>, then move the two special unitary matrices continuously from the identity to their respective compensating phases. The block matrix has now returned to the identity, yet the three parameters have reached a different element of the kernel. The path joining antipodal points at the beginning of these notes is the simplest example of this phenomenon.</p>
+
+    </div>
+  </article>
+</div>
+
+    </main>
+
+    <footer class="site-footer">
+  <div class="footer-grid">
+    <div>
+      <h5>About</h5>
+      <p>
+        Junda Wang<br>
+        PhD Candidate<br>
+        EPFL<br>
+        Laboratory of Wave Engineering
+      </p>
+    </div>
+    <div>
+      <h5>Contact</h5>
+      <p>
+        <a href="mailto:junda.wang@epfl.ch">junda.wang@epfl.ch</a><br>
+        <a href="https://github.com/dage2001">GitHub</a>
+      </p>
+    </div>
+    <div>
+      <h5>Links</h5>
+      <p>
+        
+        <a href="https://orcid.org/0009-0005-9998-7275">ORCID 0009-0005-9998-7275</a>
+      </p>
+    </div>
+  </div>
+  <div class="footer-grid">
+    <div class="footer-copyright" style="grid-column: 1 / -1;">
+      &copy; 2026 Junda Wang
+    </div>
+  </div>
+</footer>
+
+<script src="/assets/javascript/bootstrap/bootstrap.bundle.min.js"></script>
+<script src="/assets/js/site.js?v=1797536102"></script>
+
+<div id="mermaid-config" hidden data-site="{&quot;theme&quot;:&quot;base&quot;}" data-page="null"></div>
+<script type="module" src="/assets/js/mermaid.js?v=1797536102"></script>
+
+
+
+    
+    <!-- Cloudflare Web Analytics -->
+    <script type="module" src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "9d70c4e221d94625b6b13ed5736bcbce"}'></script>
+    <!-- End Cloudflare Web Analytics -->
+    
+
+  </body>
+
+</html>

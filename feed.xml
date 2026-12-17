@@ -5,7 +5,7 @@
     <description>Junda Wang is a PhD Candidate at EPFL working on Floquet photonics, computational electromagnetics, and complex wave systems.</description>
     <link>https://jordan-wang.win/</link>
     <atom:link href="https://jordan-wang.win/feed.xml" rel="self" type="application/rss+xml"/>
-    <lastBuildDate>Thu, 17 Dec 2026 19:09:21 +0000</lastBuildDate>
+    <lastBuildDate>Thu, 17 Dec 2026 19:35:02 +0000</lastBuildDate>
     
     <item>
       <title>【札记】李群（一）</title>
@@ -13,6 +13,14 @@
       <pubDate>Tue, 15 Dec 2026 00:00:00 +0000</pubDate>
       <link>https://jordan-wang.win/notes/lie-groups-1/zh/</link>
       <guid isPermaLink="true">https://jordan-wang.win/notes/lie-groups-1/zh/</guid>
+    </item>
+    
+    <item>
+      <title>[Learnings] Lie Group (I)</title>
+      <description>1. Lie groups from a topological perspective There are two convenient ways to rotate a vector in the plane counterclockwise through an angle JUNDAMATHINLINETOKEN0END. If we identify the plane with the complex plane, we simply multiply the corresponding complex number by JUNDAMATHINLINETOKEN1END. If we write the vector as a row vector, we multiply it on the right by the matrix JUNDAMATHBLOCKTOKEN22END In particular, JUNDAMATHINLINETOKEN2END. So once we know where JUNDAMATHINLINETOKEN3END lands on the unit circle, we know how the entire plane rotates. When we perform two rotations in succession, their angles add. Multiplying complex numbers of unit modulus, adding angles...</description>
+      <pubDate>Tue, 15 Dec 2026 00:00:00 +0000</pubDate>
+      <link>https://jordan-wang.win/notes/lie-groups-1/</link>
+      <guid isPermaLink="true">https://jordan-wang.win/notes/lie-groups-1/</guid>
     </item>
     
     <item>
