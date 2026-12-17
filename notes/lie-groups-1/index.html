@@ -231,7 +231,7 @@ window.MathJax = {
 
 <p>In particular, <span class="math-inline" role="math">\((1,0)R(\theta)=(\cos\theta,\sin\theta)\)</span>. So once we know where <span class="math-inline" role="math">\((1,0)\)</span> lands on the unit circle, we know how the entire plane rotates.</p>
 
-<p><img src="/images/notes/lie-groups-1/lie_unit_circle.svg" alt="Phase on the unit circle and rotation in the plane" width="380" /></p>
+<p><img src="/images/notes/lie-groups-1/lie_unit_circle.en.svg" alt="Phase on the unit circle and rotation in the plane" width="380" /></p>
 
 <p>When we perform two rotations in succession, their angles add. Multiplying complex numbers of unit modulus, adding angles on the circle modulo <span class="math-inline" role="math">\(2\pi\)</span>, and composing rotations of the plane all give us the same group</p>
 
@@ -359,7 +359,7 @@ x-1,&amp;x&lt;0.
 <div class="callout-title"><span class="callout-icon" aria-hidden="true"></span>(1.2.1) Matrix Lie group</div>
 <div class="callout-content">
 <p>If a subgroup <span class="math-inline" role="math">\(G\leq\mathrm{GL}(n,\mathbb C)\)</span> is closed in <span class="math-inline" role="math">\(\mathrm{GL}(n,\mathbb C)\)</span>, we call <span class="math-inline" role="math">\(G\)</span> a matrix Lie group. Equivalently, whenever a sequence <span class="math-inline" role="math">\(A_j\in G\)</span> converges in the space of matrices to <span class="math-inline" role="math">\(A\)</span>, the limit either belongs to the group or is singular.</p>
-<div class="math-display" role="math">\[A\in G\quad\text{或}\quad\det A=0.
+<div class="math-display" role="math">\[A\in G\quad\text{or}\quad\det A=0.
 \tag{10}\]</div>
 </div>
 </aside>
@@ -426,7 +426,7 @@ x-1,&amp;x&lt;0.
 
 <p>As we vary an orthogonal matrix continuously, its determinant cannot jump from <span class="math-inline" role="math">\(+1\)</span> to <span class="math-inline" role="math">\(-1\)</span>. Moreover, for any reflection <span class="math-inline" role="math">\(P\)</span>, we have <span class="math-inline" role="math">\(\mathrm O^-(n)=P\,\mathrm{SO}(n)\)</span>. These two pieces are therefore precisely the two connected components.</p>
 
-<p><img src="/images/notes/lie-groups-1/lie_components.svg" alt="The two connected components of the orthogonal group O(2)" width="550" /></p>
+<p><img src="/images/notes/lie-groups-1/lie_components.en.svg" alt="The two connected components of the orthogonal group O(2)" width="550" /></p>
 
 <p>In two dimensions, each component is a circle. The circle on the right in the figure is homeomorphic to the one on the left, but it contains no identity element. Multiplying two reflections takes us back to the circle on the left. For indefinite orthogonal groups with <span class="math-inline" role="math">\(p,q\geq1\)</span>, the group <span class="math-inline" role="math">\(\mathrm O(p,q)\)</span> has four connected components, while <span class="math-inline" role="math">\(\mathrm{SO}(p,q)\)</span> still has two. See the <a href="https://www.cis.upenn.edu/~cis6100/lie1.pdf#page=125">decomposition of indefinite orthogonal groups in the University of Pennsylvania lecture notes</a>.</p>
 
@@ -473,7 +473,7 @@ F(s,0)&amp;=p,&amp;F(s,1)&amp;=p.
 
 <p>Once we have a topology, we can ask whether group multiplication is continuous. To discuss infinitesimal rotations, we also need to differentiate curves in the group. We begin by introducing local coordinates on the group.</p>
 
-<p><img src="/images/notes/lie-groups-1/lie_structure.svg" alt="From sets to Lie groups and Lie algebras" width="700" /></p>
+<p><img src="/images/notes/lie-groups-1/lie_structure.en.svg" alt="From sets to Lie groups and Lie algebras" width="700" /></p>
 
 <h4 id="131-charts-and-smooth-maps">1.3.1 Charts and smooth maps</h4>
 
@@ -489,7 +489,7 @@ F(s,0)&amp;=p,&amp;F(s,1)&amp;=p.
 </div>
 </aside>
 
-<p><img src="/images/notes/lie-groups-1/lie_charts.svg" alt="Overlapping charts and the transition map between them" width="620" /></p>
+<p><img src="/images/notes/lie-groups-1/lie_charts.en.svg" alt="Overlapping charts and the transition map between them" width="620" /></p>
 
 <p>In the overlap <span class="math-inline" role="math">\(W\)</span>, a single point <span class="math-inline" role="math">\(p\)</span> has two sets of coordinates, <span class="math-inline" role="math">\(x_j=\varphi_j(p)\)</span> and <span class="math-inline" role="math">\(x_i=\varphi_i(p)\)</span>. Starting from <span class="math-inline" role="math">\(x_j\)</span>, we first apply <span class="math-inline" role="math">\(\varphi_j^{-1}\)</span> to recover <span class="math-inline" role="math">\(p\)</span> and then apply <span class="math-inline" role="math">\(\varphi_i\)</span> to read off <span class="math-inline" role="math">\(x_i\)</span>. The subscripts on the transition map reflect this order of composition, so <span class="math-inline" role="math">\(x_i=\varphi_{ij}(x_j)\)</span>.</p>
 
@@ -573,7 +573,7 @@ g_1\cdot(g_2\cdot p)=(g_1g_2)\cdot p.
 
 <p>Many matrix subgroups arise from the same question. Given a vector space, what quantities do we want linear transformations to preserve?</p>
 
-<p><img src="/images/notes/lie-groups-1/lie_classical.svg" alt="Classical matrix groups and the structures they preserve" width="690" /></p>
+<p><img src="/images/notes/lie-groups-1/lie_classical.en.svg" alt="Classical matrix groups and the structures they preserve" width="690" /></p>
 
 <ul>
   <li><strong>General and special linear groups.</strong> The group <span class="math-inline" role="math">\(\mathrm{GL}(n,\mathbb F)\)</span> consists of all invertible matrices. Requiring the determinant to equal <span class="math-inline" role="math">\(1\)</span> gives <span class="math-inline" role="math">\(\mathrm{SL}(n,\mathbb F)\)</span>. On a real vector space, this amounts to preserving oriented volume.</li>
