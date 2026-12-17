@@ -1,0 +1,1050 @@
+<!DOCTYPE html>
+<html lang="en">
+
+  <head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>[Notes] Morse–Bott Theory - Junda Wang</title>
+  <meta name="description" content="Morse–Bott theory is a key tool in topology and in the control of high-dimensional nonlinear systems. These notes are intended primarily for researchers with a background in physics.">
+
+  <!-- Open Graph / Social Sharing -->
+  <meta property="og:title" content="[Notes] Morse–Bott Theory">
+  <meta property="og:description" content="Junda Wang is a PhD Candidate at EPFL working on Floquet photonics, computational electromagnetics, and complex wave systems.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://jordan-wang.win/notes/notes-on-morse-bott-theory/">
+  <meta property="og:image" content="https://jordan-wang.win/images/headshot.jpg">
+  <meta name="twitter:card" content="summary">
+  <meta name="twitter:title" content="[Notes] Morse–Bott Theory">
+  <meta name="twitter:description" content="Junda Wang is a PhD Candidate at EPFL working on Floquet photonics, computational electromagnetics, and complex wave systems.">
+  <meta name="twitter:image" content="https://jordan-wang.win/images/headshot.jpg">
+
+  <!-- Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,500;0,9..40,600;0,9..40,700;1,9..40,400&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,700;0,8..60,800;1,8..60,400&family=JetBrains+Mono:wght@400&display=swap" rel="stylesheet">
+  
+
+  <!-- Icons -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" integrity="sha512-DTOQO9RWCH3ppGqcWaEA1BIZOC6xxalwEsw9c2QQeAIftl+Vegovlnee1c9QX4TctnWMn13TZye+giMm8e2LwA==" crossorigin="anonymous">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/jpswalsh/academicons@1/css/academicons.min.css">
+
+  <!-- Styles -->
+  <link rel="stylesheet" href="/assets/main.css?v=1797534561">
+  <link rel="canonical" href="https://jordan-wang.win/notes/notes-on-morse-bott-theory/">
+  
+    
+    
+  <link rel="alternate" hreflang="zh-CN" href="https://jordan-wang.win/notes/notes-on-morse-bott-theory/zh/">
+      
+    
+  <link rel="alternate" hreflang="en" href="https://jordan-wang.win/notes/notes-on-morse-bott-theory/">
+      
+  <link rel="alternate" hreflang="x-default" href="https://jordan-wang.win/notes/notes-on-morse-bott-theory/">
+      
+    
+  
+  <link rel="icon" href="/favicon.ico?v=1797534561" sizes="any">
+  <link rel="alternate" type="application/rss+xml" title="Junda Wang" href="https://jordan-wang.win/feed.xml">
+
+  <!-- Accent color from config -->
+  
+  <style>
+    :root { --accent: #111111; --accent-hover: #111111; }
+  </style>
+  
+
+  
+  
+
+  
+
+  
+  <script>
+window.MathJax = {
+  tex: {
+    inlineMath: [['\\(', '\\)'], ['$', '$']],
+    displayMath: [['\\[', '\\]'], ['$$', '$$']],
+    processEscapes: true,
+    processEnvironments: true,
+    tags: 'ams'
+  },
+  output: {
+    displayOverflow: 'scroll'
+  },
+  options: {
+    skipHtmlTags: ['script', 'noscript', 'style', 'textarea', 'pre', 'code']
+  }
+};
+</script>
+<script id="MathJax-script" defer
+  src="https://cdn.jsdelivr.net/npm/mathjax@4.0.0/tex-chtml.js"></script>
+
+  
+
+  <!-- JSON-LD Structured Data -->
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebPage", "name": "[Notes] Morse–Bott Theory", "url": "https://jordan-wang.win/notes/notes-on-morse-bott-theory/", "description": "Junda Wang is a PhD Candidate at EPFL working on Floquet photonics, computational electromagnetics, and complex wave systems.", "author": {"@type": "Person", "name": "Junda Wang", "jobTitle": "PhD Candidate", "affiliation": {"@type": "Organization", "name": "EPFL"}}}</script>
+</head>
+
+
+  <body class="">
+
+    <a class="skip-link" href="#main-content">Skip to content</a>
+<nav class="navbar sticky-top navbar-expand-md" aria-label="Primary navigation">
+  <div class="container" style="max-width: var(--container-max);">
+    <a class="navbar-brand" href="/">
+      Junda Wang
+    </a>
+    <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav" aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation">
+      <span class="navbar-toggler-icon"></span>
+    </button>
+
+    <div class="collapse navbar-collapse" id="navbarNav">
+      <ul class="navbar-nav ms-auto">
+        
+        
+        
+        
+        <li class="nav-item">
+          <a class="nav-link" href="/">Home</a>
+        </li>
+        
+        
+        
+        
+        <li class="nav-item">
+          <a class="nav-link" href="/research/">Research</a>
+        </li>
+        
+        
+        
+        
+        <li class="nav-item">
+          <a class="nav-link" href="/publications/">Publications</a>
+        </li>
+        
+        
+        
+        
+        <li class="nav-item">
+          <a class="nav-link" href="/tools/">Tools</a>
+        </li>
+        
+        
+        
+        
+        <li class="nav-item">
+          <a class="nav-link active" href="/notes/" aria-current="page">Notes</a>
+        </li>
+        
+        
+        
+        
+        <li class="nav-item">
+          <a class="nav-link" href="/cv/">CV</a>
+        </li>
+        
+      </ul>
+    </div>
+  </div>
+</nav>
+
+
+    <main class="site-container site-container--post" id="main-content">
+      
+
+<div class="post-shell">
+  <aside class="post-toc" data-note-toc hidden>
+    <button class="post-toc-backdrop" type="button" tabindex="-1" aria-label="Close Content"></button>
+    <button class="post-toc-toggle" type="button" aria-expanded="false" aria-controls="post-toc-list" aria-label="Open Content">
+      <span aria-hidden="true">&gt;</span>
+    </button>
+    <div class="post-toc-inner">
+      <p class="post-toc-title">Content</p>
+      <nav class="post-toc-nav" id="post-toc-list" aria-label="Content"></nav>
+    </div>
+  </aside>
+
+  <article class="post" itemscope itemtype="http://schema.org/BlogPosting">
+    <a class="category-back post-category-back" href="/notes/">← All categories</a>
+    <header class="post-header">
+    <h1 itemprop="name headline">[Notes] Morse–Bott Theory</h1>
+    <p class="post-meta text-muted">
+      <time datetime="2026-12-15T00:00:00+00:00" itemprop="datePublished">Dec 15, 2026</time>
+      
+    </p>
+    
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  <nav class="post-languages" aria-label="Article languages">
+    
+    
+      <a href="/notes/notes-on-morse-bott-theory/" hreflang="en" class="is-current" aria-current="page">English</a>
+      
+    
+    
+      <span aria-hidden="true">·</span>
+      <a href="/notes/notes-on-morse-bott-theory/zh/" hreflang="zh-CN">中文</a>
+      
+    
+    
+  </nav>
+  
+
+
+    </header>
+    <div itemprop="articleBody">
+      <h2 id="0-introduction">0. Introduction</h2>
+<h3 id="01-a-little-history">0.1 A little history</h3>
+<p>The American mathematician Marston Morse developed Morse theory in the 1920s to study variational problems and geodesics. It grew into a way of studying the topology of a manifold through the critical points of a smooth function and their indices. In 1954, the Hungarian-American mathematician Raoul Bott extended the theory to continuous families of critical points forming submanifolds. This gave rise to Morse–Bott theory, whose techniques Bott used to prove his celebrated periodicity theorem. An algebraic formulation gradually emerged in the form of Morse–Bott homology, which uses gradient flows to construct a chain complex. In the 1980s, Floer extended Morse homology to certain infinite-dimensional variational problems, giving rise to Floer homology.</p>
+
+<p>Morse theory has many applications in modern physics, particularly in the study of energy landscapes, phase transitions, topology, and nonlinear dynamics in systems with many degrees of freedom. The Witten deformation connects it to supersymmetric (SUSY) quantum mechanics. Floer homology has further applications in symplectic geometry and topological quantum field theory. In control theory, applications of Morse theory include robot path planning, computational topology, and stability analysis. As research on high-dimensional nonlinear systems and engineered topological materials advances, Morse theory promises to connect local dynamics with global topology and guide the systematic design of nonlinear materials.</p>
+
+<hr />
+
+<h3 id="02-an-intuitive-picture-of-morse-theory">0.2 An intuitive picture of Morse theory</h3>
+
+<aside class="callout callout-quote" data-callout="quote" aria-label="Quote">
+<div class="callout-title"><span class="callout-icon" aria-hidden="true"></span>Quote</div>
+<div class="callout-content">
+<ul>
+    <li><em>On Contour and Slope Lines</em>, Arthur Cayley, 1895</li>
+    <li><em>On Hills and Dales</em>, James Clerk Maxwell, 1870</li>
+  </ul>
+</div>
+</aside>
+
+<p>The geometric ideas behind Morse theory go back to Cayley’s and Maxwell’s studies of the topology of landscapes in the nineteenth century. In his 1870 paper <em>On Hills and Dales</em>, Maxwell (yes, the physicist of Maxwell’s equations) imagined raising the water level and tracking how the topology of the contour lines and flooded regions evolved. He found that connectivity and the number of holes could change only as the water passed certain features, such as valley bottoms, saddles, and peaks. From this observation, Maxwell derived a relation between the numbers of minima, maxima, and saddles on a sphere. In modern Morse theory, this is precisely the Euler characteristic formula for the two-sphere. In the early twentieth century, Birkhoff extended the argument to surfaces of higher genus, obtaining a more general relation between critical point counts and the Euler characteristic. Morse then extended it to higher-dimensional manifolds, laying the foundations of Morse theory.</p>
+
+<p>Imagine that one day our spacecraft lands on an unfamiliar planet. The greenhouse effect has been raising sea level year after year. By the time we arrive, only one island remains above water. We set out to survey the island and draw a map. We find three kinds of terrain features, with ridges falling into two subtypes.</p>
+<ul>
+  <li><strong>Bottom (immit).</strong> At a local low point, every direction leads uphill.</li>
+  <li><strong>Summit.</strong> At a local high point, every direction leads downhill.</li>
+  <li><strong>Ridge.</strong> At a saddle, some directions lead uphill and others downhill.
+    <ul>
+      <li><strong>Bar.</strong> A bar separates two bodies of water. When it goes under, they merge.</li>
+      <li><strong>Pass.</strong> A pass connects the mainland to what will become an island in a lake. When the pass goes under, the island is cut off.</li>
+    </ul>
+  </li>
+</ul>
+
+<p><img src="/images/notes/notes-on-morse-bott-theory/on_hills_and_dales_1.png" alt="on_hills_and_dales_1" /></p>
+
+<p>On our first survey, we count <span class="math-inline" role="math">\(m_2\)</span> summits, <span class="math-inline" role="math">\(m_1\)</span> ridges (bars and passes combined), and <span class="math-inline" role="math">\(m_0\)</span> bottoms. The counts satisfy</p>
+
+<div class="math-display" role="math">\[\newcommand{\dif}{\mathrm{d}}
+\newcommand{\tp}{\mathrm{T}}
+\newcommand{\man}{\mathcal{M}}
+\newcommand{\subman}{\mathcal{S}}
+\newcommand{\hess}{\mathcal{H}}
+\newcommand{\im}{\mathrm{im}\,}
+m_0-m_1+m_2=2
+\tag{1}\]</div>
+
+<p>We stay on the island for a while as the sea continues to rise. To keep our camp safe, we repeat the survey at regular intervals. Each time we tally the results, the same relation holds.</p>
+
+<p>After studying our records at successive sea levels, a crew member named Maxwell realizes that we can prove this conjecture. He suggests comparing the numbers of shorelines, bodies of water, and landmasses immediately before and after each feature goes under. Let <span class="math-inline" role="math">\(e\)</span> count landmasses, <span class="math-inline" role="math">\(l\)</span> bodies of water (lakes or seas), and <span class="math-inline" role="math">\(b\)</span> shoreline components.</p>
+<ul>
+  <li><strong>Initially</strong>, the planet has one landmass and no ocean, so <span class="math-inline" role="math">\(e=1,l=0,b=0\)</span>.</li>
+  <li>When a <strong>bottom</strong> floods, <span class="math-inline" role="math">\(e\)</span> stays the same while <span class="math-inline" role="math">\(l\)</span> and <span class="math-inline" role="math">\(b\)</span> each increase by one.</li>
+  <li>When a <strong>summit</strong> goes under, <span class="math-inline" role="math">\(l\)</span> stays the same while <span class="math-inline" role="math">\(e\)</span> and <span class="math-inline" role="math">\(b\)</span> each decrease by one.</li>
+  <li>When a <strong>bar</strong> goes under, <span class="math-inline" role="math">\(e\)</span> stays the same while <span class="math-inline" role="math">\(l\)</span> and <span class="math-inline" role="math">\(b\)</span> each decrease by one.</li>
+  <li>When a <strong>pass</strong> goes under, <span class="math-inline" role="math">\(l\)</span> stays the same while <span class="math-inline" role="math">\(e\)</span> and <span class="math-inline" role="math">\(b\)</span> each increase by one.</li>
+  <li><strong>Finally</strong>, the ocean covers everything, so <span class="math-inline" role="math">\(e=0,l=1,b=0\)</span>.</li>
+</ul>
+
+<p>Over the entire process, <span class="math-inline" role="math">\(e\)</span> decreases by one, <span class="math-inline" role="math">\(l\)</span> increases by one, and <span class="math-inline" role="math">\(b\)</span> has no net change. This gives us three equations</p>
+
+<div class="math-display" role="math">\[-1 = \Delta e = m_1^\text{(pass)}-m_2
+\tag{2}\]</div>
+
+<div class="math-display" role="math">\[1=\Delta l = m_0-m_1^\text{(bar)}
+\tag{3}\]</div>
+
+<div class="math-display" role="math">\[0=\Delta b = m_0-m_1^\text{(bar)}+m_1^\text{(pass)}-m_2
+\tag{4}\]</div>
+
+<p>Setting <span class="math-inline" role="math">\(m_1=m_1^\text{(bar)}+m_1^\text{(pass)}\)</span> and solving the three equations together gives</p>
+
+<div class="math-display" role="math">\[m_0-m_1+m_2=2
+\tag{5}\]</div>
+
+<p>This relation is sometimes called the <strong>mountaineer’s equation</strong>.</p>
+
+<p>When the sea finally swallows the entire island, we have nowhere left to camp. We board our spacecraft and set off in search of a more hospitable planet. Along the way we encounter planets of all shapes and sizes. Meteorites have punched holes right through some of them, giving their surfaces genus <span class="math-inline" role="math">\(g\neq0\)</span>. Following Maxwell’s line of thought, a crew member named Birkhoff notices that <strong>ridges</strong> on these planets come in even stranger forms. We still find <strong>bars</strong> that merge two bodies of water and <strong>passes</strong> that split a landmass and leave an island. But we also find ridges that get us to the opposite shore in no time and whose flooding changes neither the number of landmasses nor the number of bodies of water. Let’s call them <strong>shortcuts</strong>. We can distinguish two types by how they affect the genus of the land <span class="math-inline" role="math">\(g_e\)</span> and that of the sea <span class="math-inline" role="math">\(g_l\)</span>.</p>
+<ul>
+  <li>When a <strong>type I shortcut</strong> floods, the water forms a nontrivial loop around a hole in the planet, cutting through a handle of the land. The genus of the land <span class="math-inline" role="math">\(g_e\)</span> decreases by one.</li>
+  <li>When a <strong>type II shortcut</strong> floods, a nontrivial loop on land breaks and the sea acquires a handle. The genus of the sea <span class="math-inline" role="math">\(g_l\)</span> increases by one.</li>
+</ul>
+
+<p><img src="/images/notes/notes-on-morse-bott-theory/on_hills_and_dales_2.png" alt="on_hills_and_dales_2" /></p>
+
+<p>These planets also suffer from the greenhouse effect, so once again we can count terrain features by watching the sea rise. The first two equations still hold, while the third becomes</p>
+
+<div class="math-display" role="math">\[0=\Delta b = m_0-m_1^\text{(bar)}+m_1^\text{(pass)}+m_1^\text{(shortcut I)}-m_1^\text{(shortcut II)}-m_2
+\tag{6}\]</div>
+
+<p>Tracking the genus of the land as it falls from <span class="math-inline" role="math">\(g\)</span> to zero and that of the sea as it rises from <span class="math-inline" role="math">\(0\)</span> to <span class="math-inline" role="math">\(g\)</span> gives the counts of the two types of shortcuts</p>
+
+<div class="math-display" role="math">\[m_1^\text{(shortcut I)}=m_1^\text{(shortcut II)}=g
+\tag{7}\]</div>
+
+<p>With <span class="math-inline" role="math">\(m_1=m_1^\text{(bar)}+m_1^\text{(pass)}+m_1^\text{(shortcut I)}+m_1^\text{(shortcut II)}\)</span>, the mountaineer’s equation becomes</p>
+
+<div class="math-display" role="math">\[m_0-m_1+m_2=2-2g=\chi(\mathcal{M})
+\tag{8}\]</div>
+
+<p>The right-hand side is the <strong>Euler characteristic</strong> of the planet’s surface, viewed as a closed surface. More generally, for an orientable surface we have <span class="math-inline" role="math">\(\chi(\mathcal{M})=2-2g-b\)</span>, where <span class="math-inline" role="math">\(b\)</span> counts the boundary components and is positive for a surface with boundary. By surveying the landscapes of various planets, we have discovered a special case of the <strong>Morse inequalities</strong> for two-dimensional surfaces.</p>
+
+<hr />
+
+<h2 id="1-classical-morse-theory">1. Classical Morse theory</h2>
+<p>The main references for this section are listed below.</p>
+
+<aside class="callout callout-quote" data-callout="quote" aria-label="Quote">
+<div class="callout-title"><span class="callout-icon" aria-hidden="true"></span>Quote</div>
+<div class="callout-content">
+<ul>
+    <li><em>Morse Theory</em>, John Willard Milnor, 1968</li>
+    <li><em>Morse Theory</em> (high-resolution remaster and Chinese edition)</li>
+    <li><em>Lectures on Morse Homology</em>, Banyaga &amp; Hurtubise, 2004</li>
+  </ul>
+</div>
+</aside>
+
+<h3 id="11-basic-concepts">1.1 Basic concepts</h3>
+<p>Classical Morse theory starts with a smooth manifold <span class="math-inline" role="math">\(\man\)</span> and a smooth real-valued function <span class="math-inline" role="math">\(f:\man\rightarrow \mathbb{R}\)</span>. At a point <span class="math-inline" role="math">\(p\in\man\)</span> on the manifold, consider the map induced by <span class="math-inline" role="math">\(f\)</span> on tangent spaces</p>
+
+<div class="math-display" role="math">\[\dif f_p:T\man_p\rightarrow T\mathbb{R}_{f(p)}
+\tag{9}\]</div>
+
+<p>If this is the zero map, i.e., <span class="math-inline" role="math">\(\dif f_p=0\)</span>, we call <span class="math-inline" role="math">\(p\)</span> a <strong>critical point</strong> and the corresponding function value <span class="math-inline" role="math">\(f(p)\)</span> a <strong>critical value</strong>. For an <span class="math-inline" role="math">\(n\)</span>-dimensional manifold, the tangent spaces are the vector spaces <span class="math-inline" role="math">\(T\man_p\cong\mathbb{R}^n\)</span> and <span class="math-inline" role="math">\(T\mathbb{R}_{f(p)}\cong\mathbb{R}\)</span>. The differential is always a <strong>linear map</strong>. Since its target is one-dimensional, we can also regard it as a <strong>linear functional</strong>.</p>
+
+<p>Let us also try to define the <strong>Hessian</strong> as a symmetric bilinear form without choosing coordinates</p>
+
+<div class="math-display" role="math">\[\hess f_p:T\man_p\times T\man_p\rightarrow\mathbb{R}
+\tag{10}\]</div>
+
+<p>Given two tangent vectors <span class="math-inline" role="math">\(u,v\in T\man_p\)</span>, extend them to smooth vector fields <span class="math-inline" role="math">\(X_p=u,Y_p=v\)</span> and define the Hessian by</p>
+
+<div class="math-display" role="math">\[\hess f_p(u,v)=X(Y(f)) \big|_p
+\tag{11}\]</div>
+
+<p>where <span class="math-inline" role="math">\(Y(f)=\dif f (Y)\)</span>. The extensions are far from unique. For the result to be independent of our choice, <span class="math-inline" role="math">\(p\)</span> must be a <strong>critical point</strong>. For example, take <span class="math-inline" role="math">\(\tilde{Y}=Y+hW\)</span>, where the smooth scalar function satisfies <span class="math-inline" role="math">\(h(p)=0\)</span> and <span class="math-inline" role="math">\(W\)</span> is a smooth vector field. Then</p>
+
+<div class="math-display" role="math">\[X(\tilde{Y}(f)) \big|_p-X(Y(f)) \big|_p=\dif h_p(u)\dif f_p(W_p)
+\tag{12}\]</div>
+
+<p>Since <span class="math-inline" role="math">\(h\)</span> and <span class="math-inline" role="math">\(W\)</span> can be chosen quite freely, we need <span class="math-inline" role="math">\(\dif f_p=0\)</span>. We can also verify that the form is symmetric</p>
+
+<div class="math-display" role="math">\[\hess f_p(u,v)-\hess f_p(v,u)=[X,Y](f) \big|_p=\dif f_p([X,Y]_p)=0
+\tag{13}\]</div>
+
+<p>The last equality uses the fact that <span class="math-inline" role="math">\(p\)</span> is a <strong>critical point</strong>. In any local coordinate system <span class="math-inline" role="math">\((x^1,\ldots,x^n)\)</span>, the Hessian has the matrix representation</p>
+
+<div class="math-display" role="math">\[\hess_p= \left[ \frac{\partial^2 f}{\partial x^i\partial x^j}(p) \right]_{n\times n}
+\tag{14}\]</div>
+
+<p>If this matrix is nonsingular, the critical point is <strong>nondegenerate</strong>. Classical Morse theory considers functions with only nondegenerate critical points. Such points are isolated and cannot form a continuous family.</p>
+
+<hr />
+<h3 id="12-the-morse-lemma-and-local-behavior-near-a-nondegenerate-critical-point">1.2 The Morse lemma and local behavior near a nondegenerate critical point</h3>
+<p>For a bilinear form on a vector space <span class="math-inline" role="math">\(V=T\man_p\)</span>, denoted by <span class="math-inline" role="math">\(\hess\)</span>, we define three quantities.</p>
+<ul>
+  <li><strong>Index.</strong> The largest dimension of a subspace on which <span class="math-inline" role="math">\(\hess\)</span> is negative definite, among all subspaces of <span class="math-inline" role="math">\(V\)</span>.</li>
+  <li><strong>Null space.</strong> A vector <span class="math-inline" role="math">\(v\in V\)</span> belongs to the null space if <span class="math-inline" role="math">\(\forall w\in V,\,v^\tp\mathcal{H}w=0\)</span>. All such vectors <span class="math-inline" role="math">\(v\)</span> span the null space.</li>
+  <li><strong>Nullity.</strong> The dimension of the null space.</li>
+</ul>
+
+<p>A nondegenerate critical point has nullity zero, so it is natural to guess that the local behavior of <span class="math-inline" role="math">\(f\)</span> near a nondegenerate critical point <span class="math-inline" role="math">\(p\)</span> depends only on the index. This is the essence of the Morse lemma. Its advantage over an ordinary Taylor expansion is that a change of coordinates (a local diffeomorphism) absorbs the higher-order remainder into the quadratic form. The resulting expression is exact throughout a neighborhood. This is the idea behind <strong>normal forms</strong>, much like the Poincaré–Dulac transformation discussed earlier.</p>
+
+<aside class="callout callout-math" data-callout="math" aria-label="(1.2.1) Morse lemma">
+<div class="callout-title"><span class="callout-icon" aria-hidden="true"></span>(1.2.1) Morse lemma</div>
+<div class="callout-content">
+<p>Let <span class="math-inline" role="math">\(p\in \man\)</span> be a nondegenerate critical point of <span class="math-inline" role="math">\(f\)</span>. Then <span class="math-inline" role="math">\(p\)</span> has a neighborhood <span class="math-inline" role="math">\(U\)</span> with smooth local coordinates <span class="math-inline" role="math">\((y^1,\ldots,y^n)\)</span> such that for every <span class="math-inline" role="math">\(i=1,\ldots,n\)</span> we have <span class="math-inline" role="math">\(y^i(p)=0\)</span>, and the identity <span class="math-display math-display-flow" role="math">\[f=f(p)-\sum_{i=1}^{\lambda}(y^i)^2+\sum_{i=\lambda+1}^n (y^i)^2 \tag{15}\]</span>
+holds throughout <span class="math-inline" role="math">\(U\)</span>, where <span class="math-inline" role="math">\(\lambda\)</span> is the index of <span class="math-inline" role="math">\(f\)</span> at <span class="math-inline" role="math">\(p\)</span>.</p>
+</div>
+</aside>
+
+<p><strong>Proof.</strong> Without loss of generality, choose smooth local coordinates on the neighborhood <span class="math-inline" role="math">\(U\)</span>, denoted by <span class="math-inline" role="math">\(x=(x^1,\ldots,x^n)\)</span>, such that <span class="math-inline" role="math">\(x^i(p)=0\)</span> and <span class="math-inline" role="math">\(f(p)=0\)</span>. In these coordinates, Taylor’s theorem with integral remainder gives</p>
+
+<div class="math-display" role="math">\[f(x)=\sum_{i,j=1}^nx^ix^j\int_{0}^1(1-t)\frac{\partial^2 f}{\partial x^i \partial x^j}(tx)\,\dif t\equiv\sum_{i,j=1}^nh_{ij}(x)x^ix^j
+\tag{16}\]</div>
+
+<p>Here the symmetric coefficients <span class="math-inline" role="math">\(h_{ij}(x)=h_{ji}(x)\)</span> form the Hessian matrix. At <span class="math-inline" role="math">\(p\)</span>, Sylvester’s law of inertia allows us to put this matrix into the following form by a linear change of coordinates</p>
+
+<div class="math-display" role="math">\[\hess(0)/2= \mathrm{diag}( \underbrace{-1,\ldots,-1}_{\lambda}, \underbrace{1,\ldots,1}_{n-\lambda})
+\tag{17}\]</div>
+
+<p>We may therefore assume that the Hessian at the origin already has this diagonal form. Although the expression looks quadratic throughout the neighborhood, its coefficients <span class="math-inline" role="math">\(h_{ij}\)</span> depend on <span class="math-inline" role="math">\(x\)</span>, so higher-order terms remain. We seek a nonlinear change of coordinates <span class="math-inline" role="math">\(y^i=g^i(x^1,\ldots,x^n)\)</span> that eliminates them. Start with <span class="math-inline" role="math">\(y^1\)</span>. Nondegeneracy gives <span class="math-inline" role="math">\(h_{11}(0)\neq 0\)</span>, and continuity ensures that <span class="math-inline" role="math">\(h_{11}(x)\neq 0\)</span> with constant sign in a sufficiently small neighborhood. We can therefore complete the square</p>
+
+<div class="math-display" role="math">\[\begin{aligned}
+f(x) &amp;= h_{11}(x) (x^1)^2+2\sum_{j=2}^nh_{1j}x^1x^j+\sum_{i,j=2}^nh_{ij}x^ix^j\\
+&amp;= h_{11}(x)\left(x^1+\sum_{j=2}^n\frac{h_{1j}(x)}{h_{11}(x)}x^j\right)^2+\sum_{i,j=2}^n\left(h_{ij}-\frac{h_{1i}(x)h_{1j}(x)}{h_{11}(x)}\right)x^ix^j
+\end{aligned}
+\tag{18}\]</div>
+
+<p>Define new coordinates by</p>
+
+<div class="math-display" role="math">\[y^1=\sqrt{|h_{11}(x)|}\left(x^1+\sum_{j=2}^n\frac{h_{1j}(x)}{h_{11}(x)}x^j\right),\quad y^{i\geq2}=x^{i\geq2}
+\tag{19}\]</div>
+
+<p>This transformation satisfies <span class="math-inline" role="math">\(\partial y^i/\partial x^j(0)=\delta^i_j\)</span>, so the inverse function theorem makes it a local diffeomorphism. In the new coordinates we have</p>
+
+<div class="math-display" role="math">\[f(y)=\epsilon_1 (y^1)^2+\sum_{i,j=2}^n\tilde{h}_{ij}(y)y^i y^j,\quad \epsilon_1=h_{11}(0)
+\tag{20}\]</div>
+
+<p>The remaining Hessian coefficients <span class="math-inline" role="math">\(\tilde{h}_{ij}(0)=h_{ij}(0),\,i,j\geq 2\)</span> still give a nondegenerate diagonal matrix <span class="math-inline" role="math">\(\tilde{\hess}(0)/2= \mathrm{diag}( -1,\ldots,-1, 1,\ldots,1)\)</span> at the origin. We can repeat the same step and conclude by induction that the function takes the form</p>
+
+<div class="math-display" role="math">\[f(y) = \sum_{i=1}^n\epsilon_i (y^i)^2,\quad \epsilon_i=h_{ii}(0)
+\tag{21}\]</div>
+
+<hr />
+<h3 id="13-sublevel-sets--cell-attachment--how-local-structure-shapes-global-topology">1.3 Sublevel sets &amp; cell attachment — how local structure shapes global topology</h3>
+<p>The Morse lemma gives us a normal form near each critical point. In our landscape analogy, we have classified the terrain into bottoms, summits, and ridges. Now we need to watch what happens to the land and sea as the rising water covers these features. In effect, we are reconstructing <strong>global topology</strong> from <strong>local structure</strong>.</p>
+
+<p>We first define a <strong>sublevel set</strong> to describe the flooded region at a given sea level. As before, let <span class="math-inline" role="math">\(f\)</span> be a real-valued function on the manifold <span class="math-inline" role="math">\(\man\)</span>. Its sublevel set is</p>
+
+<div class="math-display" role="math">\[\man^a=f^{-1}(-\infty,a]=\{p\in\man:f(p)\leq a\}
+\tag{22}\]</div>
+
+<p>We consider <strong>two cases</strong> to see how the topology of the sublevel set changes as the sea rises.</p>
+<h4 id="131-no-critical-points">1.3.1 No critical points</h4>
+<p>If sea level rises from <span class="math-inline" role="math">\(a\)</span> to <span class="math-inline" role="math">\(b\)</span> without passing a critical point, we expect the sublevel sets <span class="math-inline" role="math">\(\man^a\)</span> and <span class="math-inline" role="math">\(\man^b\)</span> to be topologically equivalent. The following theorem makes this precise.</p>
+
+<aside class="callout callout-math" data-callout="math" aria-label="(1.3.1) Homotopy equivalence of sublevel sets">
+<div class="callout-title"><span class="callout-icon" aria-hidden="true"></span>(1.3.1) Homotopy equivalence of sublevel sets</div>
+<div class="callout-content">
+<p>Let <span class="math-inline" role="math">\(a&lt;b\)</span>. If <span class="math-inline" role="math">\(f^{-1}[a,b]=\{p\in\man:a\leq f(p) \leq b\}\)</span> is compact and contains no critical points of <span class="math-inline" role="math">\(f\)</span>, the two sublevel sets are <strong>diffeomorphic</strong>, i.e., <span class="math-inline" role="math">\(\man^a\cong_\text{diff} \man^b\)</span>. Moreover, <span class="math-inline" role="math">\(\man^a\)</span> is a <strong>deformation retract</strong> of <span class="math-inline" role="math">\(\man^b\)</span>, so the inclusion <span class="math-inline" role="math">\(\man^a\rightarrow\man^b\)</span> is a <strong>homotopy equivalence</strong>.</p>
+</div>
+</aside>
+
+<p><strong>Proof.</strong> The idea is to push the “sea level” <span class="math-inline" role="math">\(f=a\)</span> along the normal direction until it reaches <span class="math-inline" role="math">\(f=b\)</span>. We use the following lemma, which turns a local vector field into a global family of maps. For a proof, see Milnor, <em>Morse Theory</em> (1968).</p>
+
+<aside class="callout callout-math" data-callout="math" aria-label="(1.3.2) Generating a one-parameter group of diffeomorphisms">
+<div class="callout-title"><span class="callout-icon" aria-hidden="true"></span>(1.3.2) Generating a one-parameter group of diffeomorphisms</div>
+<div class="callout-content">
+<p>A one-parameter group of diffeomorphisms <span class="math-inline" role="math">\(\varphi_t:\mathbb{R}\times \man\rightarrow \man\)</span> has a generating vector field given by <span class="math-inline" role="math">\(X_p = \frac{\dif}{\dif t}\varphi_t(p)\)</span>. Conversely, if a smooth vector field <span class="math-inline" role="math">\(X\)</span> vanishes outside a compact set <span class="math-inline" role="math">\(K\subset \man\)</span>, then <span class="math-inline" role="math">\(X\)</span> generates a unique one-parameter group of diffeomorphisms of <span class="math-inline" role="math">\(\man\)</span>, denoted by <span class="math-inline" role="math">\(\varphi\)</span>. We obtain it by solving the differential equation with initial condition <span class="math-inline" role="math">\(\varphi_0(p)=p\)</span>.</p>
+</div>
+</aside>
+
+<p>Returning to our theorem, construct a normalized gradient vector field</p>
+
+<div class="math-display" role="math">\[X=-\frac{\mathrm{grad}\, f}{||\mathrm{grad}\, f||^2}\eta(p)
+\tag{23}\]</div>
+
+<p>Here <span class="math-inline" role="math">\(\eta(p)\)</span> is a <strong>bump function</strong> equal to one on the compact set <span class="math-inline" role="math">\(f^{-1}[a,b]\)</span> and zero outside a compact neighborhood of it. The vector field thus satisfies the hypotheses of the lemma and generates a one-parameter group of diffeomorphisms <span class="math-inline" role="math">\(\varphi_t\)</span> satisfying</p>
+
+<div class="math-display" role="math">\[\frac{\dif}{\dif t}f(\varphi_t(p))=\dif f(X)=1 \Rightarrow f(\varphi_t(p))=f(p)+t,\quad p\in f^{-1}[a,b]
+\tag{24}\]</div>
+
+<p>Substituting <span class="math-inline" role="math">\(p\in \man^a,\,t=b-a\)</span> gives <span class="math-inline" role="math">\(\varphi_{b-a}(p)\in \man^b\)</span>, hence <span class="math-inline" role="math">\(\man^a\cong_\text{diff} \man^b\)</span>. The flow also induces a second one-parameter family of maps <span class="math-inline" role="math">\(r_t:[0,1]\times\man^b\rightarrow \man^b\)</span> defined by</p>
+
+<div class="math-display" role="math">\[r_t(p)=\begin{cases}
+p,&amp;f(p)\in(-\infty,a]\\
+\varphi_{t(a-f(p))}(p), &amp;f(p)\in(a,b]
+\end{cases}
+\tag{25}\]</div>
+
+<p>This takes points of <span class="math-inline" role="math">\(f^{-1}(a,b]\)</span> back into the lower sublevel set by time <span class="math-inline" role="math">\(t=1\)</span>, with image in <span class="math-inline" role="math">\(\man^a\)</span>. Thus <span class="math-inline" role="math">\(\man^a\)</span> is a deformation retract of <span class="math-inline" role="math">\(\man^b\)</span>, and the inclusion is a homotopy equivalence.</p>
+
+<h4 id="132-near-a-critical-point">1.3.2 Near a critical point</h4>
+<p>We now know that the topology of a sublevel set can change only when the sea reaches a critical point. Consider the simplest case, in which the compact set <span class="math-inline" role="math">\(f^{-1}[c-\varepsilon,c+\varepsilon]\)</span> contains exactly one nondegenerate critical point. Before stating the theorem, let us recall a few basic notions from topology.</p>
+<ul>
+  <li><strong>Closed <span class="math-inline" role="math">\(\lambda\)</span>-cell.</strong> Any topological space homeomorphic to the closed Euclidean disk <span class="math-inline" role="math">\(D^\lambda=\{x\in \mathbb{R}^\lambda:||x||\leq 1\}\)</span>.</li>
+  <li><strong>Boundary.</strong> The set of points in the closure of a space that do not belong to its interior, for example <span class="math-inline" role="math">\(\partial D^\lambda=S^{\lambda-1}\)</span>.</li>
+  <li><strong>Attachment.</strong> A continuous map <span class="math-inline" role="math">\(\varphi:\partial D^\lambda\rightarrow X\)</span> sends each point on the boundary of the closed disk to a point in a space <span class="math-inline" role="math">\(X\)</span>. We denote the resulting space by <span class="math-inline" role="math">\(\cup_\varphi\)</span>, or simply <span class="math-inline" role="math">\(\cup\)</span>. It is the quotient space <span class="math-inline" role="math">\(X\cup_\varphi D^\lambda = X \sqcup D^\lambda / \{u\sim\varphi(u)\}\)</span> obtained from the equivalence relation defined by the map.</li>
+</ul>
+
+<aside class="callout callout-math" data-callout="math" aria-label="(1.3.3) Cell attachment theorem">
+<div class="callout-title"><span class="callout-icon" aria-hidden="true"></span>(1.3.3) Cell attachment theorem</div>
+<div class="callout-content">
+<p>Let <span class="math-inline" role="math">\(p\)</span> be a nondegenerate critical point of <span class="math-inline" role="math">\(f\)</span> of index <span class="math-inline" role="math">\(\lambda\)</span>, and let <span class="math-inline" role="math">\(f(p)=c\)</span>. Suppose that for some <span class="math-inline" role="math">\(\varepsilon&gt;0\)</span> the set <span class="math-inline" role="math">\(f^{-1}[c-\varepsilon,c+\varepsilon]\)</span> is compact and contains no critical point other than <span class="math-inline" role="math">\(p\)</span>. Then for sufficiently small <span class="math-inline" role="math">\(\varepsilon\)</span>, the sublevel set <span class="math-inline" role="math">\(\man^{c+\varepsilon}\)</span> is <strong>homotopy equivalent</strong> to the space obtained from <span class="math-inline" role="math">\(\man^{c-\varepsilon}\)</span> by attaching a <span class="math-inline" role="math">\(\lambda\)</span>-cell <span class="math-inline" role="math">\(e^\lambda\)</span>, i.e., <span class="math-inline" role="math">\(\man^{c+\varepsilon}\simeq\man^{c-\varepsilon}\cup e^\lambda\)</span>.</p>
+</div>
+</aside>
+
+<p><strong>Proof.</strong> By the Morse lemma, we can choose coordinates in a neighborhood <span class="math-inline" role="math">\(U\)</span>, denoted by <span class="math-inline" role="math">\((u^1,\ldots,u^\lambda,v^{\lambda+1},\ldots,v^n)\)</span>, in which the function takes the quadratic normal form</p>
+
+<div class="math-display" role="math">\[f(p) = c - \sum_{i=1}^\lambda (u^i)^2 + \sum_{i=\lambda+1}^n(v^i)^2\equiv c-\xi+\eta
+\tag{26}\]</div>
+
+<p>We can therefore write the two sublevel sets concisely as</p>
+
+<div class="math-display" role="math">\[\man^{c-\varepsilon}:\eta-\xi\leq \varepsilon,\qquad \man^{c+\epsilon}:\eta-\xi\leq-\varepsilon
+\tag{27}\]</div>
+
+<p>Define the core cell by</p>
+
+<div class="math-display" role="math">\[e^\lambda\equiv \{(u,v):\xi\leq \varepsilon,\eta=0\}
+\tag{28}\]</div>
+
+<p>Since its boundary satisfies <span class="math-inline" role="math">\(\partial e^\lambda=\{(u,v):\xi =\varepsilon,\eta=0\}\subset \man^{c-\varepsilon}\)</span>, the cell attaches naturally to the lower sublevel set. Geometrically, the equivalence looks obvious from the red and blue regions in the figure. The critical point <span class="math-inline" role="math">\(p\)</span>, however, prevents us from applying Theorem (1.3.1) directly to retract the upper sublevel set. We can get around this by constructing an auxiliary function with two properties and carrying out the retraction using its sublevel sets.</p>
+<ul>
+  <li><strong>Same upper sublevel set.</strong> <span class="math-inline" role="math">\(\man^{c+\varepsilon}_F=\man^{c+\varepsilon}_f\)</span></li>
+  <li><strong>No critical points in the band.</strong> For <span class="math-inline" role="math">\(\forall q\in F^{-1}[c-\varepsilon,c+\varepsilon]\)</span> we have <span class="math-inline" role="math">\(\dif F_q\neq 0\)</span>, and <span class="math-inline" role="math">\(F(p)&lt;c-\varepsilon\)</span>.</li>
+</ul>
+
+<p>One choice is <span class="math-inline" role="math">\(F=f-\mu(\xi+2\eta)\)</span>, where <span class="math-inline" role="math">\(\mu(r)\)</span> is a real function of one variable satisfying ① <span class="math-inline" role="math">\(\mu(0)&gt;\varepsilon\)</span>, ② <span class="math-inline" role="math">\(\mu( r\geq 2\varepsilon)=0\)</span>, and ③ <span class="math-inline" role="math">\(-1&lt;\mu&#39;(r)\leq0\)</span>. Let us check that <span class="math-inline" role="math">\(F\)</span> has both properties.</p>
+<ul>
+  <li><strong>Same upper sublevel set.</strong> Where <span class="math-inline" role="math">\(\xi+2\eta&gt;2\varepsilon\)</span>, we have <span class="math-inline" role="math">\(F=f\)</span>, so the upper sublevel sets agree there. Where <span class="math-inline" role="math">\(\xi+2\eta\leq2\varepsilon\)</span>, the function <span class="math-inline" role="math">\(\mu(r)\)</span> is nonincreasing and hence <span class="math-inline" role="math">\(\mu(r)\geq0\)</span>. Thus <span class="math-inline" role="math">\(F\leq f=c-\xi+\eta\leq c+\xi/2+\eta\leq c+\varepsilon\)</span>, so this whole region already lies in <span class="math-inline" role="math">\(\man^{c+\varepsilon}_f\)</span>.</li>
+  <li><strong>No critical points in the band.</strong> The chain rule gives <span class="math-inline" role="math">\(\dif F=-(1+\mu&#39;)\dif\xi+(1-2\mu&#39;)\dif\eta\)</span>. Both coefficients are nonzero by construction, so the differential vanishes only when <span class="math-inline" role="math">\(\dif\xi=\dif\eta=0\)</span>. Thus the original critical point <span class="math-inline" role="math">\(p\)</span> is the only critical point of <span class="math-inline" role="math">\(F\)</span> in this neighborhood. Since <span class="math-inline" role="math">\(F\leq f\)</span> and <span class="math-inline" role="math">\(\man^{c+\varepsilon}_F=\man^{c+\varepsilon}_f\)</span>, we have <span class="math-inline" role="math">\(F^{-1}([c-\varepsilon,c+\varepsilon]) \subseteq f^{-1}[c-\varepsilon,c+\varepsilon]\)</span>, a closed subset of a compact set and hence compact. Since <span class="math-inline" role="math">\(F(0)=c-\mu(0)&lt;c-\varepsilon\)</span>, the critical point <span class="math-inline" role="math">\(p\)</span> lies outside <span class="math-inline" role="math">\(F^{-1}[c-\varepsilon,c+\varepsilon]\)</span>, leaving this compact set free of critical points.
+<img src="/images/notes/notes-on-morse-bott-theory/cell_attachment_theorem.svg" alt="cell_attachment_theorem" width="600" /></li>
+</ul>
+
+<p>We have shown that <span class="math-inline" role="math">\(F\)</span> meets the conditions for the retraction. Applying Theorem (1.3.1) directly, we retract the upper sublevel set <span class="math-inline" role="math">\(\man^{c+\varepsilon}\)</span> onto <span class="math-inline" role="math">\(\man^{c-\varepsilon}_F\)</span>. Compared with the original function <span class="math-inline" role="math">\(f\)</span> and its lower sublevel set <span class="math-inline" role="math">\(\man^{c-\varepsilon}_f\)</span>, we have gained an extra region. We call its closure the <strong>handle</strong></p>
+
+<div class="math-display" role="math">\[H=\overline{ \man^{c-\varepsilon}_F\setminus \man^{c-\varepsilon}_f }
+\tag{29}\]</div>
+
+<p>We now need to show that the handle retracts onto its core cell, i.e., <span class="math-inline" role="math">\(\man^{c-\varepsilon}\cup H\rightarrow\man^{c-\varepsilon}\cup e^\lambda\)</span>. Construct the retraction <span class="math-inline" role="math">\(r_t,\, t\in[0,1]\)</span> piecewise, moving points in the handle only in directions normal to the core cell</p>
+
+<div class="math-display" role="math">\[r_t(u,v)=(u,(1-t+t\alpha)v)
+\tag{30}\]</div>
+
+<ul>
+  <li>In <span class="math-inline" role="math">\(\xi\leq\varepsilon\)</span>, retract onto the core cell with scaling factor <span class="math-inline" role="math">\(\alpha=0\)</span>.</li>
+  <li>In <span class="math-inline" role="math">\(\epsilon&lt;\xi&lt;\eta+\varepsilon\)</span>, retract onto the boundary of the lower sublevel set with scaling factor <span class="math-inline" role="math">\(\alpha=\sqrt{(\xi-\varepsilon)/\eta}\)</span>.</li>
+  <li>Points in <span class="math-inline" role="math">\(\xi\geq \eta+\varepsilon\)</span> already lie in the lower sublevel set. Leave them fixed by taking <span class="math-inline" role="math">\(\alpha=1\)</span>.</li>
+</ul>
+
+<p>Composing the two retractions proves the claim, <span class="math-inline" role="math">\(\man^{c+\varepsilon}\simeq\man^{c-\varepsilon}\cup e^\lambda\)</span>. Since nondegenerate critical points are isolated, the argument also works when <span class="math-inline" role="math">\(f^{-1}(c)\)</span> contains several such points, giving <span class="math-inline" role="math">\(\man^{c+\varepsilon}\simeq\man^{c-\varepsilon}\cup \left(\bigsqcup_{k}e^{\lambda_k}\right)\)</span>.</p>
+
+<hr />
+<h3 id="14-cw-complexes-for-manifolds">1.4 CW complexes for manifolds</h3>
+<p>As we have seen, flooding a nondegenerate critical point of index <span class="math-inline" role="math">\(\lambda\)</span> amounts, up to homotopy, to attaching a <span class="math-inline" role="math">\(\lambda\)</span>-cell to the sublevel set. This closely resembles the construction of a <strong>CW complex</strong> (the letters stand for closure-finiteness and the weak topology). Let us recall the steps.</p>
+<ol>
+  <li>Start with a discrete set of points, the 0-dimensional <strong>skeleton</strong>, <span class="math-inline" role="math">\(X^{(0)}=\bigsqcup_{\alpha}D_\alpha^0\)</span>.</li>
+  <li>Attach the <span class="math-inline" role="math">\(k\)</span>-dimensional cells <span class="math-inline" role="math">\(D^k_\alpha\)</span> to the existing skeleton of dimension <span class="math-inline" role="math">\(k-1\)</span> via <span class="math-inline" role="math">\(\varphi_\alpha^k:\partial D_\alpha^k \longrightarrow X^{(k-1)}\)</span>. This gives the <span class="math-inline" role="math">\(k\)</span>-skeleton <span class="math-inline" role="math">\(X^{(k)}=X^{(k-1)}\cup_{\{\varphi_\alpha^k\}}\left(\bigsqcup_\alpha D^k_\alpha\right)\)</span>. In this construction we always attach lower-dimensional cells first.</li>
+  <li>Repeat to obtain a nested sequence of spaces <span class="math-inline" role="math">\(X^{(0)}\subseteq X^{(1)} \subseteq X^{(2)}\subseteq\cdots\)</span>. Give the resulting CW complex <span class="math-inline" role="math">\(X=\bigcup_{k=0}^\infty X^{(k)}\)</span> the weak topology.</li>
+</ol>
+
+<p>There is one important difference. As we pass through successive sublevel sets, the dimensions of the cells we attach need not increase. We therefore cannot conclude that our construction of <span class="math-inline" role="math">\(\man\)</span> already gives a CW structure. The spaces we obtain may be <strong>homotopy equivalent without being homeomorphic</strong>. From here on we work up to <strong>homotopy equivalence</strong>. We begin with three lemmas, stated without proof (see Milnor, <em>Morse Theory</em>, 1968).</p>
+
+<aside class="callout callout-math" data-callout="math" aria-label="(1.4.1) Changing the attaching map">
+<div class="callout-title"><span class="callout-icon" aria-hidden="true"></span>(1.4.1) Changing the attaching map</div>
+<div class="callout-content">
+<p>Homotopic attaching maps <span class="math-inline" role="math">\(\varphi_0\simeq\varphi_1\)</span> yield homotopy equivalent spaces <span class="math-inline" role="math">\(X\cup_{\varphi_0}D\simeq X\cup_{\varphi_1}D\)</span>.</p>
+</div>
+</aside>
+
+<aside class="callout callout-math" data-callout="math" aria-label="(1.4.2) Changing the space to which a cell is attached">
+<div class="callout-title"><span class="callout-icon" aria-hidden="true"></span>(1.4.2) Changing the space to which a cell is attached</div>
+<div class="callout-content">
+<p>If the original spaces are homotopy equivalent, <span class="math-inline" role="math">\(X\simeq Y\)</span>, then the spaces obtained after attachment are also homotopy equivalent, <span class="math-inline" role="math">\(X\cup_\varphi D\simeq Y\cup_{f\circ\varphi} D\)</span>, where <span class="math-inline" role="math">\(f:X\rightarrow Y\)</span> is a homotopy equivalence.</p>
+</div>
+</aside>
+
+<aside class="callout callout-math" data-callout="math" aria-label="(1.4.3) Cellular approximation theorem">
+<div class="callout-title"><span class="callout-icon" aria-hidden="true"></span>(1.4.3) Cellular approximation theorem</div>
+<div class="callout-content">
+<p>Let <span class="math-inline" role="math">\(X,Y\)</span> be CW complexes and <span class="math-inline" role="math">\(f:X\rightarrow Y\)</span> a continuous map. Then there exists a cellular map <span class="math-inline" role="math">\(\widetilde f:X\longrightarrow Y\)</span> such that <span class="math-inline" role="math">\(f\simeq\widetilde f\)</span> and, for every <span class="math-inline" role="math">\(k\geq0\)</span>, we have <span class="math-inline" role="math">\(\widetilde f(X^{(k)})\subseteq Y^{(k)}\)</span>. Here <span class="math-inline" role="math">\(X^{(k)}\)</span> and <span class="math-inline" role="math">\(Y^{(k)}\)</span> denote the respective skeleta of dimension <span class="math-inline" role="math">\(k\)</span>.</p>
+</div>
+</aside>
+
+<p>We can now state and prove the main theorem of this section.</p>
+
+<aside class="callout callout-math" data-callout="math" aria-label="(1.4.4) CW homotopy type theorem">
+<div class="callout-title"><span class="callout-icon" aria-hidden="true"></span>(1.4.4) CW homotopy type theorem</div>
+<div class="callout-content">
+<p>Let <span class="math-inline" role="math">\(\man\)</span> be a smooth manifold and <span class="math-inline" role="math">\(f\)</span> a smooth real-valued function with only nondegenerate critical points. Suppose that all its sublevel sets <span class="math-inline" role="math">\(\man^a\)</span> are compact. Then for each sublevel set <span class="math-inline" role="math">\(\man^a\)</span> there is a CW complex <span class="math-inline" role="math">\(K^a\)</span> with the following properties.</p>
+<ul>
+    <li>The sublevel set and the CW complex are homotopy equivalent, i.e., <span class="math-inline" role="math">\(\man^a\simeq K^a\)</span>.</li>
+    <li>Each critical point of index <span class="math-inline" role="math">\(\lambda\)</span> in the sublevel set corresponds to a cell in <span class="math-inline" role="math">\(K^a\)</span> of dimension <span class="math-inline" role="math">\(\lambda\)</span>.</li>
+  </ul>
+
+  <p>Likewise, for the entire manifold <span class="math-inline" role="math">\(\man\)</span> there is a CW complex <span class="math-inline" role="math">\(K\)</span> satisfying</p>
+  <ul>
+    <li><span class="math-inline" role="math">\(\man\simeq K\)</span>；</li>
+    <li>Each critical point of index <span class="math-inline" role="math">\(\lambda\)</span> corresponds to a cell in <span class="math-inline" role="math">\(K\)</span> of dimension <span class="math-inline" role="math">\(\lambda\)</span>, giving the count <span class="math-inline" role="math">\(c_\lambda(K)=m_\lambda(f,\man)\)</span>.</li>
+  </ul>
+</div>
+</aside>
+
+<p><strong>Proof.</strong> Let <span class="math-inline" role="math">\(c_1&lt;c_2&lt;c_3&lt;\cdots\)</span> be the critical values of <span class="math-inline" role="math">\(f\)</span>. Since <span class="math-inline" role="math">\(\man^a\)</span> is compact and the critical points are nondegenerate, there are only finitely many critical points below any finite level. Thus <span class="math-inline" role="math">\(\{c_i\}\)</span> has no finite accumulation point. Choose another sequence <span class="math-inline" role="math">\(\{a_i\}\)</span> such that</p>
+
+<div class="math-display" role="math">\[a_0&lt;c_1&lt;a_1&lt;c_2&lt;\cdots&lt;c_i&lt;a_i&lt;\cdots
+\tag{31}\]</div>
+
+<p>The corresponding sublevel sets satisfy</p>
+
+<div class="math-display" role="math">\[\varnothing=\man^{a_0}\subset \man^{a_1} \subset \man^{a_2}\subset\cdots
+\tag{32}\]</div>
+
+<p>The empty sublevel set, corresponding to the empty CW complex, starts our induction. Such a nested sequence is called a <strong>filtration</strong> by sublevel sets. Suppose we already have a CW complex <span class="math-inline" role="math">\(K^{a_i}\)</span> and a map <span class="math-inline" role="math">\(h_i\)</span> realizing the homotopy equivalence <span class="math-inline" role="math">\(\man^{a_i}\simeq K^{a_i}\)</span>. Theorems (1.3.1) and (1.3.3) give <span class="math-inline" role="math">\(\man^{a_{i+1}}\simeq \man^{a_i}\cup_\varphi e^\lambda\)</span>. By Lemma (1.4.2) we can replace the space on the right to which the cell is attached</p>
+
+<div class="math-display" role="math">\[\man^{a_{i+1}}\simeq \man^{a_i}\cup_\varphi e^\lambda\simeq K^{a_i}\cup_{h_i\circ\varphi} e^\lambda
+\tag{33}\]</div>
+
+<p>Next we change the attaching map so that its image lies in the skeleton of <span class="math-inline" role="math">\(K^{a_i}\)</span> of dimension <span class="math-inline" role="math">\((\lambda-1)\)</span>, i.e., <span class="math-inline" role="math">\(\psi:\partial e^\lambda \rightarrow (K^{a_i})^{(\lambda-1)}\subset K^{a_i}\)</span>. Lemma (1.4.3) lets us choose this map homotopic to the original one, <span class="math-inline" role="math">\(\psi\simeq h_i\circ\varphi\)</span>, and Lemma (1.4.1) ensures that the change preserves the homotopy type</p>
+
+<div class="math-display" role="math">\[K^{a_i}\cup_{h_i\circ\varphi} e^\lambda \simeq K^{a_i}\cup_{\psi} e^\lambda
+\tag{34}\]</div>
+
+<p>Since the new attaching map lands in the skeleton of dimension <span class="math-inline" role="math">\((\lambda-1)\)</span>, the right-hand side is again a CW complex homotopy equivalent to the corresponding sublevel set. Denote it by <span class="math-inline" role="math">\(K^{a_{i+1}}\simeq \man^{a_{i+1}}\)</span>. This completes the induction step. The construction gives a commutative diagram</p>
+
+<div class="math-display" role="math">\[\begin{CD}
+\man^{a_0} @&gt;&gt;&gt; \man^{a_1} @&gt;&gt;&gt; \man^{a_2} @&gt;&gt;&gt; \cdots @&gt;&gt;&gt; \man\\
+@V{h_0}V{\simeq}V @V{h_1}V{\simeq}V @V{h_2}V{\simeq}V
+@. @V{h}V{\simeq}V\\
+K^0 @&gt;&gt;&gt; K^1 @&gt;&gt;&gt; K^2 @&gt;&gt;&gt; \cdots @&gt;&gt;&gt; K
+\end{CD}
+\tag{35}\]</div>
+
+<ul>
+  <li>If there are finitely many critical points and <span class="math-inline" role="math">\(\man\)</span> is compact, the proof is complete.</li>
+  <li>If there are finitely many critical points and <span class="math-inline" role="math">\(\man\)</span> is noncompact, we can retract it onto the smallest compact sublevel set containing all the critical points. The theorem follows as before.</li>
+  <li>If there are infinitely many critical points, we can take a direct limit and apply Whitehead’s theorem. We omit the details.</li>
+</ul>
+
+<hr />
+<h3 id="15-the-morse-inequalities">1.5 The Morse inequalities</h3>
+<p>When Morse began developing his theory around 1920, the theory of CW complexes had yet to take shape. His original approach gave a somewhat weaker result than that of Section 1.4. Morse worked with <strong>relative homology</strong> to construct a <strong>long exact sequence</strong>, ultimately relating the number of critical points of each index to the Betti numbers <span class="math-inline" role="math">\(b_k=\dim H_k(\man;\mathbb{F})\)</span> of the manifold.</p>
+<h4 id="151-relative-homology">1.5.1 Relative homology</h4>
+<p>Before getting to the main argument, let us review relative homology and exact sequences. Recall that in singular homology, the boundary operators <span class="math-inline" role="math">\(\partial_k: C_k\rightarrow C_{k-1}\)</span> satisfy the condition that <span class="math-inline" role="math">\(\partial_{k}\circ\partial_{k+1}\)</span> vanishes. This gives the chain complex</p>
+
+<div class="math-display" role="math">\[\begin{CD}
+\cdots @&gt;{\partial_{k+1}}&gt;&gt; C_k @&gt;{\partial_k}&gt;&gt; C_{k-1} @&gt;{\partial_{k-1}}&gt;&gt; \cdots @&gt;{\partial_2}&gt;&gt; C_1 @&gt;{\partial_1}&gt;&gt; C_0 @&gt;{\partial_0}&gt;&gt;0
+\end{CD}
+\tag{36}\]</div>
+
+<p>Ordinary homology uses chains in a space <span class="math-inline" role="math">\(X\)</span>. Relative homology considers these chains modulo chains in a subspace <span class="math-inline" role="math">\(A\subseteq X\)</span>. The three chain complexes fit naturally into a short exact sequence</p>
+
+<div class="math-display" role="math">\[\begin{CD}
+0 @&gt;&gt;&gt; C_k(A) @&gt;{i_k}&gt;&gt; C_k(X) @&gt;{\pi_k}&gt;&gt; C_k(X,A)\equiv \frac{C_k(X)}{C_k(A)} @&gt;&gt;&gt; 0
+\end{CD}
+\tag{37}\]</div>
+
+<p>The sequence involves two maps.</p>
+<ul>
+  <li><strong>Inclusion.</strong> The map <span class="math-inline" role="math">\(i_k(a)=a,\,a\in A\subseteq X\)</span> simply embeds <span class="math-inline" role="math">\(A\)</span> into <span class="math-inline" role="math">\(X\)</span> and is clearly injective.</li>
+  <li><strong>Quotient map.</strong> The map <span class="math-inline" role="math">\(\pi_k(x)=[x],\,x\in X\)</span> identifies two elements of <span class="math-inline" role="math">\(X\)</span> whenever their difference belongs to <span class="math-inline" role="math">\(A\)</span> and is clearly surjective.</li>
+</ul>
+
+<p>Both maps commute with the boundary operators, i.e., <span class="math-inline" role="math">\(\partial\circ i=i\circ \partial\)</span> and <span class="math-inline" role="math">\(\bar{\partial}\circ\pi =\pi\circ \partial\)</span>. This gives the commutative diagram</p>
+
+<div class="math-display" role="math">\[\begin{CD}
+@. \vdots @. \vdots @. \vdots\\
+@. @V{\partial}VV @V{\partial}VV
+@V{\overline{\partial}}VV @.\\
+0 @&gt;&gt;&gt; C_{k+1}(A) @&gt;{i}&gt;&gt; C_{k+1}(X)
+@&gt;{\pi}&gt;&gt; C_{k+1}(X,A) @&gt;&gt;&gt; 0\\
+@. @V{\partial}VV @V{\partial}VV
+@V{\overline{\partial}}VV @.\\
+0 @&gt;&gt;&gt; C_k(A) @&gt;{i}&gt;&gt; C_k(X)
+@&gt;{\pi}&gt;&gt; C_k(X,A) @&gt;&gt;&gt; 0\\
+@. @V{\partial}VV @V{\partial}VV
+@V{\overline{\partial}}VV @.\\
+0 @&gt;&gt;&gt; C_{k-1}(A) @&gt;{i}&gt;&gt; C_{k-1}(X)
+@&gt;{\pi}&gt;&gt; C_{k-1}(X,A) @&gt;&gt;&gt; 0\\
+@. @V{\partial}VV @V{\partial}VV
+@V{\overline{\partial}}VV @.\\
+@. \vdots @. \vdots @. \vdots\\
+\end{CD}
+\tag{38}\]</div>
+
+<p>For the corresponding homology groups <span class="math-inline" role="math">\(H_k(\cdot)=\ker \partial_k / \im \partial_{k+1}\)</span>, however, we cannot generally expect a short exact sequence. All we can write at this stage is</p>
+
+<div class="math-display" role="math">\[\begin{CD}
+H_k(A) @&gt;{i_k}&gt;&gt; H_k(X) @&gt;{\pi_k}&gt;&gt; H_k(X,A)
+\end{CD}
+\tag{39}\]</div>
+
+<p>The induced map <span class="math-inline" role="math">\(i\)</span> need not be injective, and <span class="math-inline" role="math">\(\pi\)</span> need not be surjective. For example, take <span class="math-inline" role="math">\(A=S^1\subset X=D^2\)</span>.</p>
+<ul>
+  <li><span class="math-inline" role="math">\(H_1(A)\cong \mathbb{F},\,H_1(X)=0, H_1(X,A)=0\)</span>, so <span class="math-inline" role="math">\(i\)</span> cannot be injective.</li>
+  <li><span class="math-inline" role="math">\(H_2(A)=0, H_2(X)=0,\,H_2(X,A)\cong \mathbb{F}\)</span>, so <span class="math-inline" role="math">\(\pi\)</span> cannot be surjective.</li>
+</ul>
+
+<p>Intuitively, a nontrivial relative homology class need not correspond directly to a nontrivial absolute class. There can be an <strong>obstruction to lifting relative homology to absolute homology</strong>. We see it in two ways.</p>
+<ul>
+  <li><strong>Failure of injectivity.</strong> An existing homology class dies under inclusion.</li>
+  <li><strong>Failure of surjectivity.</strong> A potential new homology class fails to appear under inclusion.</li>
+</ul>
+
+<p>The obstruction comes from relative cycles that cannot be completed by adding chains in <span class="math-inline" role="math">\(A\)</span> to form cycles in <span class="math-inline" role="math">\(X\)</span>. In our example, gluing arcs from <span class="math-inline" role="math">\(S^1\)</span> onto the disk <span class="math-inline" role="math">\(D^2\)</span> can never turn it into a closed sphere. To describe this obstruction, we introduce a third map, the <strong>connecting homomorphism</strong> <span class="math-inline" role="math">\(\delta_k:H_k(X,A)\rightarrow H_{k-1}(A)\)</span>. Lift a relative cycle <span class="math-inline" role="math">\(\bar{c}\in C_k(X,A)\)</span> to a chain in <span class="math-inline" role="math">\(X\)</span>, say <span class="math-inline" role="math">\(c\in C_k(X)\)</span>, which need not be a cycle. By definition of the quotient map, <span class="math-inline" role="math">\(\pi_k(c)=\bar{c}\)</span>, so</p>
+
+<div class="math-display" role="math">\[\pi_{k-1}(\partial_k c)=\bar{\partial}_k\pi_k(c)=\bar{\partial}_k\bar{c}=0\Rightarrow\partial_k c\in\ker \pi_{k-1}=\im i_{k-1}=C_{k-1}(A)
+\tag{40}\]</div>
+
+<p>Thus the boundary of the lift <span class="math-inline" role="math">\(c\)</span> lies entirely in <span class="math-inline" role="math">\(A\)</span>. Since <span class="math-inline" role="math">\(\partial_{k-1}\partial_k c=0\)</span>, we know that <span class="math-inline" role="math">\(\partial_k c\)</span> is a cycle of dimension <span class="math-inline" role="math">\((k-1)\)</span>. Its homology class defines the map</p>
+
+<div class="math-display" role="math">\[\delta_k([\bar{c}]) = [\partial_k c],\quad [\bar{c}]\in H_k(X,A),\,[\partial_k c]\in H_{k-1}(A)
+\tag{41}\]</div>
+
+<p>We can check its value in three cases.</p>
+<ul>
+  <li>If <span class="math-inline" role="math">\(c\)</span> is already a cycle, <span class="math-inline" role="math">\(\partial_k c=0,\,\delta_k([\bar{c}])=0\)</span>.</li>
+  <li>If <span class="math-inline" role="math">\(c\)</span> is not a cycle but can be completed to one in <span class="math-inline" role="math">\(X\)</span>, then <span class="math-inline" role="math">\(\partial_k c\neq0\)</span>, but there exists <span class="math-inline" role="math">\(a\in C_k(A)\)</span> such that <span class="math-inline" role="math">\(\partial_k (c+a)=0\)</span>. Since <span class="math-inline" role="math">\(\partial_k a\in \im\partial_k\)</span>, we have <span class="math-inline" role="math">\(\delta_k([\bar{c}])=[\partial_k c]=0\)</span>.</li>
+  <li>If <span class="math-inline" role="math">\(c\)</span> is not a cycle and cannot be completed to one in <span class="math-inline" role="math">\(X\)</span>, then <span class="math-inline" role="math">\(\delta_k([\bar{c}])\neq0\)</span>.</li>
+</ul>
+
+<p>In terms of the commutative diagram of chain complexes, we have just carried out the following diagram chase</p>
+
+<div class="math-display" role="math">\[\begin{CD}
+C_k(A) @. C_k(X)
+@&lt;\text{(1) lift}&lt;&lt; C_k(X,A) \\
+@. @VV\text{(2) boundary}V
+@.\\
+ C_{k-1}(A) @&lt;\text{(3) restrict}&lt;&lt; C_{k-1}(X)
+@. C_{k-1}(X,A) 
+\end{CD}
+\tag{42}\]</div>
+
+<p>Although we lose short exactness, the diagram still induces a long exact sequence connecting homology groups in successive degrees</p>
+
+<div class="math-display" role="math">\[\begin{CD}
+0 @&gt;&gt;&gt; H_n(A) @&gt;{i_*}&gt;&gt; H_n(X) @&gt;{\pi_*}&gt;&gt; H_n(X,A) @&gt;{\delta_n}&gt;&gt; \\
+@.\\
+@&gt;{\delta_n}&gt;&gt; H_{n-1}(A) @&gt;{i_*}&gt;&gt; H_{n-1}(X) @&gt;{\pi_*}&gt;&gt; H_{n-1}(X,A) @&gt;{\delta_{n-1}}&gt;&gt; \\
+@.\\
+@. \vdots @. \vdots @. \vdots \\
+@.\\
+@&gt;{\delta_{n-1}}&gt;&gt; H_1(A) @&gt;{i_*}&gt;&gt; H_1(X) @&gt;{\pi_*}&gt;&gt; H_1(X,A) @&gt;{\delta_1}&gt;&gt;\\
+@.\\
+@&gt;{\delta_1}&gt;&gt; H_0(A) @&gt;{i_*}&gt;&gt; H_0(X) @&gt;{\pi_*}&gt;&gt; H_0(X,A) @&gt;&gt;&gt; 0
+\end{CD}
+\tag{43}\]</div>
+
+<p>This long exact sequence is the basis of the Morse inequalities.</p>
+
+<p>We need one more theorem about relative homology, which we state without proof. It lets us remove a subset from the interior of <span class="math-inline" role="math">\(A\)</span>, provided its closure <span class="math-inline" role="math">\(\bar{U}\)</span> still lies in that interior, without changing relative homology.</p>
+
+<aside class="callout callout-math" data-callout="math" aria-label="(1.5.1) Excision theorem">
+<div class="callout-title"><span class="callout-icon" aria-hidden="true"></span>(1.5.1) Excision theorem</div>
+<div class="callout-content">
+<p>If <span class="math-inline" role="math">\(U\subseteq A\subseteq X\)</span> and <span class="math-inline" role="math">\(\bar{U}\subseteq \mathrm{Int}_X(A)\)</span>, the inclusion <span class="math-inline" role="math">\(j:(X\setminus U,A\setminus U) \hookrightarrow (X,A)\)</span> induces an isomorphism of homology groups <span class="math-display math-display-flow" role="math">\[H_k(X\setminus U,A\setminus U) \cong H_k (X,A) \tag{44}\]</span> Thus relative homology is unchanged.</p>
+</div>
+</aside>
+
+<hr />
+<h4 id="152-the-morse-inequalities">1.5.2 The Morse inequalities</h4>
+<p>With relative homology in hand, the Morse inequalities follow quite directly. We start again with the filtration by sublevel sets</p>
+
+<div class="math-display" role="math">\[\varnothing=\man^{a_0}\subset \man^{a_1} \subset \man^{a_2}\subset\cdots\subset\man
+\tag{45}\]</div>
+
+<p>Consider the pair of spaces <span class="math-inline" role="math">\(A=\man^{a_{i-1}},\, X=\man^{a_i}\simeq\man^{a_{i-1}}\cup_{\varphi_i} e^{\lambda_i}\)</span>. In <span class="math-inline" role="math">\(\man^{a_{i-1}}\)</span>, take the image of the attaching map <span class="math-inline" role="math">\(\im\varphi_i\)</span>, choose an open neighborhood <span class="math-inline" role="math">\(V\)</span> of that image, and set <span class="math-inline" role="math">\(U=\man^{a_{i-1}}\setminus V\)</span>. Its closure lies in the interior of the lower sublevel set relative to <span class="math-inline" role="math">\(X\)</span>, i.e., <span class="math-inline" role="math">\(\bar{U}\subseteq \mathrm{Int}_{\man^{a_i}}(\man^{a_{i-1}})\)</span>. We can apply excision and then retract the open neighborhood onto <span class="math-inline" role="math">\(\partial e^{\lambda_i}\)</span></p>
+
+<div class="math-display" role="math">\[H_k(\man^{a_i},\man^{a_{i-1}})\cong H_k(V\cup_\varphi e^{\lambda_i},V)\cong H_k(e^{\lambda_i},\partial e^{\lambda_i})\cong\begin{cases}\mathbb{F}, &amp;k=\lambda_i\\0, &amp;k\neq\lambda_i\end{cases}
+\tag{46}\]</div>
+
+<p>Such a retraction need not exist for an arbitrary attaching map. In the proof of Theorem (1.3.3), however, we saw that <span class="math-inline" role="math">\(\partial e^\lambda_i\)</span> embeds injectively into <span class="math-inline" role="math">\(\man^{a_{i-1}}\)</span>, so we can perform the retraction here. The relative homology groups fit into a long exact sequence</p>
+
+<div class="math-display" role="math">\[\begin{CD} 
+\cdots @&gt;{\pi_{k+1}^{(i)}}&gt;&gt; H_{k+1}(\man^{a_i},\man^{a_{i-1}})\\
+@.@V{\delta_{k+1}^{(i)}}VV \\
+@. H_k(\man^{a_{i-1}})@&gt;{j_k^{(i)}}&gt;&gt;H_k(\man^{a_i}) @&gt;{\pi_k^{(i)}}&gt;&gt; H_k(\man^{a_i},\man^{a_{i-1}}) \\
+@.@.@.@V{\delta_k^{(i)}}VV\\
+@.@.@.H_{k-1}(\man^{a_{i-1}}) @&gt;{j_{k-1}^{(i)}}&gt;&gt; \cdots
+\end{CD}
+\tag{47}\]</div>
+
+<p>Define three integers, the Betti number of the sublevel set <span class="math-inline" role="math">\(b_k^{(i)}=\dim H_k(\man^{a_i})\)</span>, the dimension of the relative homology group <span class="math-inline" role="math">\(r_k^{(i)}=\dim  H_k(\man^{a_i},\man^{a_{i-1}})\)</span>, and the rank of the connecting homomorphism <span class="math-inline" role="math">\(q_k^{(i)}=\mathrm{rank}\,\delta_k^{(i)}\)</span>. Exactness gives</p>
+
+<div class="math-display" role="math">\[\im \delta_{k+1}^{(i)}=\ker j_k^{(i)},\quad \im j_k^{(i)}=\ker\pi_k^{(i)},\quad\im \pi_k^{(i)}=\ker\delta_k^{(i)}
+\tag{48}\]</div>
+
+<p>Applying the rank–nullity theorem to the three homology groups in the same row gives</p>
+
+<div class="math-display" role="math">\[b_k^{(i-1)}=q_{k+1}^{(i)}+\mathrm{rank}\,j_k^{(i)},\quad b_k^{(i)}=\mathrm{rank}\,j_k^{(i)}+\mathrm{rank}\,\pi_k^{(i)},\quad r_k^{(i)}=\mathrm{rank}\,\pi_k^{(i)}+q_k^{(i)}
+\tag{49}\]</div>
+
+<p>Eliminating the unknowns yields</p>
+
+<div class="math-display" role="math">\[b_k^{(i)}-b_k^{(i-1)}=r_k^{(i)}-\underbrace{q_{k+1}^{(i)}}_\text{mono}-\underbrace{q_k^{(i)}}_\text{epi}
+\tag{50}\]</div>
+
+<p>We can now see two terms that limit how much relative homology contributes to absolute homology. They correspond to the failures of injectivity and surjectivity, respectively, and explain why the Morse inequalities can be strict. Summing over all critical points and substituting <span class="math-inline" role="math">\(b_k^{0}=0\)</span> gives</p>
+
+<div class="math-display" role="math">\[b_k = m_k-q_{k+1}-q_k
+\tag{51}\]</div>
+
+<p>We can now state the final theorem of this chapter, the Morse inequalities.</p>
+
+<aside class="callout callout-math" data-callout="math" aria-label="(1.5.2) Morse inequalities">
+<div class="callout-title"><span class="callout-icon" aria-hidden="true"></span>(1.5.2) Morse inequalities</div>
+<div class="callout-content">
+<p>Let <span class="math-inline" role="math">\(b_k\)</span> be the Betti numbers of a smooth manifold <span class="math-inline" role="math">\(\man\)</span>. Suppose there are <span class="math-inline" role="math">\(m_k\)</span> nondegenerate critical points of index <span class="math-inline" role="math">\(k\)</span> for a smooth Morse function <span class="math-inline" role="math">\(f\)</span> on the manifold. Then the following hold.</p>
+<ul>
+    <li>Weak Morse inequalities <span class="math-display math-display-flow" role="math">\[b_k\leq m_k \tag{52}\]</span></li>
+    <li>Strong Morse inequalities <span class="math-display math-display-flow" role="math">\[\sum_{j=0}^k(-1)^{k-j} b_j\leq\sum_{j=0}^k(-1)^{k-j} m_j \tag{53}\]</span></li>
+    <li>Euler identity <span class="math-display math-display-flow" role="math">\[\chi(\man)=\sum_{j=0}^n(-1)^{j} m_j \tag{54}\]</span></li>
+  </ul>
+</div>
+</aside>
+
+<p><strong>Proof.</strong> Since <span class="math-inline" role="math">\(q_k\geq 0\)</span>, the weak inequalities follow immediately. For the strong inequalities, evaluate the sum</p>
+
+<div class="math-display" role="math">\[\sum_{j=0}^k(-1)^{k-j}(m_j-b_j)=\sum_{j=0}^k(-1)^{k-j}(q_{j+1}+q_{j})=q_{k+1}+(-1)^kq_0
+\tag{55}\]</div>
+
+<p>Since <span class="math-inline" role="math">\(q_{n+1}=q_0=0\)</span> and <span class="math-inline" role="math">\(q_{k+1}\geq 0\)</span>, the strong inequalities follow. In particular, when <span class="math-inline" role="math">\(k\)</span> equals <span class="math-inline" role="math">\(n\)</span>, we obtain equality and recover the Euler characteristic.</p>
+
+<aside class="callout callout-note" data-callout="note" aria-label="A brief note on the Poincaré and Morse polynomials">
+<div class="callout-title"><span class="callout-icon" aria-hidden="true"></span>A brief note on the Poincaré and Morse polynomials</div>
+<div class="callout-content">
+<p>Define two generating functions</p>
+<div class="math-display" role="math">\[\man_f(t)=\sum_{k=0}^n m_k t^k \tag{56}\]</div>
+
+  <div class="math-display" role="math">\[\mathcal{P}_\man(t)=\sum_{k=0}^n b_k t^k \tag{57}\]</div>
+
+  <p>We can summarize the results above as</p>
+
+  <div class="math-display" role="math">\[\man_f(t)=\mathcal{P}_\man(t)+(1+t)\mathcal{Q}(t) \tag{58}\]</div>
+
+  <p>Here <span class="math-inline" role="math">\(\mathcal{Q}(t)\)</span> is a polynomial with nonnegative coefficients. When <span class="math-inline" role="math">\(\mathcal{Q}(t)=0\)</span>, we call <span class="math-inline" role="math">\(f\)</span> a <strong>perfect Morse function</strong>.</p>
+</div>
+</aside>
+
+<hr />
+
+<h2 id="2-morsebott-theory-and-lie-groups">2. Morse–Bott theory and Lie groups</h2>
+<p>The main references for this section are listed below.</p>
+
+<aside class="callout callout-quote" data-callout="quote" aria-label="Quote">
+<div class="callout-title"><span class="callout-icon" aria-hidden="true"></span>Quote</div>
+<div class="callout-content">
+<ul>
+    <li><em>Nondegenerate Critical Manifolds</em>, Raoul Bott, 1953</li>
+    <li><em>An Invitation to Morse Theory (2nd Edition)</em>, Liviu Nicolaescu, 2010</li>
+    <li><em>Topics in Morse Theory: Lecture Notes</em>, Cohen, Iga &amp; Norbury, 2009</li>
+  </ul>
+</div>
+</aside>
+
+<h3 id="20-perturbations-and-symmetry">2.0 Perturbations and symmetry</h3>
+<p>Morse–Bott theory allows a particular kind of degeneracy. Critical points can occur in continuous families forming critical submanifolds. The simple cell attachment argument no longer works, so we cannot apply the CW construction from the previous chapter directly to study the homotopy type of the manifold. One idea is to introduce a small <strong>perturbation</strong> of the smooth function <span class="math-inline" role="math">\(f\)</span>. We want to lift the degeneracy enough for classical Morse theory to apply while retaining as much topological information as possible. The following example shows how a perturbation followed by an application of Morse theory can isolate the contribution of a critical manifold (the degenerate ground states) to the homotopy groups of the ambient manifold.</p>
+
+<aside class="callout callout-math" data-callout="math" aria-label="(2.0.1) Homotopy stability">
+<div class="callout-title"><span class="callout-icon" aria-hidden="true"></span>(2.0.1) Homotopy stability</div>
+<div class="callout-content">
+<p>Let <span class="math-inline" role="math">\(\man\)</span> be a smooth manifold and <span class="math-inline" role="math">\(f:\man\rightarrow \mathbb{R}\)</span> a smooth real-valued function on it satisfying the following conditions.</p>
+<ul>
+    <li><span class="math-inline" role="math">\(\min f=0\)</span>, and the set of minima <span class="math-inline" role="math">\(\man^0=f^{-1}(0)\)</span> is a smooth submanifold.</li>
+    <li>For <span class="math-inline" role="math">\(\forall c\geq 0\)</span>, the sublevel set <span class="math-inline" role="math">\(\man^c=f^{-1}([0,c])\)</span> is compact.</li>
+    <li>Every critical point <span class="math-inline" role="math">\(p\)</span> that is not a minimum has index satisfying <span class="math-inline" role="math">\(\lambda(p)\geq\lambda_0\)</span>.</li>
+  </ul>
+
+  <p>Then the relative homotopy groups vanish in the following range <span class="math-display math-display-flow" role="math">\[\pi_r(\man,\man^0)=0,\quad 0\leq r&lt;\lambda_0 \tag{59}\]</span></p>
+</div>
+</aside>
+
+<p><strong>Proof.</strong> The key observation is that a sufficiently small <span class="math-inline" role="math">\(C^2\)</span> perturbation preserves a lower bound on the Morse index near a degenerate critical point. More precisely, on a compact set <span class="math-inline" role="math">\(K\in\man\setminus\man^0\)</span>, suppose that</p>
+
+<div class="math-display" role="math">\[\lambda_f(p)\geq\lambda_0,\quad p\in\mathrm{Cr}_f\cap K
+\tag{60}\]</div>
+
+<p>Then every smooth function sufficiently close to <span class="math-inline" role="math">\(f\)</span>, say <span class="math-inline" role="math">\(g\)</span>, satisfies</p>
+
+<div class="math-display" role="math">\[\lambda_g(q)\geq\lambda_0,\quad q\in\mathrm{Cr}_g\cap K
+\tag{61}\]</div>
+
+<p>Choose a neighborhood homotopy equivalent to the ground-state manifold, <span class="math-inline" role="math">\(U\simeq\man^0\)</span>. Compactness of the sublevel sets lets us choose a sufficiently small <span class="math-inline" role="math">\(\varepsilon&gt;0\)</span> such that <span class="math-inline" role="math">\(\man^{3\varepsilon}\subset U\)</span>. In a neighborhood of any given <span class="math-inline" role="math">\(\man^{c+2\varepsilon}\)</span>, construct a function <span class="math-inline" role="math">\(g\)</span> with <span class="math-inline" role="math">\(|g-f|&lt;\epsilon\)</span> and only nondegenerate critical points. Denoting its sublevel sets by <span class="math-inline" role="math">\(\man_g^{a}\)</span>, we have</p>
+
+<div class="math-display" role="math">\[\man^0\subset\man_g^{2\varepsilon}\subset\man^{3\varepsilon}\subset U,\quad \man^c\subset\man_g^{c+\varepsilon}
+\tag{62}\]</div>
+
+<p>Applying the cell attachment theorem of classical Morse theory to <span class="math-inline" role="math">\(g\)</span> gives</p>
+
+<div class="math-display" role="math">\[\man_g^{c+\varepsilon}\simeq \man_g^{2\varepsilon}\cup\left(\bigcup_\alpha e^{\lambda_\alpha}\right),\quad\lambda_\alpha\geq\lambda_0
+\tag{63}\]</div>
+
+<p>Attaching cells of dimension at least <span class="math-inline" role="math">\(\lambda_0\)</span> cannot create relative homotopy in degrees below <span class="math-inline" role="math">\(\lambda_0\)</span>, so</p>
+
+<div class="math-display" role="math">\[\pi_r(\man_g^{c+\varepsilon},\man_g^{2\varepsilon})=0,\quad r&lt;\lambda_0
+\tag{64}\]</div>
+
+<p>We now return to the original spaces in two steps. A relative homotopy class <span class="math-inline" role="math">\([h]\in\pi_r(\man,\man^0)\)</span> is represented by a continuous map <span class="math-inline" role="math">\(h:(D^r,S^{r-1})\rightarrow(\man,\man^0)\)</span> taking the interior of the disk into <span class="math-inline" role="math">\(\man\)</span> and its boundary into <span class="math-inline" role="math">\(\man^0\)</span>. Triviality of the relative class means we can deform the map through maps of pairs to a constant map <span class="math-inline" role="math">\(\mathrm{id}:(D^r,S^{r-1})\rightarrow(\man^0,\man^0)\)</span>. Since <span class="math-inline" role="math">\(D^r\)</span> is compact, we can always choose <span class="math-inline" role="math">\(c\)</span> large enough that <span class="math-inline" role="math">\(h(D^r)\subset \man^c\subset \man^{c+\varepsilon}_g\)</span>. By the preceding argument, we can deform the map to one satisfying <span class="math-inline" role="math">\(h_1(D^r)\in \man_g^{2\varepsilon}\)</span>. Using the strong deformation retraction of the tubular neighborhood <span class="math-inline" role="math">\(U\)</span> onto the ground-state manifold, we finally obtain <span class="math-inline" role="math">\(h_2(D^r)\in\man^0\)</span>. This proves</p>
+
+<div class="math-display" role="math">\[\pi_r(\man,\man^0)=0,\quad r&lt;\lambda_0
+\tag{65}\]</div>
+
+<p>The theorem says that high-index critical points contribute no low-degree homotopy relative to the degenerate ground states. In the stable range, the low-degree homotopy groups of the system are determined entirely by the topology of its ground-state manifold. In particular, consider a sequence of systems of increasing dimension <span class="math-inline" role="math">\(N\)</span>. Suppose that critical points away from the ground states acquire more and more unstable directions as the dimension grows, i.e., <span class="math-inline" role="math">\(\lambda_{N\rightarrow\infty}(p\notin \man^0)\rightarrow\infty\)</span>. Their contribution to the homotopy of the system then moves to ever higher degrees. For any fixed degree <span class="math-inline" role="math">\(r\)</span>, we expect that eventually <span class="math-inline" role="math">\(\pi_r(\man)\cong\pi_r(\man^0)\)</span>. This is the key mechanism behind Bott periodicity. Perturbations allowed Milnor to treat some cases with degenerate critical points without invoking Morse–Bott theory at all.</p>
+
+<p>If perturbations can recover the right topological information under suitable conditions, why do we still need Morse–Bott theory? Consider a system protected by a <strong>continuous symmetry</strong>. A perturbation that respects the symmetry may be unable to lift the degeneracy. Suppose a Lie group acts on a manifold <span class="math-inline" role="math">\(\man\)</span> and <span class="math-inline" role="math">\(f(g\cdot x)=f(x),\,\forall g\in G\)</span>. The orbit of a critical point, <span class="math-inline" role="math">\(G\cdot p=\{g\cdot p:\forall g\in G,\,p\in \mathrm{Cr}_f\}\)</span>, then consists entirely of critical points. If we require the perturbing function <span class="math-inline" role="math">\(h\)</span> to respect the symmetry of <span class="math-inline" role="math">\(G\)</span>, i.e., <span class="math-inline" role="math">\(h(g\cdot x)=h(x),\,\forall h\in G\)</span>, the continuous degeneracy persists. Conversely, a critical manifold corresponds to a local continuous symmetry, though this need not extend to a global Lie group action. Lifting the degeneracy thus breaks the symmetry. If the symmetry of the critical manifold is what interests us, the perturbation loses precisely that information. Morse–Bott theory preserves it. We can return to other advantages, such as rigor and convenience, at the end of this section.</p>
+
+<h3 id="21-basic-concepts">2.1 Basic concepts</h3>
+<p>As in classical Morse theory, let <span class="math-inline" role="math">\(\man\)</span> be a smooth manifold and <span class="math-inline" role="math">\(f:\man\rightarrow \mathbb{R}\)</span> a smooth real-valued function on it. Define its <strong>critical set</strong> by</p>
+
+<div class="math-display" role="math">\[\mathrm{Cr}_f=\{p\in\man: \dif f_p=0\}
+\tag{66}\]</div>
+
+<p>Suppose there is a smooth embedding <span class="math-inline" role="math">\(i:\subman\hookrightarrow \man\)</span> such that <span class="math-inline" role="math">\(\subman\)</span> satisfies three conditions. ① It is compact and connected. ② It lies in the critical set, <span class="math-inline" role="math">\(\subman\subseteq \mathrm{Cr}_f\)</span>. ③ For <span class="math-inline" role="math">\(\forall s\in \subman\)</span> we have <span class="math-inline" role="math">\(T_s \subman=\ker \hess_{f,s}\)</span>. We then call <span class="math-inline" role="math">\(\subman\)</span> a <strong>nondegenerate critical submanifold</strong> of <span class="math-inline" role="math">\(f\)</span>, also known as a <strong>Morse–Bott critical manifold</strong>. Nondegeneracy here means that all degenerate directions are tangent to the critical submanifold. This is the <strong>Morse–Bott condition</strong>. For any smooth critical submanifold, <span class="math-inline" role="math">\(T_s \subman\subseteq\ker \hess_{f,s}\)</span> holds automatically. The reverse inclusion is an additional requirement. If the entire critical set of <span class="math-inline" role="math">\(f\)</span> consists of such nondegenerate critical submanifolds, we call <span class="math-inline" role="math">\(f\)</span> a <strong>Morse–Bott function</strong>.</p>
+
+<p>Taking directions transverse to the critical submanifold as fibers gives the <strong>normal bundle</strong> over <span class="math-inline" role="math">\(\subman\)</span>. At a point <span class="math-inline" role="math">\(s\in \subman\)</span>, the fiber is the quotient space <span class="math-inline" role="math">\([v]\in F=T_s\man/T_s\subman\cong\mathbb{R}^{n-d}\)</span> obtained by factoring out tangent directions to the base. Its total space is</p>
+
+<div class="math-display" role="math">\[E\equiv T_\subman \man=\frac{T\man |_\subman}{T\subman}
+\tag{67}\]</div>
+
+<p>The projection <span class="math-inline" role="math">\(\pi:E\rightarrow \subman\)</span> is given by <span class="math-inline" role="math">\((s,[v])\mapsto s\)</span>. In a local trivialization over <span class="math-inline" role="math">\(U\subset \subman\)</span>, the normal bundle takes the form</p>
+
+<div class="math-display" role="math">\[\begin{CD}
+\pi^{-1}(U) @&gt;{\cong}&gt;&gt; U\times\mathbb R^{m-d}\\ @V{\pi}VV @VV{\operatorname{pr}_1}V\\ U @&gt;{\operatorname{id}}&gt;&gt; U
+\end{CD}
+\tag{68}\]</div>
+
+<p>Like the Morse lemma, the Morse–Bott lemma gives an exact normal form near a critical manifold.</p>
+
+<aside class="callout callout-math" data-callout="math" aria-label="(2.1.1) Morse–Bott lemma">
+<div class="callout-title"><span class="callout-icon" aria-hidden="true"></span>(2.1.1) Morse–Bott lemma</div>
+<div class="callout-content">
+<p>Suppose <span class="math-inline" role="math">\(\subman\)</span> is a <span class="math-inline" role="math">\(d\)</span>-dimensional Morse–Bott critical manifold embedded in an ambient manifold <span class="math-inline" role="math">\(\man\)</span> of dimension <span class="math-inline" role="math">\(n\)</span>. In a tubular neighborhood <span class="math-inline" role="math">\(U\)</span>, we can choose local fiber coordinates <span class="math-inline" role="math">\((u,v)\in \mathbb{R}^{\lambda}\times\mathbb{R}^{n-d-\lambda}\)</span> in which the function has the exact expression <span class="math-display math-display-flow" role="math">\[f(s,u,v)=f(s) -\sum_{i=1}^{\lambda}u_i^2 +\sum_{i=\lambda+1}^{n-d}v_i^2 \tag{69}\]</span> The negative normal bundle need not be trivial, so the choice of coordinates may depend on <span class="math-inline" role="math">\(s\)</span>.</p>
+</div>
+</aside>
+
+<p><strong>Proof.</strong> To simplify the argument, fix a Riemannian metric on <span class="math-inline" role="math">\(\man\)</span>. It remains to establish the existence of the coordinate change. We can now identify the quotient normal bundle with the orthogonal normal bundle</p>
+
+<div class="math-display" role="math">\[E=T_\subman\man\cong(T\subman)^\perp
+\tag{70}\]</div>
+
+<p>First, for the submanifold <span class="math-inline" role="math">\(\subman\)</span> of <span class="math-inline" role="math">\(\man\)</span>, replace its tubular neighborhood <span class="math-inline" role="math">\(U\)</span> by a neighborhood of the zero section in its normal bundle, denoted by <span class="math-inline" role="math">\(U_0\)</span>. The tubular neighborhood theorem gives a diffeomorphism <span class="math-inline" role="math">\(\psi: U_0\rightarrow U,\,U_0\subset E ,U\subset \man\)</span> satisfying <span class="math-inline" role="math">\(\psi(s,0)=s\)</span>. Define the pullback <span class="math-inline" role="math">\(F=f\circ \psi\)</span>. It satisfies <span class="math-inline" role="math">\(F(s,0)=0,\,\dif F(s,0)=0\)</span>, where we have assumed without loss of generality that <span class="math-inline" role="math">\(f(s)=0\)</span>. Apply Taylor’s theorem with integral remainder again, expanding the pullback only along the fibers</p>
+
+<div class="math-display" role="math">\[F(s,w)=\int_0^1 \dif t\,(1-t)D_w^2(s,tw)[w,w]\equiv \frac{1}{2}B(s,w)[w,w]
+\tag{71}\]</div>
+
+<p>Here <span class="math-inline" role="math">\(B(s,w)\)</span> is a symmetric bilinear form that reduces on the zero section to the Hessian <span class="math-inline" role="math">\(B(s,0)=(\hess_{f,s})_{E_s}\)</span>. The Morse–Bott condition ensures that the restriction to the fiber directions is nondegenerate. As before, we may assume</p>
+
+<div class="math-display" role="math">\[B(s,0)/2=( \underbrace{-1,\ldots,-1}_{\lambda}, \underbrace{1,\ldots,1}_{n-d-\lambda})
+\tag{72}\]</div>
+
+<p>This is exactly the kind of quadratic expression we encountered in the proof of the Morse lemma. Its coefficients still depend on the fiber coordinates <span class="math-inline" role="math">\(w\)</span>, but the same local diffeomorphism removes that dependence. Denoting the change of coordinates by <span class="math-inline" role="math">\(\phi(s,w)=(s,L(s,w)w)=(s,z)\)</span> and composing with the tubular neighborhood diffeomorphism, we obtain</p>
+
+<div class="math-display" role="math">\[(f\circ\psi\circ\phi^{-1})(s,z)=\frac{1}{2}B(s,0)[z,z]
+\tag{73}\]</div>
+
+<p>Split the fiber coordinates into two groups according to the signs of the eigenvalues of <span class="math-inline" role="math">\(B(s,0)\)</span>, writing <span class="math-inline" role="math">\(z=(u,v)\in E_s^-\oplus E_s^+\)</span>. Over the base <span class="math-inline" role="math">\(\subman\)</span>, the two families of subspaces form the <strong>negative normal bundle</strong> and the <strong>positive normal bundle</strong>, respectively. The fiber dimension <span class="math-inline" role="math">\(\lambda\)</span> of the negative normal bundle is the index of the critical manifold.</p>
+
+<h3 id="22-the-morsebott-inequalities">2.2 The Morse–Bott inequalities</h3>
+<p>With a local normal form near the critical submanifold, we can study cell attachment and the resulting changes in homology. Following the intuition of classical Morse theory, we attach a <span class="math-inline" role="math">\(\lambda\)</span>-cell for each point of the critical submanifold and show that the resulting space has the homotopy type of the upper sublevel set. Deformation retraction and excision then tell us how relative homology changes. The new feature is that the cells together form a fiber bundle over the critical submanifold, whose homology can be more complicated than that of a single cell. For the negative normal bundle, define the <strong>disk bundle</strong></p>
+
+<div class="math-display" role="math">\[D(E^-)\equiv\{(s,u)\in E^-:\|u\|\leq1\}
+\tag{74}\]</div>
+
+<p>and the <strong>sphere bundle</strong></p>
+
+<div class="math-display" role="math">\[\partial D(E^-)= S(E^-) \equiv\{(s,u)\in E^-:\|u\|=1\}
+\tag{75}\]</div>
+
+<aside class="callout callout-math" data-callout="math" aria-label="(2.1.2) Disk bundle attachment theorem">
+<div class="callout-title"><span class="callout-icon" aria-hidden="true"></span>(2.1.2) Disk bundle attachment theorem</div>
+<div class="callout-content">
+<p>Let <span class="math-inline" role="math">\(\subman\)</span> be a Morse–Bott critical manifold of <span class="math-inline" role="math">\(f\)</span> of index <span class="math-inline" role="math">\(\lambda\)</span>, and let <span class="math-inline" role="math">\(f(\subman)=c\)</span>. Suppose that for some <span class="math-inline" role="math">\(\varepsilon&gt;0\)</span> the set <span class="math-inline" role="math">\(f^{-1}[c-\varepsilon,c+\varepsilon]\)</span> is compact and contains no critical manifold other than <span class="math-inline" role="math">\(\subman\)</span>. Then for sufficiently small <span class="math-inline" role="math">\(\varepsilon\)</span>, the sublevel set <span class="math-inline" role="math">\(\man^{c+\varepsilon}\)</span> is <strong>homotopy equivalent</strong> to the space obtained from <span class="math-inline" role="math">\(\man^{c-\varepsilon}\)</span> by attaching the disk bundle <span class="math-inline" role="math">\(D(E^-)\)</span>, i.e., <span class="math-inline" role="math">\(\man^{c+\varepsilon}\simeq\man^{c-\varepsilon}\cup D(E^-)\)</span>.</p>
+</div>
+</aside>
+
+<p><strong>Proof.</strong> For radius <span class="math-inline" role="math">\(\sqrt{\varepsilon}\)</span>, define the negative normal disk bundle <span class="math-inline" role="math">\(D_\varepsilon(E^-)\)</span> and its corresponding sphere bundle <span class="math-inline" role="math">\(S_\varepsilon(E^-)=\partial D_\varepsilon(E^-)\)</span>. Since <span class="math-inline" role="math">\(D_\varepsilon\cap \man^{c-\varepsilon}=S_\varepsilon\hookrightarrow \man^{c-\varepsilon}\)</span> still holds, the proof proceeds exactly as in Theorem (1.3.3).</p>
+
+<p>Applying excision and deformation retraction as before gives the relative homology groups</p>
+
+<div class="math-display" role="math">\[H_k(\man^{c+\varepsilon},\man^{c-\varepsilon})\cong H_k(D(E^-),S(E^-))
+\tag{76}\]</div>
+
+<p>To compute these groups, we first state the homological version of the Thom isomorphism theorem without proof.</p>
+
+<aside class="callout callout-math" data-callout="math" aria-label="(2.1.3) Thom isomorphism">
+<div class="callout-title"><span class="callout-icon" aria-hidden="true"></span>(2.1.3) Thom isomorphism</div>
+<div class="callout-content">
+<p>Let <span class="math-inline" role="math">\(\pi:E\rightarrow B\)</span> be a real vector bundle of rank <span class="math-inline" role="math">\(r\)</span>, orientable over the coefficient field <span class="math-inline" role="math">\(\mathbb{F}\)</span>. Then there exists a Thom class <span class="math-inline" role="math">\(\tau\in H^r(E,E\setminus B;\mathbb{F})\)</span> such that the map <span class="math-display math-display-flow" role="math">\[\begin{aligned}H_k(E,E\setminus B;\mathbb{F})&amp; \rightarrow H_{k-r}(B;\mathbb{F})\\z&amp;\mapsto\pi_*(\tau\frown z)\end{aligned} \tag{77}\]</span> is an <strong>isomorphism</strong>, where <span class="math-inline" role="math">\(\frown\)</span> denotes the cap product. We write <span class="math-inline" role="math">\(H_k(E,E\setminus B;\mathbb{F}) \cong H_{k-r}(B;\mathbb{F})\)</span>.</p>
+</div>
+</aside>
+
+<p>Roughly speaking, the fibers of an orientable real vector bundle thicken the base without introducing new homological information. Collapsing the sphere bundle to a point gives a description of the relative homology in terms of the absolute homology of the base, shifted by <span class="math-inline" role="math">\(r\)</span> degrees. In particular, for a trivial bundle, the Thom isomorphism reduces to the Künneth formula, <span class="math-inline" role="math">\(H_k(E=F\times B;\mathbb{F})\cong H_r(F;\mathbb{F})\otimes H_{k-r}(B;\mathbb{F})\cong H_{k-r}(B;\mathbb{F})\)</span>. To apply the Thom isomorphism to the disk and sphere bundle pair, we must identify its relative homology with that of the pair in the theorem. Consider the natural inclusion <span class="math-inline" role="math">\(j:(D(E),S(E))\hookrightarrow (E,E\setminus B)\)</span>. Along the fibers, <span class="math-inline" role="math">\(E\)</span> and <span class="math-inline" role="math">\(E\setminus B\)</span> retract onto <span class="math-inline" role="math">\(D(E)\)</span> and <span class="math-inline" role="math">\(S(E)\)</span>, respectively. Thus <span class="math-inline" role="math">\(H_k(D(E))\cong H_k(E)\)</span> and <span class="math-inline" role="math">\(H_k(S(E))\cong H_k(E\setminus B)\)</span>. We obtain the commutative diagram</p>
+
+<div class="math-display" role="math">\[\begin{CD} H_k(S(E)) @&gt;&gt;&gt; H_k(D(E)) @&gt;&gt;&gt; H_k(D(E),S(E)) @&gt;&gt;&gt; H_{k-1}(S(E)) @&gt;&gt;&gt; H_{k-1}(D(E))\\ 
+@V{\cong}VV @V{\cong}VV @V{j_*}VV @V{\cong}VV @V{\cong}VV\\ 
+H_k(E\setminus B) @&gt;&gt;&gt; H_k(E) @&gt;&gt;&gt; H_k(E,E\setminus B) @&gt;&gt;&gt; H_{k-1}(E\setminus B) @&gt;&gt;&gt; H_{k-1}(E) \end{CD}
+\tag{78}\]</div>
+
+<p>By the five lemma, the middle map induced by inclusion is also an isomorphism, i.e., <span class="math-inline" role="math">\(H_k(E,E\setminus B)\cong H_k(D(E),S(E))\)</span>. Applying the theorem to the negative normal bundle finally gives</p>
+
+<div class="math-display" role="math">\[H_k(\man^{c+\varepsilon},\man^{c-\varepsilon})\cong H_k(D(E^-),S(E^-))\cong H_{k-\lambda}(\subman)
+\tag{79}\]</div>
+
+<p>Thus in degree <span class="math-inline" role="math">\(k\)</span> the critical submanifold contributes its Betti number of degree <span class="math-inline" role="math">\((k-\lambda)\)</span>, namely <span class="math-inline" role="math">\(b_{k-\lambda}(\subman)\)</span>, to the relative homology of successive sublevel sets. Following the proof of the Morse inequalities, let the critical submanifold <span class="math-inline" role="math">\(\subman_\alpha\)</span> have index <span class="math-inline" role="math">\(\lambda_\alpha\)</span> and Poincaré polynomial</p>
+
+<div class="math-display" role="math">\[\mathcal{P}_{\subman_\alpha}(t)=\sum_{k\geq 0}b_k(\subman_\alpha) t^k
+\tag{80}\]</div>
+
+<p>We obtain the <strong>polynomial form of the Morse–Bott inequalities</strong></p>
+
+<div class="math-display" role="math">\[\sum_\alpha t^{\lambda_\alpha} \mathcal{P}_{\subman_\alpha}(t) = \mathcal{P}_\man(t)+(1+t)\mathcal{Q}(t)
+\tag{81}\]</div>
+
+<p>where <span class="math-inline" role="math">\(\mathcal{Q}(t)\)</span> is a polynomial with nonnegative coefficients. For an isolated critical point, we simply take <span class="math-inline" role="math">\(\mathcal{P}_{\subman_\alpha}=1\)</span>. Comparing coefficients of like powers gives the coefficient form of the Morse–Bott inequalities.</p>
+
+<aside class="callout callout-math" data-callout="math" aria-label="(2.1.4) Morse–Bott inequalities">
+<div class="callout-title"><span class="callout-icon" aria-hidden="true"></span>(2.1.4) Morse–Bott inequalities</div>
+<div class="callout-content">
+<p>Let <span class="math-inline" role="math">\(b_k(\man)\)</span> be the Betti numbers of a smooth manifold <span class="math-inline" role="math">\(\man\)</span>, and let <span class="math-inline" role="math">\(f\)</span> be a smooth real-valued function on it. Suppose <span class="math-inline" role="math">\(f\)</span> is a Morse–Bott function whose critical set consists of critical manifolds with Betti numbers <span class="math-inline" role="math">\(b_k(\subman_\alpha)\)</span>. Then the following hold.</p>
+<ul>
+    <li>Weak Morse inequalities <span class="math-display math-display-flow" role="math">\[b_k(\man)\leq \sum_{\alpha}b_{k-\lambda_\alpha} (\subman_\alpha) \tag{82}\]</span></li>
+    <li>Strong Morse inequalities <span class="math-display math-display-flow" role="math">\[\sum_{j=0}^k(-1)^{k-j} b_j(\man)\leq\sum_{j=0}^k(-1)^{k-j} \sum_\alpha b_{j-\lambda_\alpha}(\subman_\alpha) \tag{83}\]</span></li>
+    <li>Euler identity <span class="math-display math-display-flow" role="math">\[\chi(\man)=\sum_{\alpha}(-1)^{\lambda_\alpha} \chi(\subman_\alpha) \tag{84}\]</span>
+The Euler identity holds even without orientability of the negative normal bundle. To prove it, take <span class="math-inline" role="math">\(\mathbb{F}=\mathbb{Z}_2\)</span>.</li>
+  </ul>
+</div>
+</aside>
+
+    </div>
+  </article>
+</div>
+
+    </main>
+
+    <footer class="site-footer">
+  <div class="footer-grid">
+    <div>
+      <h5>About</h5>
+      <p>
+        Junda Wang<br>
+        PhD Candidate<br>
+        EPFL<br>
+        Laboratory of Wave Engineering
+      </p>
+    </div>
+    <div>
+      <h5>Contact</h5>
+      <p>
+        <a href="mailto:junda.wang@epfl.ch">junda.wang@epfl.ch</a><br>
+        <a href="https://github.com/dage2001">GitHub</a>
+      </p>
+    </div>
+    <div>
+      <h5>Links</h5>
+      <p>
+        
+        <a href="https://orcid.org/0009-0005-9998-7275">ORCID 0009-0005-9998-7275</a>
+      </p>
+    </div>
+  </div>
+  <div class="footer-grid">
+    <div class="footer-copyright" style="grid-column: 1 / -1;">
+      &copy; 2026 Junda Wang
+    </div>
+  </div>
+</footer>
+
+<script src="/assets/javascript/bootstrap/bootstrap.bundle.min.js"></script>
+<script src="/assets/js/site.js?v=1797534561"></script>
+
+<div id="mermaid-config" hidden data-site="{&quot;theme&quot;:&quot;base&quot;}" data-page="null"></div>
+<script type="module" src="/assets/js/mermaid.js?v=1797534561"></script>
+
+
+
+    
+    <!-- Cloudflare Web Analytics -->
+    <script type="module" src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "9d70c4e221d94625b6b13ed5736bcbce"}'></script>
+    <!-- End Cloudflare Web Analytics -->
+    
+
+  </body>
+
+</html>
