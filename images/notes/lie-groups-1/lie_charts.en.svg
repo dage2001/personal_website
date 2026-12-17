@@ -1,0 +1,39 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="720" height="461" viewBox="0 0 720 461" role="img" aria-labelledby="title">
+<title id="title">Two coordinate images of the overlap W. The transition map takes j-coordinates on the right to i-coordinates on the left.</title>
+<defs>
+<style>
+text{font-size:22px;font-family: 'Times New Roman','Cambria','Microsoft YaHei',serif;fill:#243748;text-anchor:middle}
+.zh{font-size:16px;font-family:Arial,sans-serif}
+.small{font-size:16px}.var{font-style:italic}.major{font-size:26px}.blue{fill:#28649d}.green{fill:#24755f}.red{fill:#b54b2d}
+</style>
+<marker id="a1" markerWidth="8" markerHeight="8" refX="7.5" refY="4" orient="auto" markerUnits="strokeWidth"><path d="M0 1L8 4 0 7 2 4Z" fill="#3973ae"/></marker><marker id="a2" markerWidth="8" markerHeight="8" refX="7.5" refY="4" orient="auto" markerUnits="strokeWidth"><path d="M0 1L8 4 0 7 2 4Z" fill="#38876f"/></marker><marker id="a3" markerWidth="8" markerHeight="8" refX="7.5" refY="4" orient="auto" markerUnits="strokeWidth"><path d="M0 1L8 4 0 7 2 4Z" fill="#bf5536"/></marker>
+</defs>
+<rect width="100%" height="100%" fill="white"/>
+<path d="M90 139Q128 5 278 27C425 57 498 -11 636 85L602 190C474 132 318 223 207 172Q130 139 90 139Z" fill="#f5f7f9" stroke="#98a8b3" stroke-width="1.4"/>
+<text x="128" y="121" class="var major">M</text>
+<path d="M319 112Q319 79 359 60C303 32 195 50 188 99C177 175 293 169 366 147Q319 142 319 112Z" fill="#dcebf7" stroke="#3973ae" stroke-width="2"/>
+<path d="M359 60C428 32 540 19 539 89C539 138 423 137 366 147Q412 121 402 94Q395 72 359 60Z" fill="#d9eee6" stroke="#38876f" stroke-width="2"/>
+<path d="M359 60Q395 72 402 94Q412 121 366 147Q319 142 319 112Q319 79 359 60Z" fill="#fbe4d4" stroke="#bf5536" stroke-width="1.8"/>
+<text x="256" y="105" class="var blue major">Uᵢ</text><text x="467" y="93" class="var green major">Uⱼ</text>
+<text x="360" y="88" class="red var">W</text><text x="382" y="106" class="var">p</text>
+<g stroke="#b9c3cb" fill="none" stroke-width="1.4">
+<path d="M26 393H275M49 414V273M445 393H694M468 414V273"/>
+</g>
+<text x="70" y="276">ℝⁿ</text><text x="489" y="276">ℝⁿ</text>
+<path d="M70 346C63 291 158 265 207 283S278 364 212 376S79 396 70 346Z" stroke="#3973ae" stroke-width="2" fill="#dcebf7"/>
+<path d="M490 344Q518 272 605 280Q671 289 672 339Q641 391 533 378Q484 369 490 344Z" stroke="#38876f" stroke-width="2" fill="#d9eee6"/>
+<g fill="#fbe4d4" stroke="#bf5536" stroke-width="1.7">
+<path d="M157 312Q191 278 213 301Q259 335 218 354Q193 364 161 347Q148 331 157 312Z"/>
+<path d="M511 341Q518 301 561 299Q607 295 581 340Q557 364 522 361Z"/></g>
+<g fill="none" stroke-width="2.2">
+<path d="M355 113Q220 170 194 318" stroke="#3973ae" marker-end="url(#a1)"/>
+<path d="M365 113Q509 140 545 318" stroke="#38876f" marker-end="url(#a2)"/>
+<path d="M536 329Q378 387 203 329" stroke="#bf5536" marker-end="url(#a3)"/></g>
+<g fill="#273945"><circle cx="360" cy="110" r="4.5"/><circle cx="193" cy="327" r="4.5"/><circle cx="546" cy="327" r="4.5"/></g>
+<text x="211" y="220" class="blue var major">φᵢ</text><text x="532" y="203" class="green var major">φⱼ</text>
+<text x="113" y="352" class="blue var">Uᵢ′</text><text x="635" y="341" class="green var">Uⱼ′</text>
+<text x="174" y="326" class="var">xᵢ</text><text x="565" y="325" class="var">xⱼ</text>
+<text x="369" y="336" class="red var major">φᵢⱼ</text>
+<text x="166" y="433" class="red var">φᵢ(W)</text><text x="575" y="433" class="red var">φⱼ(W)</text>
+</svg>
+
