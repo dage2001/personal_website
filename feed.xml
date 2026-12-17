@@ -24,7 +24,7 @@
     </item>
     
     <item>
-      <title>[Notes] Morse–Bott Theory</title>
+      <title>[Learnings] Morse–Bott Theory</title>
       <description>0. Introduction 0.1 A little history The American mathematician Marston Morse developed Morse theory in the 1920s to study variational problems and geodesics. It grew into a way of studying the topology of a manifold through the critical points of a smooth function and their indices. In 1954, the Hungarian-American mathematician Raoul Bott extended the theory to continuous families of critical points forming submanifolds. This gave rise to Morse–Bott theory, whose techniques Bott used to prove his celebrated periodicity theorem. An algebraic formulation gradually emerged in the form of Morse–Bott homology, which uses gradient flows to construct a chain complex....</description>
       <pubDate>Tue, 15 Dec 2026 00:00:00 +0000</pubDate>
       <link>https://jordan-wang.win/notes/notes-on-morse-bott-theory/</link>
