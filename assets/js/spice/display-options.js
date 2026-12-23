@@ -29,18 +29,19 @@ export function displayMask(circuit,{bulk,sources,unused:showUnused}){
   const referenced=new Set(circuit.components.flatMap(c=>[...c.controlSources||[],...c.coupledInductors||[]]));
   for(const c of circuit.components)for(const ref of c.value.matchAll(/\bI[x]?\(([^)]+)\)/gi))referenced.add(ref[1]);
   for(const c of circuit.components){
+    // Subcircuit interfaces remain readable even for NC or unused formals.
+    if(c.block||c.kind==='PORT')continue;
     const entries=Object.entries(c.terminals),name=c.layoutLabel||c.name;
     const explicitlyUnused=unused(name)||/^[a-z](?:unused|nc|dnp)\d*$/i.test(name);
     const isolated=entries.length&&entries.every(([,n])=>n!=='0'&&circuit.nodes[n].terminals.length===1)&&!referenced.has(c.name);
     if(!showUnused&&(explicitlyUnused||isolated))parts.add(c.name);
     if(!sources&&sourceKind(c))replacements.set(c.name,sourceKind(c));
     for(const [i,[pin,node]]of entries.entries()){
-      const formal=c.block?.ports.find(p=>p.pin===pin),net=circuit.nodes[node];
+      const net=circuit.nodes[node];
       const fn=c.kind==='A'&&aPins[c.value.split(/\s+/)[0].toUpperCase()];
-      const nc=unused(formal?.name)||unused(formal?.label)||unused(c.pinLabels?.[i])||unused(net.displayName.split('/').at(-1));
-      const unconnected=formal&&!formal.implicit&&(net.terminals.length===1&&node!=='0'||formal.unused);
+      const nc=unused(c.pinLabels?.[i])||unused(net.displayName.split('/').at(-1));
       const noPin=fn&&!Object.hasOwn(fn,i+1);
-      if(parts.has(c.name)||!bulk&&c.kind==='M'&&pin==='B'||!showUnused&&(unconnected||noPin||nc)||replacements.has(c.name)&&node==='0'){
+      if(parts.has(c.name)||!bulk&&c.kind==='M'&&pin==='B'||!showUnused&&(noPin||nc)||replacements.has(c.name)&&node==='0'){
         pins.add(pinId(c.name,pin));affected.add(node);
       }
     }

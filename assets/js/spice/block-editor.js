@@ -1,4 +1,4 @@
-import {shapes,editBlock} from './block-geometry.js';
+import {shapes,editBlock,moveBlockPin,snapBlockPin} from './block-geometry.js';
 const ns='http://www.w3.org/2000/svg';
 function make(tag,attrs){
   const e=document.createElementNS(ns,tag);
@@ -78,12 +78,30 @@ export function blockEditor(preview,$,state,select,render,message){
       const y=n.y+n.height*(key.includes('n')?0:key.includes('s')?1:.5);
       layer.append(make('rect',{x:x-size/2,y:y-size/2,width:size,height:size,'data-resize':key,'vector-effect':'non-scaling-stroke',style:'cursor:'+key+'-resize','pointer-events':'all'}));
     }
+    // Pin grips are round. Move coincident square resize handles outside the edge.
+    for(const h of layer.querySelectorAll('[data-resize]')){
+      const key=h.dataset.resize;
+      if(key.length!==1)continue;
+      const x=+h.getAttribute('x')+size/2,y=+h.getAttribute('y')+size/2;
+      if(n.ports.some(p=>Math.hypot(p.x-x,p.y-y)<size*1.4)){
+        h.dataset.offset=key;h.setAttribute('transform',offset(key,size));
+      }
+    }
+    for(const p of n.ports){
+      const grip=make('circle',{cx:p.x,cy:p.y,r:size*.55,'data-block-pin':p.pin,
+        fill:'#36775b',stroke:'white','stroke-width':1.5,'vector-effect':'non-scaling-stroke',
+        style:'cursor:grab','pointer-events':'all'});
+      const title=make('title',{});
+      title.textContent='Drag pin '+(svg.getElementById('cell_'+n.id).querySelector('[data-grid-pin-label="'+CSS.escape(p.pin)+'"]')?.textContent||p.pin);
+      grip.append(title);layer.append(grip);
+    }
     svg.append(layer);
   }
+  const offset=(key,size)=>'translate('+((key==='w'?-1:key==='e'?1:0)*size*1.5)+' '+((key==='n'?-1:key==='s'?1:0)*size*1.5)+')';
   const point=(event,svg)=>new DOMPoint(event.clientX,event.clientY).matrixTransform(svg.getScreenCTM().inverse());
   const stop=e=>{e.preventDefault();e.stopImmediatePropagation();};
   function choose(e){
-    const {n}=state(),id=e.target.closest('[data-instance]')?.dataset.editorComponent;
+    const {n}=state(),id=e.target.closest('[data-instance]')?.dataset.editorComponent||(e.target.closest('[data-block-handles]')?n?.id:null);
     if(!n&&id)select(id);
     else if(n&&!id&&!e.target.dataset.resize)select('');
     return id&&id===state().n?.id;
@@ -91,14 +109,23 @@ export function blockEditor(preview,$,state,select,render,message){
   preview.addEventListener('pointerdown',e=>{
     const {active,n,svg}=state();if(!active||e.shiftKey||e.button!==0)return;
     stop(e);close();preview.focus({preventScroll:true});
-    const dir=e.target.dataset.resize;
-    if(!dir||!n){choose(e);return;}
-    drag={dir,start:point(e,svg),pointer:e.pointerId};
+    const dir=e.target.dataset.resize,pin=e.target.dataset.blockPin;
+    if((!dir&&!pin)||!n){choose(e);return;}
+    drag={dir,pin,start:point(e,svg),pointer:e.pointerId};
     preview.setPointerCapture(e.pointerId);
   },true);
   preview.addEventListener('pointermove',e=>{
     if(!drag||e.pointerId!==drag.pointer)return;
     stop(e);const {n,svg,scene}=state(),p=point(e,svg),{dir,start}=drag;
+    if(drag.pin){
+      const grip=svg.querySelector('[data-block-pin="'+CSS.escape(drag.pin)+'"]');
+      const target=snapBlockPin(n,p,scene.step);
+      drag.target=target;
+      grip.setAttribute('cx',target.x);grip.setAttribute('cy',target.y);
+      grip.setAttribute('fill',n.ports.some(q=>q.pin!==drag.pin&&q.x===target.x&&q.y===target.y)?'#ba493a':'#1465aa');
+      grip.style.cursor='grabbing';grip.parentNode.append(grip);
+      return;
+    }
     const d=scene.snap({x:p.x-start.x,y:p.y-start.y});
     const x=n.x+(dir.includes('w')?Math.min(d.x,n.width-48):0),y=n.y+(dir.includes('n')?Math.min(d.y,n.height-48):0);
     const width=Math.max(48,n.width+n.x-x+(dir.includes('e')?d.x:0)),height=Math.max(48,n.height+n.y-y+(dir.includes('s')?d.y:0));
@@ -108,7 +135,14 @@ export function blockEditor(preview,$,state,select,render,message){
   },true);
   preview.addEventListener('pointerup',e=>{
     if(!drag||drag.pointer!==e.pointerId)return;
-    stop(e);const {box}=drag;drag=null;if(box)commit(box,state().n.blockShape||'rounded');
+    stop(e);const {box,pin,target}=drag;drag=null;
+    if(pin&&target){
+      const {scene,base,n}=state();
+      try{
+        if(moveBlockPin(scene,base,n.id,pin,target))message('Moved '+n.id+'.'+pin+' to '+target.side.toLowerCase()+'.');
+      }catch(error){message(error.message,{severity:'warning'});}
+      render();
+    }else if(box)commit(box,state().n.blockShape||'rounded');
   },true);
   preview.addEventListener('pointercancel',()=>{if(drag)render();},true);
   preview.addEventListener('contextmenu',e=>{
@@ -124,7 +158,9 @@ export function blockEditor(preview,$,state,select,render,message){
   function rescale(){
     const {svg,active}=state();if(!active||!svg||drag)return;
     const m=svg.getScreenCTM(),size=10/Math.hypot(m.a,m.b);
+    for(const grip of svg.querySelectorAll('[data-block-pin]'))grip.setAttribute('r',size*.55);
     for(const h of svg.querySelectorAll('[data-resize]')){
+      if(h.dataset.offset)h.setAttribute('transform',offset(h.dataset.offset,size));
       const delta=(+h.getAttribute('width')-size)/2;
       h.setAttribute('x',+h.getAttribute('x')+delta);h.setAttribute('y',+h.getAttribute('y')+delta);
       h.setAttribute('width',size);h.setAttribute('height',size);
