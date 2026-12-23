@@ -52,6 +52,7 @@ export function mountToolIcons(root){
   }
   apply(root.querySelector('#spice-label-edit'),labels);
   apply(root.querySelector('#spice-group'),group);
+  apply(root.querySelector('#spice-block-edit'),'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="4" width="14" height="16" rx="2"/><path d="M2 8h3M2 16h3M19 8h3M19 16h3M9 14l6-6M11 8h4v4"/></svg>');
   apply(root.querySelector('#spice-layout-brush'),paintbrush);
   apply(root.querySelector('#spice-interactive'),edit);
   apply(root.querySelector('#spice-flywire'),flywires);

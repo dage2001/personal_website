@@ -173,3 +173,12 @@
 .spice-settings select{padding:1px 4px}
 .spice-is-fullscreen #spice-details-content .spice-settings{padding:0;gap:6px}
 .spice-is-fullscreen .spice-settings fieldset{gap:6px 12px}
+
+/* Isolate the active block without changing exported styles. */
+.spice-preview[data-tool-mode=symbol] [data-editor-component]{cursor:default}
+.spice-preview[data-tool-mode=symbol] [data-instance]{cursor:pointer}
+.spice-preview[data-isolating] svg > :is([data-net],[data-airwires],[data-editor-component]:not([data-block-active]),[data-layout-brush-layer]){opacity:.18;pointer-events:none}
+.spice-preview[data-isolating] [data-editor-component]:not([data-block-active]) *{pointer-events:none!important}
+.spice-preview[data-isolating] [data-block-active] .subckt-body{stroke:#36775b}
+.spice-app #spice-shape-menu:not([hidden]){display:flex;gap:4px;position:fixed;z-index:1100;padding:5px;border:1px solid var(--spice-border);border-radius:9px;background:var(--bg-card,#fff);box-shadow:0 4px 18px #233d3226}
+.spice-app #spice-shape-menu button[aria-pressed=true]{background:#e2eee7;color:#26553d;border-color:#619475}

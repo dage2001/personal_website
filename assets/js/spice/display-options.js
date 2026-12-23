@@ -168,6 +168,6 @@ export function applyDisplay(svg,circuit,options,labels){
   }
   for(const {node,owner,id}of targets(svg)){
     const c=byName.get(owner);
-    if(hidden.has(id)||options.verbosity<labelLevel(c,node)||node.classList.contains('pin-label')&&!node.hasAttribute('data-layout-label')&&mask.pins.has(pinId(owner,node.textContent)))hide(node);
+    if(hidden.has(id)||(!(c?.block&&node.hasAttribute('data-grid-pin-label'))&&options.verbosity<labelLevel(c,node))||node.classList.contains('pin-label')&&!node.hasAttribute('data-layout-label')&&mask.pins.has(pinId(owner,node.textContent)))hide(node);
   }
 }

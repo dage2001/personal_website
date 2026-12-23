@@ -147,6 +147,7 @@ if (root) {
     if(!busy&&svgText)sheetViews.set(focus,{...view});
     preview.querySelector('svg')?.setAttribute('viewBox', `${view.x} ${view.y} ${view.w} ${view.h}`);
     const svg=preview.querySelector('svg');if(svg)showCoordinateGrid(svg,displayGridStep(),$('show-grid').checked,view);
+    editor?.rescaleHandles();
     $('zoom-level').textContent = Math.round(full.w / view.w * 100) + '%';
   }
   const gridViewportObserver=new ResizeObserver(()=>{const svg=preview.querySelector('svg');if(svg)showCoordinateGrid(svg,displayGridStep(),$('show-grid').checked,view);});gridViewportObserver.observe(preview);
@@ -224,7 +225,7 @@ if (root) {
   preview.addEventListener('pointercancel', () => {drag=null;});
   preview.addEventListener('keydown', event => {
     const block=event.target.closest('[data-instance]');
-    if(block&&!editor?.layoutBrushActive()&&!editor?.labelEditing()&&(event.key==='Enter'||event.key===' ')){event.preventDefault();selectedInstance=block.dataset.instance;route(selectedInstance);return;}
+    if(block&&$('edit-tool').value!=='symbol'&&!editor?.layoutBrushActive()&&!editor?.labelEditing()&&(event.key==='Enter'||event.key===' ')){event.preventDefault();selectedInstance=block.dataset.instance;route(selectedInstance);return;}
     if (event.key === '+' || event.key === '=') zoom(.8);
     else if (event.key === '-') zoom(1.25);
     else if (event.key.toLowerCase() === 'f') {view={...full};setView();}

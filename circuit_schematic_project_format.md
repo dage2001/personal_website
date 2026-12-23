@@ -8,7 +8,8 @@ Project files are UTF-8 JSON with `format: "spice-viewer-project"` and `version:
 
 - Original netlist and uploaded library texts.
 - Drawing settings, display grid, grid visibility and the current Edit or Text mode.
-- The `display` object records `bulk`, `sources`, `unused` and `verbosity`. Levels 0 through 4 show no text, transistor references, all device references, references with values, and all labels including pin names, respectively. Display filters affect the preview and SVG only. ASC and Bundle use the complete electrical circuit.
+- The `display` object records `bulk`, `sources`, `unused` and `verbosity`. Level 0 retains only subcircuit block pin names. Levels 1 through 4 add transistor references, all device references, values and remaining labels in turn. Explicitly deleted labels and hidden unused pins stay hidden. Display filters affect the preview and SVG only. ASC and Bundle use the complete electrical circuit.
+- An edited subcircuit symbol stores its per-instance `blockShape` (`rectangle`, `rounded`, `circle` or `triangle`) and its grid-aligned dimensions in the component snapshot. The loader checks the pin positions against the original block interface at this size. SVG preserves the selected outline. LTspice exports retain rectangular block outlines and the electrical pin mapping.
 - In Text mode, Delete or Backspace hides a selected label. Reset labels restores the original text and positions on this sheet. Undo and redo work for both operations. The per-label `hidden` flag survives reopening. An `automatic` label retains custom placement and follows the netlist value.
 - Current instance path, pan and zoom, and saved viewports of visited sheets.
 - Node colors and automatic palette assignments.
