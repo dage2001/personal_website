@@ -34,18 +34,28 @@ import paintbrush from './icons/paintbrush.svg?raw';
 import edit from './icons/square-pen.svg?raw';
 import flywires from './icons/flywires.svg?raw';
 import generate from './icons/pencil-ruler.svg?raw';
+import type from './icons/type.svg?raw';
+import size from './icons/case-sensitive.svg?raw';
+import verbosity from './icons/list-filter.svg?raw';
+import trash from './icons/trash-2.svg?raw';
+import resetLabels from './icons/rotate-ccw.svg?raw';
 export function mountToolIcons(root){
   const modes={select,box,move,route,erase,rotate,'mirror-x':mirrorX,'mirror-y':mirrorY};
   const arrangements={left,right,top,bottom,'center-x':centerX,'center-y':centerY,'space-x':spaceX,'space-y':spaceY};
   const ids={'zoom-in':zoomIn,'zoom-out':zoomOut,fit,'wire-undo':undo,'wire-redo':redo,'auto-route':auto,'pin-editor':pin,'pin-info':pin,'pin-details':pin,fullscreen:expand,'exit-fullscreen':shrink,'reset-windows':reset,'open-download':download,upload};
   const apply=(button,svg)=>{if(!button)return;const label=button.title||button.getAttribute('aria-label')||button.textContent;button.setAttribute('aria-label',label);button.title=label;button.innerHTML=svg;button.firstElementChild.setAttribute('aria-hidden','true');button.firstElementChild.setAttribute('focusable','false');button.classList.add('spice-icon-button');};
   apply(root.querySelector('#spice-copy'),copy);
+  apply(root.querySelector('#spice-label-delete'),trash);
+  apply(root.querySelector('#spice-label-reset-all'),resetLabels);
+  for(const e of root.querySelectorAll('[data-text-icon]')){
+    e.innerHTML={font:type,size,verbosity}[e.dataset.textIcon];e.setAttribute('aria-hidden','true');
+  }
   apply(root.querySelector('#spice-label-edit'),labels);
   apply(root.querySelector('#spice-group'),group);
   apply(root.querySelector('#spice-layout-brush'),paintbrush);
   apply(root.querySelector('#spice-interactive'),edit);
   apply(root.querySelector('#spice-flywire'),flywires);
-  const generateButton=root.querySelector('#spice-generate');apply(generateButton,generate);generateButton.classList.remove('spice-icon-button');generateButton.classList.add('spice-generate-button');const generateIcon=generateButton.querySelector('svg');Object.assign(generateIcon.style,{width:'1em',height:'1em',color:'#fff',stroke:'#fff'});for(const path of generateIcon.querySelectorAll('path'))Object.assign(path.style,{stroke:'#fff',fill:'none'});const generateLabel=document.createElement('span');generateLabel.textContent='Generate';generateButton.prepend(generateLabel);
+  const generateButton=root.querySelector('#spice-generate');apply(generateButton,generate);generateButton.setAttribute('aria-label','Generate schematic');generateButton.classList.remove('spice-icon-button');generateButton.classList.add('spice-generate-button');const generateIcon=generateButton.querySelector('svg');Object.assign(generateIcon.style,{width:'1em',height:'1em',color:'#fff',stroke:'#fff'});for(const path of generateIcon.querySelectorAll('path'))Object.assign(path.style,{stroke:'#fff',fill:'none'});const generateLabel=document.createElement('span');generateLabel.textContent='Generate';generateButton.prepend(generateLabel);
   for(const [action,svg]of Object.entries(arrangements))apply(root.querySelector(`[data-editor-arrange="${action}"]`),svg);
   for(const [mode,svg]of Object.entries(modes))apply(root.querySelector(`[data-editor-mode="${mode}"]`),svg);
   for(const [id,svg]of Object.entries(ids))apply(root.querySelector('#spice-'+id),svg);

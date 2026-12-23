@@ -167,7 +167,9 @@ export function makeSkin(netlist, {font = 'Arial', fontSize = 12, color = '#292b
       if (isQ) geometry.push(['rect', {x:20,y:25,width:45,height:65}], txt(38,60,'Q'));
       else geometry.push(path('M28,35 V75 M38,35 V75 M38,40 H55 V25 M38,70 H55 V90'));
       if (type !== 'spice_m' && !isQ) {
-        geometry.push(path(type === 'spice_pmos' ? 'M38,55 H58 M48,50 L38,55 48,60' : 'M38,55 H58 M48,50 L58,55 48,60'));
+        const arrow=path(type.startsWith('spice_pmos')?'M38,55 H58 M48,50 L38,55 48,60':'M38,55 H58 M48,50 L58,55 48,60');
+        arrow[1]['data-mos-arrow']=type.startsWith('spice_pmos')?'p':'n';
+        geometry.push(arrow);
       }
       const portNames = isQ ? ['C','B','E'] : ['D','G','S'];
       terminal(portNames[0],55,0,'top',55,25); terminal(portNames[1],0,55,'left',isQ?20:28,55); terminal(portNames[2],55,height,'bottom',55,90);

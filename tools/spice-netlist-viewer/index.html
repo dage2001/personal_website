@@ -48,8 +48,8 @@
   
 
   
-  <link rel="stylesheet" href="/assets/spice-viewer/viewer.css?v=b1a8ea4b494c">
-  <script type="module" src="/assets/spice-viewer/viewer-DDNNAL9f.js"></script>
+  <link rel="stylesheet" href="/assets/spice-viewer/viewer.css?v=3443b95430f8">
+  <script type="module" src="/assets/spice-viewer/viewer-Dwd3FEM8.js"></script>
   
 
   <!-- JSON-LD Structured Data -->
@@ -191,12 +191,11 @@
         <button type="button" id="spice-upload" title="Open netlist, project or libraries">Upload</button>
         <button type="button" id="spice-open-download" title="Download schematic" aria-haspopup="dialog" disabled>Download</button>
       </div>
-      <div class="spice-edit-toolbar" id="spice-edit-toolbar" role="group" aria-label="Interactive wiring">
+      <div class="spice-edit-toolbar" id="spice-edit-toolbar" role="group" aria-label="Schematic editing">
         <div class="spice-edit-controls">
         <button type="button" id="spice-interactive" title="Edit schematic" aria-pressed="false" aria-expanded="false" aria-controls="spice-edit-tools-reveal">Edit</button>
         <div class="spice-edit-tools-reveal" id="spice-edit-tools-reveal" inert><div class="spice-edit-tools-inner" id="spice-edit-tools-inner">
         <button type="button" id="spice-flywire" title="Clear wiring and show flywires" aria-haspopup="dialog">Flywires</button>
-        <button type="button" id="spice-label-edit" title="Edit labels: lock components and wires (T)" aria-pressed="false">Labels</button>
         <select id="spice-edit-tool" aria-label="Wiring tool" hidden><option value="select">Single select</option><option value="box">Box select</option><option value="move">Move / select</option><option value="route">Route / branch</option><option value="erase">Erase wire</option><option value="rotate">Rotate</option><option value="mirror-x">Mirror X</option><option value="mirror-y">Mirror Y</option></select>
         <button type="button" data-editor-mode="select" title="Single select / exit tool (S, Escape)" aria-pressed="true">Select</button>
         <button type="button" data-editor-mode="box" title="CAD box select: left-to-right contains, right-to-left crosses (B)" aria-pressed="false">Box select</button>
@@ -225,8 +224,18 @@
         <button type="button" id="spice-wire-undo">Undo</button><button type="button" id="spice-wire-redo">Redo</button>
         <span id="spice-editor-status" role="status" aria-live="polite">Enable Interactive to move components or wire pins.</span>
         </div></div>
+        <button type="button" id="spice-label-edit" title="Text tools (T)" aria-pressed="false" aria-expanded="false" aria-controls="spice-text-tools-reveal">Text</button>
+        <div class="spice-edit-tools-reveal" id="spice-text-tools-reveal" inert><div class="spice-edit-tools-inner" id="spice-text-tools-inner">
+          <label title="Font family"><span data-text-icon="font"></span><select id="spice-font" aria-label="Font family"><option>Arial</option><option>Helvetica</option><option>Times New Roman</option><option>monospace</option></select></label>
+          <label title="Font size in pixels"><span data-text-icon="size"></span><input type="number" id="spice-size" aria-label="Font size" min="8" max="24" step="1" value="12"></label>
+          <label id="spice-verbosity-label"><span data-text-icon="verbosity"></span><input type="range" id="spice-verbosity" aria-label="Label verbosity" min="0" max="4" step="1" value="4"><output for="spice-verbosity" id="spice-verbosity-value">4 · Pins</output></label>
+          <span class="spice-tool-divider" role="separator"></span>
+          <button type="button" id="spice-label-delete" title="Delete selected labels (Delete)" disabled>Delete labels</button>
+          <button type="button" id="spice-label-reset-all" title="Restore all original labels and positions on this sheet" disabled>Reset labels</button>
+          <span class="spice-tool-divider" role="separator"></span>
+        </div></div>
         </div>
-        <button type="button" id="spice-generate" title="Generate schematic" aria-label="Generate schematic">Generate</button>
+        <button type="button" id="spice-generate" title="Update schematic and keep existing layout and wiring">Generate</button>
       </div>
       </div>
       </div>
@@ -273,16 +282,21 @@
   <section id="spice-details-panel">
     <div class="spice-window-header spice-fullscreen-only" data-window-handle="details"><h2 id="spice-details-title">Details</h2><button type="button" id="spice-pin-details" aria-pressed="true" title="Pin details to lower left">Pin</button><button type="button" id="spice-close-details" aria-label="Close details window">×</button></div>
     <div class="spice-info-content" id="spice-details-content">
-  <p class="spice-help" id="spice-input-help">Local .cir viewer</p>
+  <span id="spice-input-help" hidden>Local .cir viewer</span>
   <div class="spice-settings" role="group" aria-label="Schematic appearance">
-    <label for="spice-font">Font <select id="spice-font"><option>Arial</option><option>Helvetica</option><option>Times New Roman</option><option>monospace</option></select></label>
-    <label for="spice-size">Size <input type="number" id="spice-size" min="8" max="24" step="1" value="12"> px</label>
-    <label for="spice-detailed"><input type="checkbox" id="spice-detailed"> Detailed parameter labels</label>
-    <label for="spice-conventional"><input type="checkbox" id="spice-conventional" checked> Circuit layout rules</label>
-    <label for="spice-grid"><input type="checkbox" id="spice-grid" checked> Grid routing · preview</label>
-    <label for="spice-grid-size" title="Display spacing only. Pins and routing always use the fixed minimum 4-unit grid.">Display grid step <select id="spice-grid-size"><option>4</option><option selected>8</option><option>16</option></select></label>
-    <label><input type="checkbox" id="spice-show-grid" checked> Show grid</label>
-    <span class="spice-help">Fixed 4-unit pins and routing.</span>
+    <fieldset><legend>Symbols</legend>
+      <label title="Show MOSFET body terminals and their wiring"><input type="checkbox" id="spice-show-bulk" checked>MOSFET B pins</label>
+      <label title="Turn off for DC rails and AC input ports"><input type="checkbox" id="spice-show-sources" checked>Power sources</label>
+      <label title="Show unused or NC terminals and components"><input type="checkbox" id="spice-show-unused" checked>UNUSED</label>
+    </fieldset>
+    <fieldset><legend>Layout</legend>
+      <label><input type="checkbox" id="spice-conventional" checked>Circuit rules</label>
+      <label><input type="checkbox" id="spice-grid" checked>Grid routing</label>
+    </fieldset>
+    <fieldset><legend>Grid</legend>
+      <label><input type="checkbox" id="spice-show-grid" checked>Show grid</label>
+      <label title="Visual spacing only. Pins and wiring use the fixed 4-unit grid.">Step <select id="spice-grid-size"><option>4</option><option selected>8</option><option>16</option></select></label>
+    </fieldset>
   </div>
   <p class="spice-help"><a href="/circuit_pin_naming_convention.md">Pin naming and layout syntax</a> · <a href="/circuit_schematic_project_format.md">Project format</a></p>
   <details id="spice-node-panel" open><summary>Node colors &amp; connections</summary>

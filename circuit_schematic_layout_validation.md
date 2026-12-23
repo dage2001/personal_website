@@ -408,3 +408,9 @@ node scripts/test-spice-acceptance.cjs '<delivery 目录中的 01_cluster_three_
 - Generate 图标改为 1em，与按钮字号保持一致；对 SVG 及每条路径显式指定白色。完整页面验收逐条检查路径 stroke，并比较图标实际高度与普通/全屏按钮字号（误差 <0.1 px），同时检查 hover 与原填充色。日志：`tmp/generate-white-site.log`。
 - 全屏 Edit 容器显式固定为 28 px 并居中，Generate 与其他按钮统一使用 border-box，普通模式 32 px、全屏 28 px。新增收起状态直接进入全屏时的边界/同排/等高检查。
 - SPICE 样式 URL 改用 viewer.css 内容哈希，不再依赖只在完整 Jekyll 构建时变化的 site.time；Vite 独立页面及站点 head 使用同一版本。避免局部发布新 JS/DOM 时继续复用旧版缓存 CSS。日志：`tmp/toolbar-alignment-browser.log`。
+
+## Text、增量更新及显示开关
+
+- `npm run test:spice` 包含网络拆分、合并、引脚重新编号、删除器件、共用偏置源与工程版本兼容验证。设置 `SPICE_ASC_PRIVATE` 指向三路 VDPO 网表后，195 项测试全部通过，包括 ASC 顶层、展开及子页连接校验。
+- `npm run test:spice:display` 验证五档文字、删除和恢复、改阻值、增删元件、未完成布线、嵌套工程往返、显示开关和完整的 ASC Bundle。使用同一可选网表验证 5 个直流电源标记、9 个脉冲端口、XOL 的空端口和 XDIL、XFBL/XM 的 MOS 体端显示。
+- `npm run test:spice:labels` 验证两种模式独立撤销及重做。另对全屏、移动端、工具栏、手工布线、选框、编组、格式刷、导入、导出和工程恢复进行浏览器回归测试。

@@ -4,7 +4,7 @@ import {validateLabelOverrides} from './label-model.js';
 import {validateManualGroups,groupCollision} from './manual-groups.js';
 
 export const projectFormat='spice-viewer-project';
-export const projectVersion=4;
+export const projectVersion=5;
 export const maxProjectBytes=32*1024*1024;
 const fail=message=>{throw Error('Invalid project: '+message);};
 const object=v=>v&&typeof v==='object'&&!Array.isArray(v);
@@ -20,11 +20,12 @@ export function decodeProject(text){
   if(new TextEncoder().encode(text).length>maxProjectBytes)fail('file exceeds 32 MB.');
   let p;try{p=JSON.parse(text);}catch{fail('expected a JSON project file.');}
   if(!object(p)||p.format!==projectFormat)fail('unrecognized file format.');
-  if(![1,2,3,projectVersion].includes(p.version))fail('unsupported project version '+p.version+'.');
+  if(![1,2,3,4,projectVersion].includes(p.version))fail('unsupported project version '+p.version+'.');
   if(p.layoutRulesVersion!==layoutRulesVersion)fail('layout version differs; this project requires layout rules v'+p.layoutRulesVersion+'.');
   if(typeof p.source!=='string'||p.source.length>2000000||typeof p.focus!=='string')fail('missing netlist or sheet.');
   if(!object(p.libraries)||Object.entries(p.libraries).some(([name,text])=>!name||['__proto__','constructor','prototype'].includes(name)||typeof text!=='string'))fail('invalid libraries.');
   validateSettings(p.settings);
+  if(p.display!==undefined&&(!object(p.display)||![0,1,2,3,4].includes(p.display.verbosity)||['bulk','sources','unused'].some(k=>typeof p.display[k]!=='boolean')))fail('invalid visibility options.');
   if(![4,8,16].includes(p.displayGridStep)||['showGrid','interactive','flywire'].some(k=>typeof p[k]!=='boolean')||!validView(p.view))fail('invalid display settings.');
   if(p.labelEditing!==undefined&&typeof p.labelEditing!=='boolean')fail('invalid label editing mode.');
   if(!object(p.colors)||typeof p.colors.sourceId!=='string'||typeof p.colors.auto!=='boolean'||['manual','assigned'].some(k=>!Array.isArray(p.colors[k])||p.colors[k].some(a=>!Array.isArray(a)||a.length!==2||typeof a[0]!=='string'||!/^#[\da-f]{6}$/i.test(a[1]))))fail('invalid node colors.');
