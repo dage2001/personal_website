@@ -1,3 +1,4 @@
+import {symbolBounds} from './source-bounds.js';
 import {fitSymbol} from './layout-template.js';
 import {restoreProjectScene} from './project-file.js';
 import {manualUnits} from './manual-groups.js';
@@ -8,13 +9,13 @@ const translate=(n,x,y)=>({...n,x,y,ports:n.ports.map(p=>({...p,x:p.x+x-n.x,y:p.
 const intersects=(n,s)=>Math.max(s.a.x,s.b.x)>=n.x&&Math.min(s.a.x,s.b.x)<=n.x+n.width&&Math.max(s.a.y,s.b.y)>=n.y&&Math.min(s.a.y,s.b.y)<=n.y+n.height;
 
 // Start near existing neighbours. A clear margin to the right is always available as a last resort.
-function placeNew(n,placed,groups,segments,step){
-  const units=manualUnits(placed,groups),bits=new Set(n.ports.map(p=>p.bit));
+function placeNew(n,placed,groups,segments,step,compact){
+  const units=manualUnits(placed.map(m=>symbolBounds(m,compact)),groups),bits=new Set(n.ports.map(p=>p.bit));
   const adjacent=placed.flatMap(c=>c.ports.filter(p=>bits.has(p.bit)));
   const free=(x,y)=>{
-    const q=translate(n,x,y);
-    return !units.some(m=>m.x<=x+n.width+step&&m.x+m.width>=x-step&&m.y<=y+n.height+step&&m.y+m.height>=y-step)
-      &&!segments.some(s=>intersects(q,s))&&q.ports.every(p=>p.x%step===0&&p.y%step===0)?q:null;
+    const q=translate(n,x,y),box=symbolBounds(q,compact);
+    return !units.some(m=>m.x<=box.x+box.width+step&&m.x+m.width>=box.x-step&&m.y<=box.y+box.height+step&&m.y+m.height>=box.y-step)
+      &&!segments.some(s=>intersects(box,s)||q.ports.some(p=>pointOnWire(p,s)))&&q.ports.every(p=>p.x%step===0&&p.y%step===0)?q:null;
   };
   for(const anchor of [n,...adjacent.slice(0,6)]){
     const x=n.x+Math.round((anchor.x-n.x)/step)*step,y=n.y+Math.round((anchor.y-n.y)/step)*step;
@@ -26,7 +27,7 @@ function placeNew(n,placed,groups,segments,step){
   return translate(n,n.x+Math.ceil((right+16-n.x)/step)*step,n.y);
 }
 
-export function reconcileSnapshot(previous,base,validLabels,step=4){
+export function reconcileSnapshot(previous,base,validLabels,step=4,compact=false){
   const old=new Map(previous.components.map(n=>[n.id,n])),placed=[],added=[];
   for(const n of base.components){
     const before=old.get(n.id),part=before&&fitSymbol(before,n);
@@ -58,7 +59,7 @@ export function reconcileSnapshot(previous,base,validLabels,step=4){
     if(replacements.has(s.bit)){const wires=replacements.get(s.bit);replacements.set(s.bit,[]);return wires;}
     return [{...s,bit:[...nets][0]}];
   });
-  for(const n of added)placed.push(placeNew(n,placed,groups,segments,step));
+  for(const n of added)placed.push(placeNew(n,placed,groups,segments,step,compact));
   const scene=new RoutingScene({...base,components:placed,segments},{step});
   const pins=scene.pins();
   scene.segments=scene.segments.filter(s=>!pins.some(p=>p.bit!==s.bit&&pointOnWire(p,s)));

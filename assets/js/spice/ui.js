@@ -250,7 +250,7 @@ if (root) {
       const rendered=await renderSchematic(netlist,config),svg=new DOMParser().parseFromString(rendered.svg,'image/svg+xml').documentElement;
       for(const n of Object.values(c.nodes))for(const e of svg.querySelectorAll('.net_'+n.bit))e.setAttribute('data-net',n.name);
       const base=prepareRoutingDrawing(svg,rendered.drawing,c,netlist);
-      const next=reconcileSnapshot(snapshot,base,new Set(targets(svg).map(t=>t.id)),config.gridSize);
+      const next=reconcileSnapshot(snapshot,base,new Set(targets(svg).map(t=>t.id)),config.gridSize,!display().sources);
       if(!next){dropped.push(scope);continue;}
       pending.push({scope,settings:config,topology:c.topology.signature,snapshot:next});
       activity.append({category:'Layout',message:(scope||'Top')+' updated. Existing compatible placements and wiring retained. Use Auto-route for remaining flywires.'});
