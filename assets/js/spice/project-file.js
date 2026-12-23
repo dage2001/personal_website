@@ -1,3 +1,4 @@
+import {blockBase} from './block-geometry.js';
 import {RoutingScene} from './routing-model.js';
 import {layoutRulesVersion} from './layout-semantics.js';
 import {validateLabelOverrides} from './label-model.js';
@@ -63,7 +64,8 @@ export function restoreProjectScene(base,snapshot,step){
   const previous=new Map(base.components.map(n=>[n.id,n]));
   if(previous.size!==snapshot.components.length)fail('component count changed.');
   const components=snapshot.components.map(n=>{
-    const b=previous.get(n.id);if(!b||!!b.decoration!==!!n.decoration||b.ports.length!==n.ports.length)fail('component identity changed: '+n.id);
+    const original=previous.get(n.id);if(n.blockShape!==undefined&&(!original?.isBlock||!n.blockShape))fail('invalid block shape.');
+    const b=blockBase(original,n);if(!b||!!b.decoration!==!!n.decoration||b.ports.length!==n.ports.length)fail('component identity changed: '+n.id);
     const m=n.editorMatrix||[1,0,0,1,0,0], [a,c,d,e]=m;
     if(![a,c,d,e].every(v=>[-1,0,1].includes(v))||a*a+c*c!==1||d*d+e*e!==1||a*d+c*e!==0)fail('symbol transform must be a rotation or mirror.');
     const corners=[[0,0],[b.width,0],[0,b.height],[b.width,b.height]].map(([x,y])=>({x:a*x+d*y+m[4],y:c*x+e*y+m[5]}));

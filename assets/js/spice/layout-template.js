@@ -1,3 +1,4 @@
+import {blockBase} from './block-geometry.js';
 import {nodeName} from './circuit-ir.js';
 import {projectHierarchy} from './layout-adapter.js';
 import {restoreProjectScene} from './project-file.js';
@@ -67,6 +68,7 @@ export function transferLayoutSnapshot(source,targetBase,match,{targetLabels=new
 
 export function fitSymbol(n,target){
     if(n.ports.length!==target.ports.length)return null;
+    if(n.blockShape){try{target=blockBase(target,n);}catch{return null;}}
     const matrices=[n.editorMatrix||[1,0,0,1,0,0],...[1,-1].flatMap(a=>[1,-1].flatMap(d=>[[a,0,0,d,a<0?target.width:0,d<0?target.height:0],[0,a,d,0,d<0?target.height:0,a<0?target.width:0]]))];
     const direction={NORTH:[0,-1],SOUTH:[0,1],WEST:[-1,0],EAST:[1,0]},same=(a,b)=>Math.abs(a-b)<.001;
     const matrix=matrices.find(m=>{const corners=[[0,0],[target.width,0],[0,target.height],[target.width,target.height]].map(([x,y])=>[m[0]*x+m[2]*y+m[4],m[1]*x+m[3]*y+m[5]]);if(!same(Math.min(...corners.map(p=>p[0])),0)||!same(Math.min(...corners.map(p=>p[1])),0)||!same(Math.max(...corners.map(p=>p[0])),n.width)||!same(Math.max(...corners.map(p=>p[1])),n.height))return false;

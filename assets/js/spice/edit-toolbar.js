@@ -4,7 +4,7 @@ export function createEditToolbar($){
     name,button:$(i?'label-edit':'interactive'),inner:$(name+'-tools-inner'),reveal:$(name+'-tools-reveal')
   }));
   const [edit,text]=modes,shared=[];
-  for(const node of edit.inner.querySelectorAll(':scope > [data-editor-mode]:not([data-editor-mode="route"],[data-editor-mode="erase"]),:scope > .spice-arrange-tools,:scope > #spice-wire-undo,:scope > #spice-wire-redo')){
+  for(const node of edit.inner.querySelectorAll(':scope > [data-editor-mode]:not([data-editor-mode="route"],[data-editor-mode="erase"],[data-editor-mode="symbol"]),:scope > .spice-arrange-tools,:scope > #spice-wire-undo,:scope > #spice-wire-redo')){
     const anchor=document.createComment('shared tool');node.before(anchor);shared.push({node,anchor});
   }
   let current='';
