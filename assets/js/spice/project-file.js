@@ -76,10 +76,17 @@ export function restoreProjectScene(base,snapshot,step){
     return {...b,x:n.x,y:n.y,width:n.width,height:n.height,ports,...(n.editorMatrix?{editorMatrix:[...m]}:{})};
   });
   const scene=new RoutingScene({...base,components,segments:snapshot.segments},{step});
-  if(groupCollision(components,snapshot.manualGroups))fail('manual group boxes overlap other components or groups.');
-  for(let i=0;i<components.length;i++)for(let j=i+1;j<components.length;j++){const a=components[i],b=components[j];if(a.x<b.x+b.width-.001&&a.x+a.width>b.x+.001&&a.y<b.y+b.height-.001&&a.y+a.height>b.y+.001)fail('component symbols overlap.');}
+  // A sheet can have been edited in either display mode before the project was saved.
+  function geometryError(compact){
+    scene.compact=compact;
+    if(groupCollision(scene.boxes(),snapshot.manualGroups))return 'manual group boxes overlap other components or groups.';
+    if(scene.components.some(n=>scene.overlaps(n)))return 'component symbols overlap.';
+    if(scene.segments.some(w=>!scene.validSegment(w,w.bit)))return 'off-grid wire, symbol collision or short circuit.';
+  }
+  const error=geometryError(false);
+  if(error&&(!components.some(n=>n.sourceView)||geometryError(true)))fail(error);
   const bits=new Set(scene.pins().map(p=>p.bit));
-  if(scene.pins().some(p=>!scene.onGrid(p))||scene.segments.some(w=>!bits.has(w.bit)||!scene.validSegment(w,w.bit)))fail('off-grid wire, symbol collision or short circuit.');
+  if(scene.pins().some(p=>!scene.onGrid(p))||scene.segments.some(w=>!bits.has(w.bit)))fail('off-grid wire, symbol collision or short circuit.');
   const positions=new Map();for(const p of scene.pins()){const key=p.x+','+p.y;if(positions.has(key)&&positions.get(key)!==p.bit)fail('different nodes share a pin position.');positions.set(key,p.bit);}
   return {...scene.snapshot(),...(snapshot.labelOverrides?.length?{labelOverrides:structuredClone(snapshot.labelOverrides)}:{}),...(snapshot.manualGroups?.length?{manualGroups:structuredClone(snapshot.manualGroups)}:{})};
 }

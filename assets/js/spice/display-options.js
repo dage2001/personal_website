@@ -1,3 +1,4 @@
+import {sourceBox} from './source-bounds.js';
 import {RoutingScene,pointOnWire} from './routing-model.js';
 import {targets} from './label-layer.js';
 import {simplifyNetGeometry} from './net-geometry.js';
@@ -74,7 +75,7 @@ function replaceSource(g,c,kind,ports,mask,circuit){
   }
   const ref=g.querySelector('text.ref');
   if(ref)ref.textContent=names.join(' / ');
-  if(visible.length===1)g.dataset.viewAnchor=JSON.stringify(visible[0]);
+  if(visible.length===1)g.dataset.viewAnchor=JSON.stringify(sourceBox(visible[0],kind));
 }
 
 // Trim only branches that ended on a hidden pin. Shared supply and signal trunks survive.

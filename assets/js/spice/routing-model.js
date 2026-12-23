@@ -1,10 +1,13 @@
+import {symbolBounds,collisionBoxes,symbolsOverlap} from './source-bounds.js';
 import {expandGroupSelection,manualUnits,groupCollision,validateManualGroups} from './manual-groups.js';
 const eps=.001,key=p=>Math.round(p.x*1000)+','+Math.round(p.y*1000),same=(a,b)=>Math.abs(a-b)<eps;
 export const pointOnWire=(p,s)=>same(s.a.x,s.b.x)?same(p.x,s.a.x)&&p.y>=Math.min(s.a.y,s.b.y)-eps&&p.y<=Math.max(s.a.y,s.b.y)+eps:same(p.y,s.a.y)&&p.x>=Math.min(s.a.x,s.b.x)-eps&&p.x<=Math.max(s.a.x,s.b.x)+eps;
 const length=s=>Math.abs(s.a.x-s.b.x)+Math.abs(s.a.y-s.b.y),hits=(s,n)=>Math.max(s.a.x,s.b.x)>n.x+eps&&Math.min(s.a.x,s.b.x)<n.x+n.width-eps&&Math.max(s.a.y,s.b.y)>n.y+eps&&Math.min(s.a.y,s.b.y)<n.y+n.height-eps;
 function clean(ps){const out=[];for(const p of ps){if(out.length&&key(out.at(-1))===key(p))continue;while(out.length>1&&(same(out.at(-2).x,out.at(-1).x)&&same(out.at(-1).x,p.x)||same(out.at(-2).y,out.at(-1).y)&&same(out.at(-1).y,p.y)))out.pop();out.push({...p});}return out;}
 export class RoutingScene {
-  constructor(drawing,{step=8,segments=drawing.segments}={}){this.step=step;this.components=structuredClone(drawing.components);this.segments=structuredClone(segments);this.seed=structuredClone(this.segments);this.initial=JSON.stringify(this.components);this.base={width:drawing.width,height:drawing.height};this.undoStack=[];this.redoStack=[];this.cache=null;}
+  constructor(drawing,{step=8,segments=drawing.segments,compact=false}={}){this.compact=compact;this.step=step;this.components=structuredClone(drawing.components);this.segments=structuredClone(segments);this.seed=structuredClone(this.segments);this.initial=JSON.stringify(this.components);this.base={width:drawing.width,height:drawing.height};this.undoStack=[];this.redoStack=[];this.cache=null;}
+  boxes(){return this.compact?this.components.map(n=>symbolBounds(n,true)):this.components;}
+  overlaps(n){return this.components.some(m=>m!==n&&symbolsOverlap(m,n,this.compact));}
   pins(){return this.pinCache||(this.pinCache=this.components.flatMap(n=>n.ports.map(p=>({...p,owner:n.id,id:n.id+'.'+p.pin}))));}
   snapshot(){return structuredClone({components:this.components,segments:this.segments,...(this.labelOverrides?.length?{labelOverrides:this.labelOverrides}:{}),...(this.manualGroups?.length?{manualGroups:this.manualGroups}:{})});}
   restore(s){this.components=structuredClone(s.components);this.segments=structuredClone(s.segments);this.labelOverrides=structuredClone(s.labelOverrides||[]);this.manualGroups=structuredClone(s.manualGroups||[]);this.cache=null;this.pinCache=null;}
@@ -19,14 +22,15 @@ export class RoutingScene {
     if(!this.onGrid(s.a)||!this.onGrid(s.b)||!same(s.a.x,s.b.x)&&!same(s.a.y,s.b.y))return false;
     const pins=this.pins();if(pins.some(p=>p.bit!==bit&&pointOnWire(p,s)))return false;
     if(this.segments.some(t=>t.bit!==bit&&(pointOnWire(s.a,t)||pointOnWire(s.b,t)||pointOnWire(t.a,s)||pointOnWire(t.b,s))))return false;
-    for(const n of this.components)if(hits(s,n)){
+    for(const n of this.components)if(this.compact&&n.sourceView?collisionBoxes(n,true).some(box=>hits(s,box)):hits(s,n)){
+      if(this.compact&&n.sourceView?.kind==='rail'&&n.ports.some(p=>p.bit===bit&&pointOnWire(p,s)))continue;
       const allowed=pins.filter(p=>p.owner===n.id&&p.bit===bit).some(p=>p.side==='NORTH'?same(s.a.x,p.x)&&same(s.b.x,p.x)&&Math.max(s.a.y,s.b.y)<=p.y+eps:p.side==='SOUTH'?same(s.a.x,p.x)&&same(s.b.x,p.x)&&Math.min(s.a.y,s.b.y)>=p.y-eps:p.side==='WEST'?same(s.a.y,p.y)&&same(s.b.y,p.y)&&Math.max(s.a.x,s.b.x)<=p.x+eps:p.side==='EAST'?same(s.a.y,p.y)&&same(s.b.y,p.y)&&Math.min(s.a.x,s.b.x)>=p.x-eps:false);
       if(!allowed)return false;
     }return true;
   }
   addPath(bit,path){const ps=clean(path),parts=ps.slice(1).map((b,i)=>({bit,a:ps[i],b})).filter(s=>length(s)>eps);if(!parts.length)return false;if(parts.some(s=>!this.validSegment(s,bit)))throw Error('Route blocked by a component or another node.');this.remember();this.segments.push(...parts);return true;}
   move(id,dx,dy){if(this.manualGroups?.length)return this.moveMany([{id,dx,dy}]);dx=Math.round(dx/this.step)*this.step;dy=Math.round(dy/this.step)*this.step;if(!dx&&!dy)return;const before=this.snapshot(),n=this.components.find(n=>n.id===id);if(!n)return;const old=n.ports.map(p=>({...p}));this.segments=this.segments.filter(s=>!old.some(p=>p.bit===s.bit&&(key(p)===key(s.a)||key(p)===key(s.b))));n.x+=dx;n.y+=dy;for(const p of n.ports){p.x+=dx;p.y+=dy;}
-    this.pinCache=null;const overlap=this.components.some(m=>m!==n&&n.x<m.x+m.width-eps&&n.x+n.width>m.x+eps&&n.y<m.y+m.height-eps&&n.y+n.height>m.y+eps);
+    this.pinCache=null;const overlap=this.overlaps(n);
     if(overlap||this.segments.some(s=>!this.validSegment(s,s.bit))||n.ports.some(p=>this.pins().some(q=>q.owner!==id&&q.bit!==p.bit&&key(q)===key(p)))){this.restore(before);throw Error('Drop blocked: a component or another node occupies that position.');}this.remember(before);
   }
   moveMany(moves){
@@ -38,8 +42,8 @@ export class RoutingScene {
     this.segments=this.segments.filter(s=>!old.some(p=>p.bit===s.bit&&(pointOnWire(p,s))));
     for(const n of moving){const d=translations.get(n.id);n.x+=d.dx;n.y+=d.dy;for(const p of n.ports){p.x+=d.dx;p.y+=d.dy;}}
     this.pinCache=null;this.cache=null;
-    const pins=this.pins(),overlap=moving.some(n=>this.components.some(m=>m!==n&&n.x<m.x+m.width-eps&&n.x+n.width>m.x+eps&&n.y<m.y+m.height-eps&&n.y+n.height>m.y+eps));
-    if(overlap||groupCollision(this.components,this.manualGroups)||pins.some(p=>!this.onGrid(p)||pins.some(q=>q.owner!==p.owner&&q.bit!==p.bit&&key(q)===key(p)))||this.segments.some(s=>!this.validSegment(s,s.bit))){this.restore(before);throw Error('Arrangement blocked: a component, manual group or another node occupies the target position.');}
+    const pins=this.pins(),overlap=moving.some(n=>this.overlaps(n));
+    if(overlap||groupCollision(this.boxes(),this.manualGroups)||pins.some(p=>!this.onGrid(p)||pins.some(q=>q.owner!==p.owner&&q.bit!==p.bit&&key(q)===key(p)))||this.segments.some(s=>!this.validSegment(s,s.bit))){this.restore(before);throw Error('Arrangement blocked: a component, manual group or another node occupies the target position.');}
     this.remember(before);return true;
   }
   transform(id,action){
@@ -52,20 +56,20 @@ export class RoutingScene {
     for(const p of n.ports){const q=apply({x:p.x-n.x,y:p.y-n.y});p.x=n.x+q.x;p.y=n.y+q.y;p.side=sides[p.side]||p.side;}
     const b=n.editorMatrix||[1,0,0,1,0,0];n.editorMatrix=[m[0]*b[0]+m[2]*b[1],m[1]*b[0]+m[3]*b[1],m[0]*b[2]+m[2]*b[3],m[1]*b[2]+m[3]*b[3],m[0]*b[4]+m[2]*b[5]+m[4],m[1]*b[4]+m[3]*b[5]+m[5]];
     if(action==='rotate'){n.width=h;n.height=w;}this.pinCache=null;
-    if(groupCollision(this.components,this.manualGroups)||n.ports.some(p=>!this.onGrid(p))||this.components.some(q=>q!==n&&n.x<q.x+q.width-eps&&n.x+n.width>q.x+eps&&n.y<q.y+q.height-eps&&n.y+n.height>q.y+eps)||this.segments.some(s=>!this.validSegment(s,s.bit))||n.ports.some(p=>this.pins().some(q=>q.owner!==id&&q.bit!==p.bit&&key(q)===key(p)))){this.restore(before);throw Error('Transform blocked: a component or wire occupies that position.');}this.remember(before);
+    if(groupCollision(this.boxes(),this.manualGroups)||n.ports.some(p=>!this.onGrid(p))||this.overlaps(n)||this.segments.some(s=>!this.validSegment(s,s.bit))||n.ports.some(p=>this.pins().some(q=>q.owner!==id&&q.bit!==p.bit&&key(q)===key(p)))){this.restore(before);throw Error('Transform blocked: a component or wire occupies that position.');}this.remember(before);
   }
   group(ids){
     const members=[...expandGroupSelection(ids,this.manualGroups)],next=(this.manualGroups||[]).filter(g=>!g.members.some(id=>members.includes(id)));if(members.length<2)throw Error('Select at least two components to group.');
-    let index=1;while(next.some(g=>g.id==='g'+index))index++;const group={id:'g'+index,members};next.push(group);validateManualGroups(next,this.components);if(groupCollision(this.components,next))throw Error('Group box overlaps an unselected component or another group. Include it in the selection or move it away.');this.remember();this.manualGroups=next;return group;
+    let index=1;while(next.some(g=>g.id==='g'+index))index++;const group={id:'g'+index,members};next.push(group);validateManualGroups(next,this.components);if(groupCollision(this.boxes(),next))throw Error('Group box overlaps an unselected component or another group. Include it in the selection or move it away.');this.remember();this.manualGroups=next;return group;
   }
   ungroup(ids){const chosen=new Set(ids),next=(this.manualGroups||[]).filter(g=>!g.members.some(id=>chosen.has(id)));if(next.length===(this.manualGroups||[]).length)return false;this.remember();this.manualGroups=next;return true;}
   transformGroup(id,action){
-    const g=this.manualGroups?.find(g=>g.id===id);if(!g)return;const box=manualUnits(this.components,[g]).find(n=>n.groupId===id),t=action==='rotate'?[0,1,-1,0,box.height,0]:action==='mirror-x'?[1,0,0,-1,0,box.height]:action==='mirror-y'?[-1,0,0,1,box.width,0]:null;if(!t)throw Error('Unknown group transform.');
+    const g=this.manualGroups?.find(g=>g.id===id);if(!g)return;const box=manualUnits(this.boxes(),[g]).find(n=>n.groupId===id),t=action==='rotate'?[0,1,-1,0,box.height,0]:action==='mirror-x'?[1,0,0,-1,0,box.height]:action==='mirror-y'?[-1,0,0,1,box.width,0]:null;if(!t)throw Error('Unknown group transform.');
     const before=this.snapshot(),members=this.components.filter(n=>g.members.includes(n.id)),old=members.flatMap(n=>n.ports);this.segments=this.segments.filter(s=>!old.some(p=>p.bit===s.bit&&pointOnWire(p,s)));
     const apply=p=>({x:box.x+t[0]*(p.x-box.x)+t[2]*(p.y-box.y)+t[4],y:box.y+t[1]*(p.x-box.x)+t[3]*(p.y-box.y)+t[5]}),sides=action==='rotate'?{NORTH:'EAST',EAST:'SOUTH',SOUTH:'WEST',WEST:'NORTH'}:action==='mirror-x'?{NORTH:'SOUTH',SOUTH:'NORTH'}:{EAST:'WEST',WEST:'EAST'};
     for(const n of members){const w=n.width,h=n.height,ps=[apply(n),apply({x:n.x+w,y:n.y+h})],x=Math.min(...ps.map(p=>p.x)),y=Math.min(...ps.map(p=>p.y)),origin=apply(n),b=n.editorMatrix||[1,0,0,1,0,0];n.editorMatrix=[t[0]*b[0]+t[2]*b[1],t[1]*b[0]+t[3]*b[1],t[0]*b[2]+t[2]*b[3],t[1]*b[2]+t[3]*b[3],t[0]*b[4]+t[2]*b[5]+origin.x-x,t[1]*b[4]+t[3]*b[5]+origin.y-y];for(const p of n.ports){const q=apply(p);p.x=q.x;p.y=q.y;p.side=sides[p.side]||p.side;}n.x=x;n.y=y;if(action==='rotate'){n.width=h;n.height=w;}}
-    this.pinCache=null;this.cache=null;const pins=this.pins(),overlap=members.some(n=>this.components.some(m=>m!==n&&n.x<m.x+m.width-eps&&n.x+n.width>m.x+eps&&n.y<m.y+m.height-eps&&n.y+n.height>m.y+eps));
-    if(overlap||groupCollision(this.components,this.manualGroups)||pins.some(p=>!this.onGrid(p)||pins.some(q=>q.bit!==p.bit&&key(q)===key(p)))||this.segments.some(s=>!this.validSegment(s,s.bit))){this.restore(before);throw Error('Group transform blocked by a component, wire or another node.');}this.remember(before);
+    this.pinCache=null;this.cache=null;const pins=this.pins(),overlap=members.some(n=>this.overlaps(n));
+    if(overlap||groupCollision(this.boxes(),this.manualGroups)||pins.some(p=>!this.onGrid(p)||pins.some(q=>q.bit!==p.bit&&key(q)===key(p)))||this.segments.some(s=>!this.validSegment(s,s.bit))){this.restore(before);throw Error('Group transform blocked by a component, wire or another node.');}this.remember(before);
   }
   connectivity(){
     if(this.cache)return this.cache;const nets=new Map();for(const p of this.pins()){if(!nets.has(p.bit))nets.set(p.bit,{pins:[],segments:[]});nets.get(p.bit).pins.push(p);}for(const s of this.segments){if(!nets.has(s.bit))nets.set(s.bit,{pins:[],segments:[]});nets.get(s.bit).segments.push(s);}

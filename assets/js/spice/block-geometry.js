@@ -129,9 +129,9 @@ export function editBlock(scene,base,id,box,shape){
 
 function commitBlock(scene,old,n,pin){
   const components=scene.components.map(m=>m===old?n:m),segments=detachBlock(scene,old,pin);
-  const candidate=new RoutingScene({components,segments},{step:scene.step});
-  if(components.some(m=>m!==n&&n.x<m.x+m.width&&m.x<n.x+n.width&&n.y<m.y+m.height&&m.y<n.y+n.height)||
-    groupCollision(components,scene.manualGroups)||segments.some(s=>!candidate.validSegment(s,s.bit))||
+  const candidate=new RoutingScene({components,segments},{step:scene.step,compact:scene.compact});
+  if(candidate.overlaps(candidate.components.find(c=>c.id===n.id))||
+    groupCollision(candidate.boxes(),scene.manualGroups)||segments.some(s=>!candidate.validSegment(s,s.bit))||
     n.ports.some(p=>!candidate.onGrid(p)||candidate.pins().some(q=>q.bit!==p.bit&&q.x===p.x&&q.y===p.y)))
     throw Error('Symbol change blocked by a component, group or wire.');
   scene.remember();scene.components=components;scene.segments=segments;return true;
