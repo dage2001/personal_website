@@ -15,3 +15,5 @@ paintbrush.svg and circle-check.svg: official Lucide release 0.468.0, ISC licens
 square-pen.svg: official Lucide release 0.468.0, ISC license; edit toolbar toggle.
 flywires.svg: SVG supplied directly by the user, 2026-11-01; clear wiring / show flywires action.
 pencil-ruler.svg: official Lucide release 0.468.0, ISC license; generate schematic.
+
+type, case-sensitive, list-filter, trash-2 and rotate-ccw: official Lucide release 0.468.0, ISC license. Text tools.

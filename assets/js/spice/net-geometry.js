@@ -5,7 +5,7 @@ const on=(p,s)=>same(s.a.x,s.b.x)?same(p.x,s.a.x)&&between(p.y,s.a.y,s.b.y):same
 const distance=(a,b)=>Math.abs(a.x-b.x)+Math.abs(a.y-b.y);
 
 /** A routed net becomes one geometric tree. Only existing wire segments are kept. */
-export function simplifyNetGeometry(segments,terminals=[],protectedSegments=[]) {
+export function simplifyNetGeometry(segments,terminals=[],protectedSegments=[],{partial=false,keepBreaks=false}={}) {
   const points=new Map(),protectedPoints=new Set(),protectedKeys=new Set();
   const add=p=>{const q={x:round(p.x),y:round(p.y)};points.set(key(q),q);return key(q);};
   for(const s of segments){add(s.a);add(s.b);}
@@ -24,11 +24,11 @@ export function simplifyNetGeometry(segments,terminals=[],protectedSegments=[]) 
   const protectedEdge=e=>protectedKeys.has([e.a,e.b].sort().join('|'))||protectedSegments.some(s=>on(points.get(e.a),s)&&on(points.get(e.b),s));
   const edges=[...atomic.entries()].sort(([ak,a],[bk,b])=>Number(protectedEdge(b))-Number(protectedEdge(a))||a.length-b.length||ak.localeCompare(bk)),adj=new Map([...points.keys()].map(k=>[k,new Set()]));let cyclesRemoved=0;
   for(const [,e]of edges){const a=find(e.a),b=find(e.b);if(a===b){cyclesRemoved++;continue;}parent.set(a,b);adj.get(e.a).add(e.b);adj.get(e.b).add(e.a);}
-  if(terminalKeys.length>1&&terminalKeys.some(k=>find(k)!==find(terminalKeys[0])))throw Error('Geometric net cleanup found disconnected terminals.');
+  if(!partial&&terminalKeys.length>1&&terminalKeys.some(k=>find(k)!==find(terminalKeys[0])))throw Error('Geometric net cleanup found disconnected terminals.');
   const pinned=new Set([...terminalKeys,...protectedPoints]),queue=[...adj].filter(([k,v])=>v.size===1&&!pinned.has(k)).map(([k])=>k);let leavesRemoved=0;
   while(queue.length){const a=queue.pop();if(pinned.has(a)||adj.get(a).size!==1)continue;const b=[...adj.get(a)][0];adj.get(a).clear();adj.get(b).delete(a);leavesRemoved++;if(adj.get(b).size===1&&!pinned.has(b))queue.push(b);}
   // Preserve terminals and the ground attachment boundary when merging straight runs.
-  for(const [k,neighbors]of adj)if(neighbors.size===2&&!pinned.has(k)) {
+  for(const [k,neighbors]of adj)if(!keepBreaks&&neighbors.size===2&&!pinned.has(k)) {
     const [a,b]=[...neighbors],p=points.get(a),q=points.get(k),r=points.get(b);
     if(same(p.x,q.x)&&same(q.x,r.x)||same(p.y,q.y)&&same(q.y,r.y)){adj.get(a).delete(k);adj.get(b).delete(k);adj.get(a).add(b);adj.get(b).add(a);neighbors.clear();}
   }

@@ -25,7 +25,13 @@ export function placeSvgLabels(source){
   ast[1]['data-label-bounds']=JSON.stringify(bounds);return onml.stringify(ast);
 }
 export function placeDomLabels(svg,font=12){
-  const groups=[...svg.children].filter(g=>g.localName==='g'&&g.id.startsWith('cell_')).map(g=>({...translate(g.getAttribute('transform')),w:+g.getAttribute('s:width'),h:+g.getAttribute('s:height'),labels:[...g.children].filter(t=>t.localName==='text'&&t.hasAttribute('data-layout-label')).map(node=>({node,text:node.textContent}))}));
-  const wires=[...svg.children].filter(n=>n.localName==='line'&&n.hasAttribute('data-net')).map(n=>({a:{x:+n.getAttribute('x1'),y:+n.getAttribute('y1')},b:{x:+n.getAttribute('x2'),y:+n.getAttribute('y2')}}));
-  const bounds=arrangeLabels(groups,wires,font);for(const g of groups)for(const l of g.labels){l.node.setAttribute('x',l.x);l.node.setAttribute('y',l.y);l.node.setAttribute('text-anchor','start');l.node.setAttribute('pointer-events','none');}svg.dataset.labelBounds=JSON.stringify(bounds);return bounds;
+  const groups=[...svg.children].filter(g=>g.localName==='g'&&g.id.startsWith('cell_')&&!g.hasAttribute('data-view-hidden')).map(g=>({...translate(g.getAttribute('transform')),w:+g.getAttribute('s:width'),h:+g.getAttribute('s:height'),labels:[...g.children].filter(t=>t.localName==='text'&&t.hasAttribute('data-layout-label')&&!t.closest('[data-view-hidden]')).map(node=>({node,text:node.textContent}))}));
+  for(const group of groups){
+    const anchor=group.labels[0]?.node.parentElement.dataset.viewAnchor;
+    if(!anchor)continue;
+    const p=JSON.parse(anchor);
+    group.origin={x:group.x,y:group.y};group.x+=p.x-16;group.y+=p.y-6;group.w=32;group.h=12;
+  }
+  const wires=[...svg.children].filter(n=>n.localName==='line'&&n.hasAttribute('data-net')&&!n.hasAttribute('data-view-hidden')).map(n=>({a:{x:+n.getAttribute('x1'),y:+n.getAttribute('y1')},b:{x:+n.getAttribute('x2'),y:+n.getAttribute('y2')}}));
+  const bounds=arrangeLabels(groups,wires,font);for(const g of groups)for(const l of g.labels){l.node.setAttribute('x',l.x+(g.origin?g.x-g.origin.x:0));l.node.setAttribute('y',l.y+(g.origin?g.y-g.origin.y:0));l.node.setAttribute('text-anchor','start');l.node.setAttribute('pointer-events','none');}svg.dataset.labelBounds=JSON.stringify(bounds);return bounds;
 }

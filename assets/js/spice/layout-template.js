@@ -56,17 +56,27 @@ export function matchLayoutInstances(tree,source,target,{maxStates=50000,timeout
 }
 
 export function transferLayoutSnapshot(source,targetBase,match,{targetLabels=new Map(),targetOverrides=[]}={}){
-  const ids=new Map(match.components),targetNodes=new Map(targetBase.components.map(n=>[n.id,n])),oldLabels=new Map(targetOverrides.map(l=>[l.id,l.text]));
+  const ids=new Map(match.components),targetNodes=new Map(targetBase.components.map(n=>[n.id,n])),oldLabels=new Map(targetOverrides.map(l=>[l.id,l]));
   for(const n of source.components.filter(n=>n.decoration)){const bit=match.bits.get(n.ports[0]?.bit),target=targetBase.components.find(t=>t.decoration&&t.ports[0]?.bit===bit);if(!target)throw Error('Template and target ground symbols differ.');ids.set(n.id,target.id);}
   const components=source.components.map(n=>{const id=ids.get(n.id),target=targetNodes.get(id);if(!target)throw Error('Template and target symbols differ.');
+    const fitted=fitSymbol(n,target);
+    if(!fitted)throw Error('Subcircuits are topologically identical, but target symbol geometry cannot fit the template: '+id+'. No layout was changed.');
+    return {...fitted,ports:n.ports.map(p=>({...p,bit:match.bits.get(p.bit)}))};});
+  return finishTransfer(components,source,match,ids,oldLabels,targetLabels,targetBase);
+}
+
+export function fitSymbol(n,target){
+    if(n.ports.length!==target.ports.length)return null;
     const matrices=[n.editorMatrix||[1,0,0,1,0,0],...[1,-1].flatMap(a=>[1,-1].flatMap(d=>[[a,0,0,d,a<0?target.width:0,d<0?target.height:0],[0,a,d,0,d<0?target.height:0,a<0?target.width:0]]))];
     const direction={NORTH:[0,-1],SOUTH:[0,1],WEST:[-1,0],EAST:[1,0]},same=(a,b)=>Math.abs(a-b)<.001;
     const matrix=matrices.find(m=>{const corners=[[0,0],[target.width,0],[0,target.height],[target.width,target.height]].map(([x,y])=>[m[0]*x+m[2]*y+m[4],m[1]*x+m[3]*y+m[5]]);if(!same(Math.min(...corners.map(p=>p[0])),0)||!same(Math.min(...corners.map(p=>p[1])),0)||!same(Math.max(...corners.map(p=>p[0])),n.width)||!same(Math.max(...corners.map(p=>p[1])),n.height))return false;
       return n.ports.every(p=>{const q=target.ports.find(q=>q.pin===p.pin);if(!q)return false;const [vx,vy]=direction[q.side],[x,y]=direction[p.side];return same(n.x+m[0]*(q.x-target.x)+m[2]*(q.y-target.y)+m[4],p.x)&&same(n.y+m[1]*(q.x-target.x)+m[3]*(q.y-target.y)+m[5],p.y)&&m[0]*vx+m[2]*vy===x&&m[1]*vx+m[3]*vy===y;});});
-    if(!matrix)throw Error('Subcircuits are topologically identical, but target symbol geometry cannot fit the template: '+id+'. No layout was changed.');
-    return {...target,x:n.x,y:n.y,width:n.width,height:n.height,ports:n.ports.map(p=>({...p,bit:match.bits.get(p.bit)})),...(!matrix.every((v,i)=>v===[1,0,0,1,0,0][i])||n.editorMatrix?{editorMatrix:matrix}:{})};});
+    if(!matrix)return null;
+    return {...target,x:n.x,y:n.y,width:n.width,height:n.height,ports:n.ports.map(p=>({...p,bit:target.ports.find(q=>q.pin===p.pin).bit})),...(!matrix.every((v,i)=>v===[1,0,0,1,0,0][i])||n.editorMatrix?{editorMatrix:matrix}:{})};
+}
+function finishTransfer(components,source,match,ids,oldLabels,targetLabels,targetBase){
   const snapshot={components,segments:source.segments.map(w=>({...w,bit:match.bits.get(w.bit),a:{...w.a},b:{...w.b}}))};
   if(source.manualGroups?.length)snapshot.manualGroups=source.manualGroups.map(g=>({...g,members:g.members.map(id=>ids.get(id))}));
-  if(source.labelOverrides?.length)snapshot.labelOverrides=source.labelOverrides.flatMap(l=>{const owner=ids.get(l.owner);if(!owner)return [];const id=labelId(owner,l.index),text=oldLabels.get(id)??targetLabels.get(id);if(text===undefined)throw Error('Template and target label slots differ.');return [{...l,id,owner,text,orientation:[...l.orientation]}];});
+  if(source.labelOverrides?.length)snapshot.labelOverrides=source.labelOverrides.flatMap(l=>{const owner=ids.get(l.owner);if(!owner)return [];const id=labelId(owner,l.index),old=oldLabels.get(id),text=old?.text??targetLabels.get(id);if(text===undefined)throw Error('Template and target label slots differ.');return [{...l,id,owner,text,automatic:old?!!old.automatic:true,orientation:[...l.orientation]}];});
   return restoreProjectScene(targetBase,snapshot,4);
 }

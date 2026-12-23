@@ -19,7 +19,9 @@ import {placeDomLabels} from './label-placement.js';
 import {decodeProject,encodeProject,maxProjectBytes,restoreProjectScene} from './project-file.js';
 import {createEditToolbar} from './edit-toolbar.js';
 import {createActivityLog} from './activity-log.js';
-import {validateLabelTargets} from './label-layer.js';
+import {applyDisplay,levels} from './display-options.js';
+import {reconcileSnapshot} from './incremental-layout.js';
+import {validateLabelTargets,targets} from './label-layer.js';
 const filter=examples.filter.source;
 
 const $ = id => document.getElementById('spice-' + id);
@@ -33,16 +35,29 @@ if (root) {
   function setStatus(message,{severity='info',category='Rendering'}={}){status.textContent=message;activity.append({message,severity,category});}
   let drawing=null,ascPackage=null,ascExporting=false,editor=null,colorState=null,colorNodes=[];
   let svgText = '', circuit, tree, ir, lastSource='', focus='', selectedInstance='', busy = false, view = {x:0,y:0,w:1,h:1}, full = {...view}, drag;
+  let detailed=true,sourceDirty=false,layoutDirty=false;
   let pendingRoute=false,libraries={},uploadLoading=false;
   let sheetViews=new Map(),projectLoading=false;
   try{libraries=JSON.parse(sessionStorage.getItem('spice-libraries-v3')||'{}');}catch{}
   root.addEventListener('click',event=>{if(busy&&event.target.closest('a[href^="#"]'))event.preventDefault();});
-  const exports = () => { $('generate').disabled=busy||projectLoading||uploadLoading; $('upload').disabled=busy||projectLoading||uploadLoading||ascExporting; $('download-project').disabled=$('open-download').disabled = $('copy').disabled = $('download').disabled = !svgText || busy || projectLoading || editor?.working(); $('download-asc').disabled=$('download-asc-bundle').disabled=!svgText||!drawing||busy||ascExporting||!editor?.complete(); };
-  const settings = () => ({font:$('font').value, fontSize:Number($('size').value), color:defaultWireColor,gridSize:$('grid').checked&&$('conventional').checked?symbolGridSize:0,detailed:$('detailed').checked,conventional:$('conventional').checked});
+  const exports = () => { $('generate').disabled=busy||projectLoading||uploadLoading||!!editor?.working(); $('upload').disabled=busy||projectLoading||uploadLoading||ascExporting; $('download-project').disabled=$('open-download').disabled = $('copy').disabled = $('download').disabled = !svgText || busy || projectLoading || editor?.working(); $('download-asc').disabled=$('download-asc-bundle').disabled=!svgText||!drawing||busy||ascExporting||!editor?.complete(); };
+  const settings = () => ({font:$('font').value, fontSize:Number($('size').value), color:defaultWireColor,gridSize:$('grid').checked&&$('conventional').checked?symbolGridSize:0,detailed,conventional:$('conventional').checked});
   const displayGridStep=()=>circuit?.layout.report?.gridSize?Number($('grid-size').value):0;
+  const display=()=>({verbosity:Number($('verbosity').value),bulk:$('show-bulk').checked,sources:$('show-sources').checked,unused:$('show-unused').checked});
+  function describeLevel(){
+    const value=display().verbosity;
+    $('verbosity-value').textContent=value+' · '+levels[value];
+    $('verbosity').setAttribute('aria-valuetext',levels[value]);
+    $('verbosity-label').title='0 Off · 1 Transistor names · 2 All component names · 3 Names and values · 4 All labels including pins';
+  }
+  describeLevel();
   function syncSource(){
     const svg=preview.querySelector('svg');if(!svg)return;
-    editor?.resetLabelDisplay();const font=Number(svg.querySelector('style')?.textContent.match(/font-size:([\d.]+)px/)?.[1])||12,automatic=placeDomLabels(svg,font),b=editor?.placeLabels()||automatic;
+    if(!circuit||!svgText)return;
+    editor?.resetLabelDisplay();
+    const font=Number($('size').value);
+    applyDisplay(svg,circuit,{...display(),font:$('font').value,fontSize:font},editor?.labels()||[]);
+    const automatic=placeDomLabels(svg,font),b=editor?.placeLabels()||automatic;
     svg.dataset.labelBounds=JSON.stringify(b);const x=Math.min(full.x,b.x-20),y=Math.min(full.y,b.y-20);full={x,y,w:Math.max(full.x+full.w,b.right+20)-x,h:Math.max(full.y+full.h,b.bottom+20)-y};
     if(colorState)colorSvgNets(svg,colorNodes,colorState);editor?.refreshColors();showCoordinateGrid(svg,displayGridStep(),$('show-grid').checked,view);
     const exported=svg.cloneNode(true);editor?.cleanExport(exported);exported.setAttribute('width',full.w);exported.setAttribute('height',full.h);exported.setAttribute('viewBox',`${full.x} ${full.y} ${full.w} ${full.h}`);showCoordinateGrid(exported,displayGridStep(),$('show-grid').checked,full);svgText=new XMLSerializer().serializeToString(exported);$('source').value=svgText;
@@ -70,9 +85,20 @@ if (root) {
     for(const sheet of pending)editor.saveTemplateSheet(sheet);
     activity.append({category:'Tools',message:'Layout template applied to '+pending.length+' subcircuit page(s), including all nested instances.'});
   }
-  async function enableEditing(){if(!drawing||!circuit?.layout.report?.gridVerified){$('grid').checked=true;$('conventional').checked=true;await generate({resetEditor:true});}editor.setEnabled(editToolbar.enabled());exports();}
-  $('interactive').onclick=async()=>{editToolbar.set(!editToolbar.enabled());await enableEditing();preview.focus({preventScroll:true});};
-  $('label-edit').onclick=async()=>{editToolbar.set(true);await enableEditing();editor.setLabelEditing(!editor.labelEditing());preview.focus({preventScroll:true});};
+  async function switchMode(mode){
+    if(busy||editor.working())return;
+    if(mode&&!editor.canEdit()){
+      $('grid').checked=true;$('conventional').checked=true;await generate();
+      if(!editor.canEdit())return;
+    }
+    editToolbar.set(mode);editor.setMode(mode);exports();preview.focus({preventScroll:true});
+  }
+  $('interactive').onclick=()=>switchMode(editToolbar.enabled()?'':'edit');
+  $('label-edit').onclick=()=>switchMode(editToolbar.mode()==='text'?'':'text');
+  root.addEventListener('keydown',event=>{
+    if(event.key.toLowerCase()!=='t'||event.altKey||event.ctrlKey||event.metaKey||event.repeat||event.target.closest('input,select,textarea,dialog,[contenteditable=true]'))return;
+    event.preventDefault();$('label-edit').click();
+  });
   $('group').onclick=()=>{editor.toggleGroup();preview.focus({preventScroll:true});};
   const clearWiresDialog=$('clear-wires-dialog');let clearWiresContext=null;
   $('flywire').onclick=()=>{if(!editor.canEdit()||editor.working())return;clearWiresContext={tree,focus};clearWiresDialog.showModal();};
@@ -82,9 +108,9 @@ if (root) {
   root.addEventListener('spice:workspacechange',()=>{if(clearWiresDialog.open)clearWiresDialog.close();});
   document.addEventListener('keydown',event=>{if(clearWiresDialog.open&&!(event.altKey&&event.key==='Escape')){event.stopImmediatePropagation();if(event.key==='Escape'){event.preventDefault();clearWiresDialog.close();}}},{capture:true});
   $('layout-brush').onclick=()=>{editor.toggleLayoutBrush();preview.focus({preventScroll:true});};
-  $('auto-route').onclick=async()=>{editToolbar.set(true);await enableEditing();await editor.autoRoute();exports();};
+  $('auto-route').onclick=async()=>{await editor.autoRoute();exports();};
   $('wire-undo').onclick=()=>editor.undo();$('wire-redo').onclick=()=>editor.redo();
-  for(const button of root.querySelectorAll('[data-editor-mode]'))button.onclick=async()=>{editToolbar.set(true);await enableEditing();editor.chooseTool(button.dataset.editorMode);preview.focus({preventScroll:true});};
+  for(const button of root.querySelectorAll('[data-editor-mode]'))button.onclick=()=>{editor.chooseTool(button.dataset.editorMode);preview.focus({preventScroll:true});};
   for(const button of root.querySelectorAll('[data-editor-arrange]'))button.onclick=()=>{editor.arrange(button.dataset.editorArrange);preview.focus({preventScroll:true});};
   nodeColors.setEnabled(false);
   function showExampleInfo(example) {
@@ -96,8 +122,24 @@ if (root) {
   input.value = filter;
   try {input.value=sessionStorage.getItem('spice-netlist-v2')||filter;}catch{}
   showExampleInfo(Object.values(examples).find(e=>e.source===input.value));
-  input.addEventListener('input', invalidate);
-  for (const id of ['font','size','detailed','conventional','grid']) $(id).addEventListener('input', invalidate);
+  input.addEventListener('input',()=>{sourceDirty=true;invalidate();});
+  for(const id of ['conventional','grid'])$(id).addEventListener('input',()=>{
+    if(!settings().gridSize){editToolbar.set('');editor.setMode('');}
+    layoutDirty=true;invalidate();
+  });
+  function refreshAppearance(){
+    describeLevel();
+    if(!svgText||busy)return;
+    if(editToolbar.enabled()&&!editor.working()){editor.setMode('edit');return;}
+    syncSource();editor.refreshControls();
+  }
+  for(const id of ['verbosity','show-bulk','show-sources','show-unused'])$(id).oninput=refreshAppearance;
+  function updateFont(){
+    if(!$('size').checkValidity()||!$('size').value||busy||!svgText)return;
+    editor.changeFont(settings());syncSource();
+  }
+  $('font').onchange=updateFont;$('size').oninput=updateFont;
+  $('size').onchange=()=>{$('size').value=Math.max(8,Math.min(24,Math.round(Number($('size').value)||12)));updateFont();};
   function showDiagnostics(items) {
     for(const d of items){const key=JSON.stringify([d.severity,d.line,d.message,d.source]);if(loggedDiagnostics.has(key))continue;loggedDiagnostics.add(key);activity.append({...d,category:'Parser / rendering'});}
   }
@@ -188,22 +230,52 @@ if (root) {
     else if (event.key.toLowerCase() === 'f') {view={...full};setView();}
     else if (event.key.startsWith('Arrow')) {event.preventDefault();view.x+=({'ArrowLeft':-.08,'ArrowRight':.08}[event.key]||0)*view.w;view.y+=({'ArrowUp':-.08,'ArrowDown':.08}[event.key]||0)*view.h;setView();}
   });
-  async function generate({resetEditor=false}={}) {
+  async function updateSavedSheets(nextTree){
+    const pending=[],dropped=[];
+    for(const record of editor.snapshotSheets()){
+      const {scope,settings:config,snapshot}=record;
+      if(!nextTree.contexts[scope]){dropped.push(scope);continue;}
+      const c=projectHierarchy(nextTree,{focus:scope}),before=projectHierarchy(tree,{focus:scope});
+      const netlist=toNetlistsvg(c);
+      const oldIds=new Set(before.components.filter(n=>!n.synthetic).map(n=>n.name));
+      const shared=c.components.filter(n=>!n.synthetic&&oldIds.has(n.name)).length;
+      if(!shared){
+        dropped.push(scope);continue;
+      }
+      if(JSON.stringify(toNetlistsvg(before))===JSON.stringify(netlist)){
+        pending.push({...record,topology:c.topology.signature,...(record.templateSource&&!nextTree.contexts[record.templateSource]?{templateSource:undefined}:{})});continue;
+      }
+      if(before.components.length!==c.components.length||shared<oldIds.size)dropped.push(scope);
+      const rendered=await renderSchematic(netlist,config),svg=new DOMParser().parseFromString(rendered.svg,'image/svg+xml').documentElement;
+      for(const n of Object.values(c.nodes))for(const e of svg.querySelectorAll('.net_'+n.bit))e.setAttribute('data-net',n.name);
+      const base=prepareRoutingDrawing(svg,rendered.drawing,c,netlist);
+      const next=reconcileSnapshot(snapshot,base,new Set(targets(svg).map(t=>t.id)),config.gridSize);
+      if(!next){dropped.push(scope);continue;}
+      pending.push({scope,settings:config,topology:c.topology.signature,snapshot:next});
+      activity.append({category:'Layout',message:(scope||'Top')+' updated. Existing compatible placements and wiring retained. Use Auto-route for remaining flywires.'});
+    }
+    for(const scope of dropped)sheetViews.delete(scope);
+    editor.restoreSheets(pending);
+  }
+  async function generate() {
     if (busy) return;
     loggedDiagnostics=new Set();
     busy=true; editor.invalidate();nodeColors.setEnabled(false);drawing=null;ascPackage=null;svgText=''; exports(); $('generate').disabled=true;
     input.readOnly=true; $('file').disabled=true;
     for (const element of root.querySelectorAll('[data-example], select, input[type=number], input[type=color], input[type=checkbox], #spice-instances button, #spice-breadcrumbs button')) element.disabled=true;
-    setStatus('Parsing netlist and routing wires…'); preview.setAttribute('aria-busy','true');
+    setStatus(sourceDirty?'Updating schematic…':'Preparing schematic…'); preview.setAttribute('aria-busy','true');
     let items=[];
     try {
-      if(lastSource!==input.value||!tree) {
-        if(lastSource&&lastSource!==input.value){editor.clearSheets();sheetViews.clear();}
-        ir=parseHierarchy(input.value,{files:libraries});items=[...ir.diagnostics];
-        if(items.some(d=>d.severity==='error')){tree=null;throw Error('Fix the parser errors below before generating.');}
-        tree=elaborateCircuit(ir);
-        if(lastSource&&lastSource!==input.value){focus='';selectedInstance='';history.replaceState(null,'',location.pathname+location.search);}
-        else readRoute();
+      if(lastSource!==input.value||!tree||sourceDirty) {
+        const nextIR=parseHierarchy(input.value,{files:libraries});items=[...nextIR.diagnostics];
+        if(items.some(d=>d.severity==='error'))throw Error('Fix the parser errors below before generating.');
+        const nextTree=elaborateCircuit(nextIR);
+        if(lastSource&&tree){
+          await updateSavedSheets(nextTree);
+          if(!nextTree.contexts[focus]){focus='';history.replaceState(null,'',location.pathname+location.search);}
+          selectedInstance='';
+        }else readRoute();
+        tree=nextTree;ir=nextIR;
         lastSource=input.value;
         try{sessionStorage.setItem('spice-netlist-v2',input.value);}catch{}
       }
@@ -283,9 +355,14 @@ if (root) {
       if(circuit.layout?.report?.powerOrderViolations)status.textContent+=` Layout: ${circuit.layout.report.powerOrderViolations} DC ordering preference(s) unmet; see messages.`;
       if(circuit.layout?.report?.groundPlacement?.startsWith('ELK fallback'))status.textContent+=' Ground marker: routed fallback; no safe short attachment found.';
       activity.append({message:status.textContent,category:'Rendering',severity:warnings?'warning':'info'});
-      $('json').value=JSON.stringify({circuit,netlist,hierarchy:ir},null,2);nodeColors.setCircuit(circuit,input.value);editor.mount(preview.querySelector('svg'),drawing,circuit,netlist,settings(),{reset:resetEditor,scope:focus});syncSource();
-      if(!resetEditor&&sheetViews.has(focus))view={...sheetViews.get(focus)};
-      else sheetViews.set(focus,{...view});setView();
+      $('json').value=JSON.stringify({circuit,netlist,hierarchy:ir},null,2);
+      if(!settings().gridSize)editToolbar.set('');
+      editor.mount(preview.querySelector('svg'),drawing,circuit,netlist,settings(),{scope:focus});
+      nodeColors.setCircuit(circuit,input.value,sourceDirty);
+      if(editor.stats().unrouted)status.textContent+=' '+editor.stats().unrouted+' connection(s) pending. Use Auto-route or wire manually.';
+      sourceDirty=false;layoutDirty=false;
+      if(sheetViews.has(focus))view={...sheetViews.get(focus)};
+      else {view={...full};sheetViews.set(focus,{...view});}setView();
       $('selection').textContent='Click a component to inspect its original statement and pin connections.';
       updateHierarchy();
     } catch(error) {
@@ -293,7 +370,7 @@ if (root) {
       $('selection').textContent=''; setStatus(error.message,{severity:'error'});
       if(!tree){$('hierarchy-panel').hidden=true;$('selection-actions').hidden=true;$('breadcrumbs').replaceChildren();}
       else if(!tree.contexts[focus]){const home=document.createElement('button');home.type='button';home.textContent='Return to Top';home.onclick=()=>route('');$('breadcrumbs').replaceChildren(home);}
-      nodeColors.setCircuit(null,input.value);
+      nodeColors.setEnabled(false);
       if(error.diagnostics)items=error.diagnostics;
       if (!items.some(d=>d.severity==='error')) items.push({severity:'error',line:0,message:error.message});
       showDiagnostics(items);
@@ -305,8 +382,13 @@ if (root) {
       if(pendingRoute){pendingRoute=false;readRoute();queueMicrotask(generate);}
     }
   }
-  $('generate').onclick=()=>generate({resetEditor:true});
-  for (const button of root.querySelectorAll('[data-example]')) button.onclick=()=>{const example=examples[button.dataset.example];input.value=example.source;invalidate();showExampleInfo(example);generate();};
+  $('generate').onclick=()=>{
+    if(!sourceDirty&&!layoutDirty&&svgText&&input.value===lastSource){
+      activity.append({category:'Rendering',message:'Up to date. Layout and manual wiring unchanged.'});return;
+    }
+    return generate();
+  };
+  for (const button of root.querySelectorAll('[data-example]')) button.onclick=()=>{const example=examples[button.dataset.example];input.value=example.source;invalidate();editor.clearSheets();sheetViews.clear();tree=null;lastSource='';sourceDirty=false;focus='';history.replaceState(null,'',location.pathname+location.search);showExampleInfo(example);generate();};
   const uploadDialog=$('upload-dialog');
   $('cancel-upload').onclick=()=>uploadDialog.close('cancel');
   uploadDialog.addEventListener('cancel',event=>{event.preventDefault();uploadDialog.close('cancel');});
@@ -331,8 +413,9 @@ if (root) {
       const opened=resolveUploads(assigned);if(opened.project){await openProject(opened.project.text);return;}
       const next={...libraries};for(const f of opened.libraries){for(const name of Object.keys(next))if(uploadName(name)===uploadName(f.name))delete next[name];Object.defineProperty(next,f.name,{value:f.text,enumerable:true,configurable:true,writable:true});}
       libraries=next;try{sessionStorage.setItem('spice-libraries-v3',JSON.stringify(libraries));}catch{}
-      editor.invalidate();editor.clearSheets();sheetViews.clear();tree=null;lastSource='';
-      if(opened.netlist){input.value=opened.netlist.text;focus='';selectedInstance='';history.replaceState(null,'',location.pathname+location.search);}
+      editor.invalidate();
+      if(opened.netlist){editor.clearSheets();sheetViews.clear();tree=null;lastSource='';sourceDirty=false;input.value=opened.netlist.text;showExampleInfo(Object.values(examples).find(e=>e.source===input.value));focus='';selectedInstance='';history.replaceState(null,'',location.pathname+location.search);}
+      if(!opened.netlist)sourceDirty=true;
       activity.append({category:'Files',message:(opened.netlist?'Opened '+opened.netlist.name+'. ':'')+opened.libraries.length+' library file(s) loaded.'});
       await generate();
     }catch(error){setStatus('File could not be opened: '+error.message,{severity:'error',category:'Files'});}
@@ -366,14 +449,17 @@ if (root) {
       editor.invalidate();editor.restoreSheets(p.sheets);sheetViews=new Map(p.sheets.filter(s=>s.view).map(s=>[s.scope,s.view]));sheetViews.set(p.focus,p.view);
       input.value=p.source;libraries=p.libraries;tree=nextTree;ir=nextIR;lastSource=p.source;focus=p.focus;selectedInstance='';
       for(const id of ['font','size'])$(id).value=id==='font'?p.settings.font:p.settings.fontSize;
-      for(const [id,value]of Object.entries({detailed:p.settings.detailed,conventional:p.settings.conventional,grid:!!p.settings.gridSize,'show-grid':p.showGrid}))$(id).checked=value;
-      editToolbar.set(p.interactive);
+      detailed=p.settings.detailed;sourceDirty=false;
+      const opts=p.display||{verbosity:4,bulk:true,sources:true,unused:true};
+      $('verbosity').value=opts.verbosity;describeLevel();
+      for(const [id,value]of Object.entries({'show-bulk':opts.bulk,'show-sources':opts.sources,'show-unused':opts.unused,conventional:p.settings.conventional,grid:!!p.settings.gridSize,'show-grid':p.showGrid}))$(id).checked=value;
+      editToolbar.set(p.labelEditing?'text':p.interactive?'edit':'');
       $('grid-size').value=p.displayGridStep;
       history.replaceState(null,'',location.pathname+location.search+(focus?'#'+new URLSearchParams({instance:focus}):''));
       nodeColors.restore(p.colors);showExampleInfo(Object.values(examples).find(e=>e.source===input.value));
       try{sessionStorage.setItem('spice-libraries-v3',JSON.stringify(libraries));sessionStorage.setItem('spice-netlist-v2',input.value);}catch{}
       activity.append({category:'Files',message:Object.keys(libraries).length+' project library file(s) loaded.'});
-      await generate();if(svgText){editor.setLabelEditing(p.labelEditing===true);status.textContent+=' Project restored.';activity.append({message:'Project restored.',category:'Files'});}
+      await generate();if(svgText){status.textContent+=' Project restored.';activity.append({message:'Project restored.',category:'Files'});}
     }finally{root.inert=wasInert;projectLoading=false;exports();}
   }
   const downloadDialog=$('download-dialog');
@@ -387,7 +473,7 @@ if (root) {
   $('download-project').onclick=()=>{
     try{
       const sheets=editor.snapshotSheets().filter(s=>tree?.contexts[s.scope]&&projectHierarchy(tree,{focus:s.scope}).topology.signature===s.topology).map(s=>({...s,...(sheetViews.has(s.scope)?{view:sheetViews.get(s.scope)}:{})}));
-      const text=encodeProject({source:input.value,libraries,settings:settings(),displayGridStep:Number($('grid-size').value),showGrid:$('show-grid').checked,interactive:editToolbar.enabled(),flywire:false,labelEditing:editor.labelEditing(),focus,view:{...view},colors:nodeColors.snapshot(),sheets});
+      const text=encodeProject({source:input.value,libraries,settings:settings(),display:display(),displayGridStep:Number($('grid-size').value),showGrid:$('show-grid').checked,interactive:editToolbar.enabled(),flywire:false,labelEditing:editor.labelEditing(),focus,view:{...view},colors:nodeColors.snapshot(),sheets});
       downloadDialog.close();const url=URL.createObjectURL(new Blob([text],{type:'application/json;charset=utf-8'})),a=document.createElement('a');a.href=url;a.download='spice-schematic.spiceproj';a.click();setTimeout(()=>URL.revokeObjectURL(url),1000);
       setStatus('Project saved. Upload the .spiceproj file to resume editing.',{category:'Files'});
     }catch(error){setStatus('Project save failed: '+error.message,{severity:'error',category:'Files'});}

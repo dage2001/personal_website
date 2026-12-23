@@ -9,6 +9,7 @@ import {bindValue} from './parameters.js';
 export function blockInterface(tree,context) {
   const pins=context.ports.map((p,i)=>({pin:'P'+i,name:p.name,label:p.label||p.name,node:p.node,implicit:false}));
   const used=new Set(leafDevices(context).flatMap(c=>Object.values(c.terminals)));
+  for(const p of pins)if(!used.has(p.node))p.unused=true;
   for(const global of tree.ir.globals) {
     const node=nodeName([],global);
     if(used.has(node)&&!pins.some(p=>p.node===node))pins.push({pin:'G'+pins.length,label:global==='0'?'⏚ 0':'global: '+global,node,implicit:true});

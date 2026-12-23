@@ -3,7 +3,16 @@ import {mapTransistorMotifs} from './transistor-motifs.js';
 const cache=new Map();let hits=0,misses=0;
 export const getLayoutCacheStats=()=>({hits,misses,entries:cache.size});
 export async function renderSchematic(netlist, settings) {
-  const normalized=normalizeLayout(netlist),key=JSON.stringify([normalized.netlist,settings]);
+  const normalized=normalizeLayout(netlist),values=new Map();
+  // These single-line captions do not participate in ELK placement, orientation or routing.
+  // Keep the worker/cache independent of their value, and bind actual text after layout.
+  for(const [id,cell] of Object.entries(normalized.netlist.modules.circuit.cells)){
+    if(!['r_v','l_v','c_v','d_v','q_npn','q_pnp','spice_nmos','spice_pmos','spice_m','i','v'].includes(cell.type))continue;
+    const value=cell.attributes.value.trim();
+    if(!value||value.length>(settings.detailed?32:24)||/[\r\n]/.test(value))continue;
+    values.set(id,value);cell.attributes.value='VALUE';
+  }
+  const key=JSON.stringify([normalized.netlist,settings]);
   let source=cache.get(key);
   if(source){hits++;cache.delete(key);cache.set(key,source);}
   else {
@@ -12,6 +21,12 @@ export async function renderSchematic(netlist, settings) {
   }
   const doc=new DOMParser().parseFromString(source.svg,'image/svg+xml');
   if(doc.querySelector('parsererror'))throw Error('Renderer produced invalid SVG.');
+  for(const [id,value] of values){
+    const group=doc.getElementById('cell_'+id);
+    const caption=group?.querySelector('text[data-layout-label]:not(.ref)');
+    if(!caption)throw Error('Missing value label for '+normalized.ids.get(id));
+    caption.textContent=value;
+  }
   for(const element of doc.querySelectorAll('[id],[class]')) {
     const id=element.getAttribute('id');
     if(id?.startsWith('cell_')&&normalized.ids.has(id.slice(5)))element.setAttribute('id','cell_'+normalized.ids.get(id.slice(5)));
