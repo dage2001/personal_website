@@ -128,9 +128,10 @@ function trimNets(svg,mask,circuit,pins){
 }
 
 export function applyDisplay(svg,circuit,options,labels){
+  for(const shaft of svg.querySelectorAll('[data-mos-shaft]'))shaft.setAttribute('d',options.bulk?'M38,55 H58':'M38,70 H55');
   for(const node of svg.querySelectorAll('[data-mos-arrow]')){
     if(!node.dataset.originalArrow)node.dataset.originalArrow=node.getAttribute('d');
-    node.setAttribute('d',options.bulk?node.dataset.originalArrow:node.dataset.mosArrow==='p'?'M38,70 H55 M46,66 L39,70 46,74 Z':'M38,70 H55 M47,66 L54,70 47,74 Z');
+    node.setAttribute('d',options.bulk?node.dataset.originalArrow:node.dataset.mosArrow==='p'?'M46,68 L39,70 46,72 Z':'M47,68 L54,70 47,72 Z');
   }
   for(const node of svg.querySelectorAll('[data-view-anchor]'))node.removeAttribute('data-view-anchor');
   for(const node of svg.querySelectorAll('[data-view-symbol]'))node.remove();
