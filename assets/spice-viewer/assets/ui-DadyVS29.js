@@ -435,7 +435,7 @@ function xo(t, e) {
   }
   return { version: 1, priorityCap: s.priorityCap, groups: c, relations: s.relations, pairs: i, faces: d };
 }
-const nt = () => /* @__PURE__ */ Object.create(null), Oe = (t) => t.toLowerCase();
+const nt = () => /* @__PURE__ */ Object.create(null), Te = (t) => t.toLowerCase();
 function Rn(t) {
   const e = nt();
   for (let n = 0; n < t.length; n++) {
@@ -443,7 +443,7 @@ function Rn(t) {
     if (/^params?:$/i.test(s)) continue;
     const r = /^([a-z_][\w.$]*)(?:=([\s\S]*))?$/i.exec(s);
     if (!r) throw Error("Expected named parameter assignment, got: " + s);
-    const a = Oe(r[1]);
+    const a = Te(r[1]);
     let l = r[2];
     if (l === void 0) {
       const i = /^=([\s\S]*)$/.exec(t[++n] || "");
@@ -478,7 +478,7 @@ function ln(t, e = {}) {
     try {
       const N = Ct(b);
       if (!N.length) continue;
-      const A = Oe(N[0]), k = c.at(-1);
+      const A = Te(N[0]), k = c.at(-1);
       if (u) {
         i("warning", _, "Statement after .end is not rendered: " + b);
         continue;
@@ -494,9 +494,9 @@ function ln(t, e = {}) {
       if (p) continue;
       if (A === ".subckt") {
         if (N.length < 2) throw Error(".SUBCKT requires a name.");
-        const [M, I] = an(N.slice(2)), S = Oe(N[1]);
+        const [M, I] = an(N.slice(2)), S = Te(N[1]);
         if (Object.hasOwn(k.definitions, S)) throw Error("Duplicate subcircuit definition: " + N[1]);
-        const x = M.map(Oe);
+        const x = M.map(Te);
         if (new Set(x).size !== M.length || x.includes("0")) throw Error("Subcircuit formal ports must be unique and cannot be ground 0.");
         if (M.some(($) => /[{}()=]/.test($))) throw Error("Invalid formal port.");
         if (c.length > 64) throw Error("Definition nesting exceeds 64 levels.");
@@ -506,7 +506,7 @@ function ln(t, e = {}) {
       }
       if (A === ".ends") {
         if (c.length === 1) throw Error("Unmatched .ENDS.");
-        if (N[1] && Oe(N[1]) !== Oe(k.name)) throw Error(".ENDS name does not match " + k.name);
+        if (N[1] && Te(N[1]) !== Te(k.name)) throw Error(".ENDS name does not match " + k.name);
         c.pop();
         continue;
       }
@@ -524,13 +524,13 @@ function ln(t, e = {}) {
       }
       if (A === ".global") {
         if (N.length < 2) throw Error(".GLOBAL requires nodes.");
-        for (const M of N.slice(1)) l.add(Oe(M));
+        for (const M of N.slice(1)) l.add(Te(M));
       }
       if (A.startsWith(".") && k.directives.push({ line: _, text: b }), A.startsWith("x")) {
         const [M, I] = an(N.slice(1));
         if (!M.length) throw Error("X instance requires a subcircuit name.");
         const S = /;§pnba\s+(.+)$/i.exec(b)?.[1].split(")");
-        k.instances.push({ name: N[0], nodes: M.slice(0, -1).map(Oe), definitionName: M.at(-1), definitionId: null, parameters: I, line: _, raw: b, pinNames: S });
+        k.instances.push({ name: N[0], nodes: M.slice(0, -1).map(Te), definitionName: M.at(-1), definitionId: null, parameters: I, line: _, raw: b, pinNames: S });
       } else k.statements.push({ line: _, text: b });
     } catch (N) {
       i("error", _, N.message + " Statement: " + b);
@@ -538,7 +538,7 @@ function ln(t, e = {}) {
   c.length > 1 && i("error", c.at(-1).line, "Unclosed .SUBCKT " + c.at(-1).name), p && i("error", 0, "Unclosed .control block.");
   function m(b, _) {
     for (; b; ) {
-      if (Object.hasOwn(b.definitions, Oe(_))) return b.definitions[Oe(_)];
+      if (Object.hasOwn(b.definitions, Te(_))) return b.definitions[Te(_)];
       b = a[b.parent];
     }
     return null;
@@ -547,9 +547,9 @@ function ln(t, e = {}) {
     const _ = [...b.statements[0]?.line === 1 ? [] : [{ line: 0, text: "* Scope" }], ...b.statements], N = bo(_.map((k) => k.text).join(`
 `), { models: a[b.parent]?.models });
     b.devices = N.components.map((k) => ({ ...k, line: _[k.line - 1]?.line || b.line })), b.models = N.models, b === o && (o.title = N.title), r.push(...N.diagnostics.filter((k) => !k.message.includes("No supported components to render.") && !k.message.includes("300 components")).map((k) => ({ ...k, line: _[k.line - 1]?.line || b.line })));
-    const A = new Set(b.devices.map((k) => Oe(k.name)));
+    const A = new Set(b.devices.map((k) => Te(k.name)));
     for (const k of b.instances)
-      if (A.has(Oe(k.name)) && i("error", k.line, "Duplicate instance/device name: " + k.name), A.add(Oe(k.name)), k.definitionId = m(b, k.definitionName), !k.definitionId && !/^\{[\s\S]*\}$/.test(k.definitionName)) i("error", k.line, "Undefined subcircuit: " + k.definitionName + " in " + k.name);
+      if (A.has(Te(k.name)) && i("error", k.line, "Duplicate instance/device name: " + k.name), A.add(Te(k.name)), k.definitionId = m(b, k.definitionName), !k.definitionId && !/^\{[\s\S]*\}$/.test(k.definitionName)) i("error", k.line, "Undefined subcircuit: " + k.definitionName + " in " + k.name);
       else if (k.definitionId) {
         const M = a[k.definitionId];
         M.ports.length !== k.nodes.length && i("error", k.line, `${k.name}: ${M.name} expects ${M.ports.length} ports; got ${k.nodes.length}.`);
@@ -1382,7 +1382,7 @@ Object.getOwnPropertyNames(j).filter((t) => !Ao.includes(t) && it[t] === void 0)
 });
 it.Jsep = j;
 const Mo = "ConditionalExpression";
-var To = {
+var Oo = {
   name: "ternary",
   init(t) {
     t.hooks.add("after-expression", function(n) {
@@ -1409,8 +1409,8 @@ var To = {
     });
   }
 };
-it.plugins.register(To);
-const Oo = "ConditionalExpression";
+it.plugins.register(Oo);
+const To = "ConditionalExpression";
 var Io = {
   name: "ternary",
   init(t) {
@@ -1422,7 +1422,7 @@ var Io = {
           this.index++;
           const a = this.gobbleExpression();
           if (a || this.throwError("Expected expression"), n.node = {
-            type: Oo,
+            type: To,
             test: s,
             consequent: r,
             alternate: a
@@ -1439,7 +1439,7 @@ var Io = {
   }
 };
 it.plugins.register(Io);
-const Lo = { t: 1e12, g: 1e9, k: 1e3, m: 1e-3, u: 1e-6, µ: 1e-6, μ: 1e-6, n: 1e-9, p: 1e-12, f: 1e-15 }, dn = { abs: Math.abs, sqrt: Math.sqrt, exp: Math.exp, ln: Math.log, log: Math.log, log10: Math.log10, sin: Math.sin, cos: Math.cos, tan: Math.tan, asin: Math.asin, acos: Math.acos, atan: Math.atan, atan2: Math.atan2, sinh: Math.sinh, cosh: Math.cosh, tanh: Math.tanh, min: Math.min, max: Math.max, ceil: Math.ceil, floor: Math.floor, round: Math.round, int: Math.trunc, sgn: Math.sign, pow: Math.pow, pwr: (t, e) => Math.abs(t) ** e, mod: (t, e) => t % e, limit: (t, e, n) => Math.min(Math.max(t, e), n) }, Te = (t) => Number(t) > 0.5;
+const Lo = { t: 1e12, g: 1e9, k: 1e3, m: 1e-3, u: 1e-6, µ: 1e-6, μ: 1e-6, n: 1e-9, p: 1e-12, f: 1e-15 }, dn = { abs: Math.abs, sqrt: Math.sqrt, exp: Math.exp, ln: Math.log, log: Math.log, log10: Math.log10, sin: Math.sin, cos: Math.cos, tan: Math.tan, asin: Math.asin, acos: Math.acos, atan: Math.atan, atan2: Math.atan2, sinh: Math.sinh, cosh: Math.cosh, tanh: Math.tanh, min: Math.min, max: Math.max, ceil: Math.ceil, floor: Math.floor, round: Math.round, int: Math.trunc, sgn: Math.sign, pow: Math.pow, pwr: (t, e) => Math.abs(t) ** e, mod: (t, e) => t % e, limit: (t, e, n) => Math.min(Math.max(t, e), n) }, Oe = (t) => Number(t) > 0.5;
 function mt(t, e = {}) {
   const n = /* @__PURE__ */ new Set();
   let s = 0;
@@ -1463,17 +1463,17 @@ function mt(t, e = {}) {
       const o = r(e[d]);
       return n.delete(d), o;
     }
-    if (i.type === "ConditionalExpression") return Te(a(i.test)) ? a(i.consequent) : a(i.alternate);
+    if (i.type === "ConditionalExpression") return Oe(a(i.test)) ? a(i.consequent) : a(i.alternate);
     if (i.type === "UnaryExpression") {
       const d = a(i.argument);
       if (i.operator === "-") return -d;
       if (i.operator === "+") return +d;
-      if (i.operator === "!" || i.operator === "~") return !Te(d);
+      if (i.operator === "!" || i.operator === "~") return !Oe(d);
     }
     if (i.type === "BinaryExpression") {
       const d = a(i.left);
-      if (i.operator === "&&") return Te(d) && Te(a(i.right));
-      if (i.operator === "||") return Te(d) || Te(a(i.right));
+      if (i.operator === "&&") return Oe(d) && Oe(a(i.right));
+      if (i.operator === "||") return Oe(d) || Oe(a(i.right));
       const o = a(i.right);
       switch (i.operator) {
         case "+":
@@ -1489,11 +1489,11 @@ function mt(t, e = {}) {
         case "%":
           return d % o;
         case "^":
-          return Te(d) !== Te(o);
+          return Oe(d) !== Oe(o);
         case "&":
-          return Te(d) && Te(o);
+          return Oe(d) && Oe(o);
         case "|":
-          return Te(d) || Te(o);
+          return Oe(d) || Oe(o);
         case ">":
           return d > o;
         case "<":
@@ -1514,7 +1514,7 @@ function mt(t, e = {}) {
       const d = i.callee.name.toLowerCase();
       if (d === "if") {
         if (i.arguments.length !== 3) throw Error("if() needs three arguments.");
-        return Te(a(i.arguments[0])) ? a(i.arguments[1]) : a(i.arguments[2]);
+        return Oe(a(i.arguments[0])) ? a(i.arguments[1]) : a(i.arguments[2]);
       }
       if (Object.hasOwn(dn, d)) return dn[d](...i.arguments.map(a));
     }
@@ -1524,7 +1524,7 @@ function mt(t, e = {}) {
   if (typeof l == "number" && !Number.isFinite(l)) throw Error("Structural expression is not finite.");
   return l;
 }
-function Tt(t, { isolate: e = "" } = {}) {
+function Ot(t, { isolate: e = "" } = {}) {
   Eo(t);
   const n = ye(), s = /* @__PURE__ */ new Map();
   let r = 0, a = 0;
@@ -1911,7 +1911,7 @@ function Dn(t, e) {
 function Xe(t, { mode: e = "hierarchical", expanded: n = /* @__PURE__ */ new Set(), focus: s = "" } = {}) {
   const r = t, a = t.contexts[s];
   if (!a) throw Error("Unknown instance: " + s);
-  s && (t = Tt(t.ir, { isolate: s }));
+  s && (t = Ot(t.ir, { isolate: s }));
   const l = t.contexts[s];
   if (!l) throw Error("Unknown instance: " + s);
   const i = [], d = [];
@@ -1949,7 +1949,7 @@ function Xe(t, { mode: e = "hierarchical", expanded: n = /* @__PURE__ */ new Set
 }
 function Vo(t, e) {
   const n = rt(t.contexts[e.focus]);
-  e.localScope && (t = Tt(t.ir, { isolate: e.focus }));
+  e.localScope && (t = Ot(t.ir, { isolate: e.focus }));
   const s = [], r = /* @__PURE__ */ new Set();
   for (const i of e.components)
     if (!i.synthetic)
@@ -2049,7 +2049,7 @@ async function ft(t, e) {
 function Fo(t, e) {
   const n = new Worker(new URL(
     /* @vite-ignore */
-    "" + new URL("render-worker-BSASITvw.js", import.meta.url).href,
+    "" + new URL("render-worker-Cdh4WL2I.js", import.meta.url).href,
     import.meta.url
   ), { type: "module" });
   return new Promise((s, r) => {
@@ -2402,7 +2402,7 @@ const Zo = [
   ["#ebe8f1", "#d4d1e4", "#cac6df", "#bab5d4", "#a39ec7", "#8d89ba", "#7a77af", "#5f5f95", "#454778"],
   ["#ede4db", "#e0d6cc", "#d4c8bc", "#cbbbae", "#b6a496", "#a28f80", "#8e7b6a", "#7d6a5b", "#55473c"],
   ["#eaebed", "#dedee0", "#d4d4d6", "#c1c1c1", "#a9adb0", "#979b9e", "#818588", "#666a6d", "#3a3e3f"]
-].flat(), tn = "#292b29", Ot = [.../* @__PURE__ */ new Set(["#f6a168", "#65a583", "#5d8bbf", "#c091ab", ...[5, 6, 7, 8, 4, 3, 2, 1, 0].flatMap((t) => [4, 2, 0, 6, 1, 3, 5, 7, 8, 9].map((e) => Zo[e * 9 + t]))])], mn = (t) => /^#[\da-f]{6}$/i.test(t), gn = "spice-node-colors-v1";
+].flat(), tn = "#292b29", Tt = [.../* @__PURE__ */ new Set(["#f6a168", "#65a583", "#5d8bbf", "#c091ab", ...[5, 6, 7, 8, 4, 3, 2, 1, 0].flatMap((t) => [4, 2, 0, 6, 1, 3, 5, 7, 8, 9].map((e) => Zo[e * 9 + t]))])], mn = (t) => /^#[\da-f]{6}$/i.test(t), gn = "spice-node-colors-v1";
 function Bn(t) {
   let e = 2166136261;
   for (let n = 0; n < t.length; n++) e = Math.imul(e ^ t.charCodeAt(n), 16777619);
@@ -2417,7 +2417,7 @@ class Jo {
     n !== this.sourceId && (this.sourceId = n, this.manual.clear(), this.assigned.clear());
   }
   color(e) {
-    return this.manual.has(e) ? this.manual.get(e) : this.auto ? (this.assigned.has(e) || this.assigned.set(e, Ot[this.assigned.size % Ot.length]), this.assigned.get(e)) : tn;
+    return this.manual.has(e) ? this.manual.get(e) : this.auto ? (this.assigned.has(e) || this.assigned.set(e, Tt[this.assigned.size % Tt.length]), this.assigned.get(e)) : tn;
   }
   set(e, n) {
     if (!mn(n)) throw Error("Invalid node color.");
@@ -3797,14 +3797,14 @@ Actual: ` + v.attribValue
             });
           });
           for (var Z = 0, pe = v.attribList.length; Z < pe; Z++) {
-            var ue = v.attribList[Z], ae = ue[0], Ce = ue[1], me = Ne(ae, !0), he = me.prefix, je = me.local, T = he === "" ? "" : D.ns[he] || "", H = {
+            var ue = v.attribList[Z], ae = ue[0], Ce = ue[1], me = Ne(ae, !0), he = me.prefix, je = me.local, O = he === "" ? "" : D.ns[he] || "", H = {
               name: ae,
               value: Ce,
               prefix: he,
               local: je,
-              uri: T
+              uri: O
             };
-            he && he !== "xmlns" && !T && (oe(
+            he && he !== "xmlns" && !O && (oe(
               v,
               "Unbound namespace prefix: " + JSON.stringify(he)
             ), H.uri = he), v.tag.attributes[ae] = H, F(v, "onattribute", H);
@@ -4313,11 +4313,7 @@ function vr(t, e, n, s, r, a) {
   const l = s.filter((o) => !r.pins.has(Qe(e.name, o.pin))), i = [];
   for (const o of l) {
     const c = o.x, g = o.y, p = a.nodes[e.terminals[o.pin]].displayName.split("/").at(-1);
-    if (i.push((l.length > 1 ? o.pin + " " : "") + p), n === "rail") _n(t, "M" + (c - 16) + " " + g + "h32", n);
-    else {
-      const u = _n(t, "M0 0 L-16 -5 L-16 5 Z", n);
-      u.setAttribute("class", "symbol detail"), u.setAttribute("transform", "translate(" + c + " " + g + ") rotate(" + ({ NORTH: -90, SOUTH: 90, WEST: 180, EAST: 0 }[o.side] || 0) + ")");
-    }
+    i.push((l.length > 1 ? o.pin + " " : "") + p), n === "rail" ? _n(t, "M" + (c - 16) + " " + g + "h32", n) : _n(t, "M0 0 L-6 -5 H-16 V5 H-6 Z", n).setAttribute("transform", "translate(" + c + " " + g + ") rotate(" + ({ NORTH: -90, SOUTH: 90, WEST: 180, EAST: 0 }[o.side] || 0) + ")");
   }
   const d = t.querySelector("text.ref");
   d && (d.textContent = i.join(" / ")), l.length === 1 && (t.dataset.viewAnchor = JSON.stringify(Un(l[0], n)));
@@ -4356,7 +4352,7 @@ function Er(t, e, n, s) {
 }
 function Sr(t, e, n, s) {
   for (const o of t.querySelectorAll("[data-mos-arrow]"))
-    o.dataset.originalArrow || (o.dataset.originalArrow = o.getAttribute("d")), o.setAttribute("d", n.bulk ? o.dataset.originalArrow : o.dataset.mosArrow === "p" ? "M38,70 H55 M46,66 L39,70 46,74" : "M38,70 H55 M47,66 L54,70 47,74");
+    o.dataset.originalArrow || (o.dataset.originalArrow = o.getAttribute("d")), o.setAttribute("d", n.bulk ? o.dataset.originalArrow : o.dataset.mosArrow === "p" ? "M38,70 H55 M46,66 L39,70 46,74 Z" : "M38,70 H55 M47,66 L54,70 47,74 Z");
   for (const o of t.querySelectorAll("[data-view-anchor]")) o.removeAttribute("data-view-anchor");
   for (const o of t.querySelectorAll("[data-view-symbol]")) o.remove();
   for (const o of t.querySelectorAll("[data-view-hidden]"))
@@ -4525,7 +4521,7 @@ function Mr(t, e) {
     }
   }
 }
-function Tr(t, e, n, s, r, a) {
+function Or(t, e, n, s, r, a) {
   const l = document.createElement("div");
   l.id = "spice-shape-menu", l.setAttribute("role", "toolbar"), l.setAttribute("aria-label", "Block shape"), l.hidden = !0, e("app").append(l);
   let i = null;
@@ -4656,7 +4652,7 @@ function Tr(t, e, n, s, r, a) {
   }
   return new ResizeObserver(E).observe(t), window.addEventListener("resize", d), e("app").addEventListener("spice:workspacechange", d), { overlay: g, reset: c, rescale: E };
 }
-const Or = `<svg
+const Tr = `<svg
   xmlns="http://www.w3.org/2000/svg"
   width="24"
   height="24"
@@ -4777,23 +4773,23 @@ function Pr(t, e, { changed: n, inspect: s, getNetColor: r, report: a, applyLayo
   let i = null, d = null, o = !1, c = !1, g = null, p = null, u = null, m = null, h = /* @__PURE__ */ new Set(), E = 0, f = "", b = 8, _ = /* @__PURE__ */ new Map(), N = /* @__PURE__ */ new Map(), A = /* @__PURE__ */ new Map(), k = !1, M = null, I = null, S = null, x = null, V = "";
   const $ = cr();
   let K = "", Y = /* @__PURE__ */ new Map(), ee = /* @__PURE__ */ new Map();
-  const P = (w) => new DOMPoint(w.clientX, w.clientY).matrixTransform(d.getScreenCTM().inverse()), F = (w) => i.snap(P(w)), te = (w) => r?.(w) || Ot[Number(w) % Ot.length], X = (w, { severity: C = "info", log: O = !0 } = {}) => {
-    e("editor-status").textContent = w, O && a?.({ message: w, severity: C, category: "Tools" });
+  const P = (w) => new DOMPoint(w.clientX, w.clientY).matrixTransform(d.getScreenCTM().inverse()), F = (w) => i.snap(P(w)), te = (w) => r?.(w) || Tt[Number(w) % Tt.length], X = (w, { severity: C = "info", log: T = !0 } = {}) => {
+    e("editor-status").textContent = w, T && a?.({ message: w, severity: C, category: "Tools" });
   };
   function ie() {
     return { unrouted: i?.airwires().length || 0, wires: i?.segments.length || 0, editing: o, routing: c, selectedComponents: k ? [] : [...h], selectedLabels: k ? [...h] : [], labelEditing: k };
   }
   const se = [], oe = [], Ie = (w) => k ? w ? oe : se : w ? i.redoStack : i.undoStack;
   let Ne = /* @__PURE__ */ new Map();
-  const ke = () => o && !k && !!i && e("edit-tool").value === "symbol", xe = Tr(t, e, () => {
+  const ke = () => o && !k && !!i && e("edit-tool").value === "symbol", xe = Or(t, e, () => {
     const w = [...h][0];
     return { scene: i, svg: d, active: ke(), base: Ne.get(w), n: i?.components.find((C) => C.id === w && C.isBlock) };
   }, (w) => {
     h = new Set(w ? [w] : []), Z();
   }, Z, X);
   function Ee() {
-    const w = !!i, C = c || !!K, O = i && !k && Et(h, i.manualGroups), R = e("layout-brush"), W = h.size === 1 && Y.has([...h][0]);
-    R.disabled = !o || !w || c || k || !K && (!W || e("edit-tool").value !== "select"), R.setAttribute("aria-pressed", String(!!K)), R.title = K ? "Exit layout format brush (Escape)" : "Copy the selected subcircuit's internal layout", e("group").disabled = !o || !w || C || k || h.size < 2, e("group").setAttribute("aria-pressed", String(!!O)), e("group").title = O ? "Ungroup selected components (Ctrl+G or Ctrl+Shift+G)" : "Group selected components (Ctrl+G)", e("group").setAttribute("aria-label", e("group").title);
+    const w = !!i, C = c || !!K, T = i && !k && Et(h, i.manualGroups), R = e("layout-brush"), W = h.size === 1 && Y.has([...h][0]);
+    R.disabled = !o || !w || c || k || !K && (!W || e("edit-tool").value !== "select"), R.setAttribute("aria-pressed", String(!!K)), R.title = K ? "Exit layout format brush (Escape)" : "Copy the selected subcircuit's internal layout", e("group").disabled = !o || !w || C || k || h.size < 2, e("group").setAttribute("aria-pressed", String(!!T)), e("group").title = T ? "Ungroup selected components (Ctrl+G or Ctrl+Shift+G)" : "Group selected components (Ctrl+G)", e("group").setAttribute("aria-label", e("group").title);
     for (const Q of ["interactive", "flywire", "auto-route"]) e(Q).disabled = !d || (Q === "interactive" ? c : C) || k && Q !== "interactive";
     e("label-edit").disabled = !d || C, e("label-delete").disabled = !w || C || !k || !h.size, e("label-reset-all").disabled = !w || C || !k || !i?.labelOverrides?.length, e("edit-tool").disabled = !w || C;
     for (const Q of document.querySelectorAll("[data-editor-mode]"))
@@ -4805,32 +4801,32 @@ function Pr(t, e, { changed: n, inspect: s, getNetColor: r, report: a, applyLayo
   }
   function at(w) {
     const C = JSON.stringify(JSON.parse(f)[2]);
-    return [...ee].find(([O]) => {
-      const R = JSON.parse(O);
+    return [...ee].find(([T]) => {
+      const R = JSON.parse(T);
       return R[0] === w && JSON.stringify(R[2]) === C;
     })?.[1];
   }
   function ze() {
-    for (const O of d.querySelectorAll("[data-brush-dimmed]"))
-      O.style.removeProperty("opacity"), O.removeAttribute("data-brush-dimmed");
+    for (const T of d.querySelectorAll("[data-brush-dimmed]"))
+      T.style.removeProperty("opacity"), T.removeAttribute("data-brush-dimmed");
     const w = fe("g", { "data-editor-overlay": "true", "data-layout-brush-layer": "true", "pointer-events": "none" });
     if (K) {
-      for (const O of [...d.children]) O.hasAttribute("data-net") && (O.style.opacity = ".18", O.setAttribute("data-brush-dimmed", "true"));
-      for (const O of i.components) {
-        if (!Y.has(O.id)) {
-          const W = d.getElementById("cell_" + O.id);
+      for (const T of [...d.children]) T.hasAttribute("data-net") && (T.style.opacity = ".18", T.setAttribute("data-brush-dimmed", "true"));
+      for (const T of i.components) {
+        if (!Y.has(T.id)) {
+          const W = d.getElementById("cell_" + T.id);
           W.style.opacity = ".18", W.setAttribute("data-brush-dimmed", "true");
           continue;
         }
-        const R = O.id === K;
-        w.append(fe("rect", { x: O.x - 4, y: O.y - 4, width: O.width + 8, height: O.height + 8, fill: "none", stroke: R ? "#507d9c" : "#65a583", "stroke-width": 2, "vector-effect": "non-scaling-stroke", "data-brush-block": O.id }));
+        const R = T.id === K;
+        w.append(fe("rect", { x: T.x - 4, y: T.y - 4, width: T.width + 8, height: T.height + 8, fill: "none", stroke: R ? "#507d9c" : "#65a583", "stroke-width": 2, "vector-effect": "non-scaling-stroke", "data-brush-block": T.id }));
       }
     }
-    const C = new DOMParser().parseFromString(Or, "image/svg+xml").documentElement;
-    for (const O of i.components) {
-      const R = Y.has(O.id) && at(Y.get(O.id));
+    const C = new DOMParser().parseFromString(Tr, "image/svg+xml").documentElement;
+    for (const T of i.components) {
+      const R = Y.has(T.id) && at(Y.get(T.id));
       if (!R) continue;
-      const W = fe("g", { "data-layout-template-applied": O.id, transform: "translate(" + (O.x + O.width - 12) + "," + (O.y - 12) + ") scale(.75)", stroke: "#367757", "stroke-width": 2, fill: "none", "stroke-linecap": "round", "stroke-linejoin": "round" }), U = fe("title");
+      const W = fe("g", { "data-layout-template-applied": T.id, transform: "translate(" + (T.x + T.width - 12) + "," + (T.y - 12) + ") scale(.75)", stroke: "#367757", "stroke-width": 2, fill: "none", "stroke-linecap": "round", "stroke-linejoin": "round" }), U = fe("title");
       U.textContent = "Layout copied from " + R, W.append(U, fe("circle", { cx: 12, cy: 12, r: 12, fill: "white", stroke: "none" }), ...[...C.children].map((Q) => Q.cloneNode(!0))), w.append(W);
     }
     D(w);
@@ -4846,28 +4842,28 @@ function Pr(t, e, { changed: n, inspect: s, getNetColor: r, report: a, applyLayo
   }
   async function _e(w) {
     if (c || w === K) return;
-    const C = K, O = E;
+    const C = K, T = E;
     c = !0, Ee(), X("Checking subcircuit structures…");
     try {
-      if (await l(Y.get(C), Y.get(w), () => O === E && K === C), O !== E) return;
+      if (await l(Y.get(C), Y.get(w), () => T === E && K === C), T !== E) return;
       c = !1, Z(), X("Layout applied from " + C + " to " + w + ".");
     } catch (R) {
-      if (O !== E) return;
+      if (T !== E) return;
       c = !1, Z(), X(R.message, { severity: "error" });
     }
   }
   function xt(w, C) {
-    const O = A.get(w.id);
-    if (O && (C.replaceChildren(...O.children.map((R) => R.cloneNode(!0))), w.editorMatrix)) {
+    const T = A.get(w.id);
+    if (T && (C.replaceChildren(...T.children.map((R) => R.cloneNode(!0))), w.editorMatrix)) {
       const R = w.editorMatrix, W = fe("g", { transform: "matrix(" + R.join(" ") + ")", "data-editor-glyph": "true" });
       W.append(...C.childNodes);
       for (const U of W.querySelectorAll("text")) U.remove();
       C.append(W);
-      for (const [U, Q] of O.labels.entries()) {
+      for (const [U, Q] of T.labels.entries()) {
         const J = Q.node.cloneNode(!0);
         J.removeAttribute("transform");
         let B = R[0] * Q.x + R[2] * Q.y + R[4], z = R[1] * Q.x + R[3] * Q.y + R[5];
-        if (w.ports.length === 2 && O.labels.length === 2) {
+        if (w.ports.length === 2 && T.labels.length === 2) {
           const ne = Math.abs(w.ports[0].y - w.ports[1].y) < 1e-3;
           B = ne ? w.width / 2 : w.ports[0].x - w.x + 20, z = ne ? w.ports[0].y - w.y - 26 + U * 16 : w.height / 2 - 8 + U * 16, J.setAttribute("text-anchor", ne ? "middle" : "start");
         }
@@ -4912,10 +4908,10 @@ function Pr(t, e, { changed: n, inspect: s, getNetColor: r, report: a, applyLayo
     X(`${h.size ? h.size + " selected · " : ""}${w.unrouted} connection${w.unrouted === 1 ? "" : "s"} unrouted · ${w.wires} wire segments${c ? " · Auto-routing…" : ""}`, { log: !1 }), Ee(), n(i.drawing(), w, i.bounds());
     const C = i.snapshot();
     if (N.has(f) && JSON.stringify(N.get(f)) !== JSON.stringify(C)) {
-      const [O, , R] = JSON.parse(f);
+      const [T, , R] = JSON.parse(f);
       for (const W of ee.keys()) {
         const [U, , Q] = JSON.parse(W);
-        (O === U || O.startsWith(U + "/")) && JSON.stringify(R) === JSON.stringify(Q) && ee.delete(W);
+        (T === U || T.startsWith(U + "/")) && JSON.stringify(R) === JSON.stringify(Q) && ee.delete(W);
       }
     }
     N.set(f, C);
@@ -4927,22 +4923,22 @@ function Pr(t, e, { changed: n, inspect: s, getNetColor: r, report: a, applyLayo
   function L() {
     if (d?.querySelector("[data-route-preview]")?.remove(), d?.querySelector("[data-route-guides]")?.remove(), !d) return;
     if (o && e("edit-tool").value === "route" && m) {
-      const O = t.getBoundingClientRect(), R = d.getScreenCTM().inverse(), W = new DOMPoint(O.left, O.top).matrixTransform(R), U = new DOMPoint(O.right, O.bottom).matrixTransform(R), Q = fe("g", { "data-route-guides": "true", "data-editor-overlay": "true", "pointer-events": "none", stroke: "#507d9c", "stroke-opacity": 0.65, "stroke-width": 0.8, "stroke-dasharray": "5 4" });
+      const T = t.getBoundingClientRect(), R = d.getScreenCTM().inverse(), W = new DOMPoint(T.left, T.top).matrixTransform(R), U = new DOMPoint(T.right, T.bottom).matrixTransform(R), Q = fe("g", { "data-route-guides": "true", "data-editor-overlay": "true", "pointer-events": "none", stroke: "#507d9c", "stroke-opacity": 0.65, "stroke-width": 0.8, "stroke-dasharray": "5 4" });
       Q.append(fe("line", { x1: W.x, y1: m.y, x2: U.x, y2: m.y, "vector-effect": "non-scaling-stroke" }), fe("line", { x1: m.x, y1: W.y, x2: m.x, y2: U.y, "vector-effect": "non-scaling-stroke" })), D(Q);
     }
     if (!g) return;
     const w = [...g.points];
     if (m) {
-      const O = w.at(-1);
-      w.push({ x: m.x, y: O.y }, m);
+      const T = w.at(-1);
+      w.push({ x: m.x, y: T.y }, m);
     }
     const C = fe("g", { "data-route-preview": "true", "data-waypoints": g.checkpoints.length, "data-editor-overlay": "true", "pointer-events": "none" });
-    C.append(fe("polyline", { points: w.map((O) => O.x + "," + O.y).join(" "), fill: "none", stroke: te(g.bit), "stroke-width": 1.6, "stroke-dasharray": "4 3", "vector-effect": "non-scaling-stroke" })), D(C);
+    C.append(fe("polyline", { points: w.map((T) => T.x + "," + T.y).join(" "), fill: "none", stroke: te(g.bit), "stroke-width": 1.6, "stroke-dasharray": "4 3", "vector-effect": "non-scaling-stroke" })), D(C);
   }
   function re() {
     if (d?.querySelector("[data-selection-box]")?.remove(), !u || !d) return;
-    const w = u.start, C = u.end, O = C.x < w.x;
-    D(fe("rect", { x: Math.min(w.x, C.x), y: Math.min(w.y, C.y), width: Math.abs(w.x - C.x), height: Math.abs(w.y - C.y), fill: O ? "#4c9675" : "#507d9c", "fill-opacity": 0.12, stroke: O ? "#4c9675" : "#507d9c", "stroke-dasharray": O ? "5 3" : "none", "stroke-width": 1, "vector-effect": "non-scaling-stroke", "data-selection-box": O ? "crossing" : "window", "data-editor-overlay": "true", "pointer-events": "none" }));
+    const w = u.start, C = u.end, T = C.x < w.x;
+    D(fe("rect", { x: Math.min(w.x, C.x), y: Math.min(w.y, C.y), width: Math.abs(w.x - C.x), height: Math.abs(w.y - C.y), fill: T ? "#4c9675" : "#507d9c", "fill-opacity": 0.12, stroke: T ? "#4c9675" : "#507d9c", "stroke-dasharray": T ? "5 3" : "none", "stroke-width": 1, "vector-effect": "non-scaling-stroke", "data-selection-box": T ? "crossing" : "window", "data-editor-overlay": "true", "pointer-events": "none" }));
   }
   function Z() {
     if (!d || !i) return;
@@ -4962,7 +4958,7 @@ function Pr(t, e, { changed: n, inspect: s, getNetColor: r, report: a, applyLayo
       }
       d.insertBefore(U, d.querySelector('g[id^="cell_"]'));
     }
-    const w = d.querySelector('g[id^="cell_"]'), C = fe("g", { "data-editor-overlay": "true", class: "spice-wire-hit-layer" }), O = fe("g", { "data-editor-overlay": "true", class: "spice-pin-layer" });
+    const w = d.querySelector('g[id^="cell_"]'), C = fe("g", { "data-editor-overlay": "true", class: "spice-wire-hit-layer" }), T = fe("g", { "data-editor-overlay": "true", class: "spice-pin-layer" });
     for (const [U, Q] of i.segments.entries()) {
       const J = fe("line", { x1: Q.a.x, y1: Q.a.y, x2: Q.b.x, y2: Q.b.y, class: "net_" + Q.bit, "data-net": _.get(Q.bit) || String(Q.bit), "stroke-width": 1.4 });
       J.append(fe("title")), J.firstChild.textContent = "Node " + (_.get(Q.bit) || Q.bit), d.insertBefore(J, w), J.setAttribute("data-segment-index", U), o && !k && ["route", "erase"].includes(e("edit-tool").value) && C.append(fe("line", { x1: Q.a.x, y1: Q.a.y, x2: Q.b.x, y2: Q.b.y, "data-editor-wire": U, stroke: "transparent", "stroke-width": 9, "vector-effect": "non-scaling-stroke", "pointer-events": "stroke" }));
@@ -4976,9 +4972,9 @@ function Pr(t, e, { changed: n, inspect: s, getNetColor: r, report: a, applyLayo
       for (const U of i.boxes().filter((Q) => h.has(Q.id))) C.append(fe("rect", { x: U.x - 3, y: U.y - 3, width: U.width + 6, height: U.height + 6, fill: "none", stroke: "#507d9c", "stroke-dasharray": "3 3", "stroke-width": 1, "vector-effect": "non-scaling-stroke", "pointer-events": "none", "data-selected-component": U.id }));
       for (const U of i.pins()) {
         const Q = fe("circle", { cx: U.x, cy: U.y, r: 3, "data-editor-pin": U.id, "data-editor-bit": U.bit, fill: "#fff", stroke: te(U.bit), "stroke-width": 1.5, "vector-effect": "non-scaling-stroke", "pointer-events": e("edit-tool").value === "route" ? "all" : "none", tabindex: e("edit-tool").value === "route" ? 0 : -1, role: "button", "aria-label": U.owner + " " + U.pin }), J = fe("title");
-        J.textContent = U.id + " · " + (_.get(U.bit) || U.bit), Q.append(J), O.append(Q);
+        J.textContent = U.id + " · " + (_.get(U.bit) || U.bit), Q.append(J), T.append(Q);
       }
-      d.append(C, O);
+      d.append(C, T);
     }
     L();
     const R = fe("g", { "data-airwires": "true", "pointer-events": "none" });
@@ -4996,7 +4992,7 @@ function Pr(t, e, { changed: n, inspect: s, getNetColor: r, report: a, applyLayo
       X("Different nodes cannot be connected. Choose a pin or wire of the same node.", { severity: "warning" });
       return;
     }
-    const O = g.points.at(-1), R = i.findPath(g.bit, O, w);
+    const T = g.points.at(-1), R = i.findPath(g.bit, T, w);
     if (!R) {
       X("No clear grid path. Add a waypoint around the obstacle.", { severity: "warning" });
       return;
@@ -5026,19 +5022,19 @@ function Pr(t, e, { changed: n, inspect: s, getNetColor: r, report: a, applyLayo
       }
   }
   function ae(w, C = []) {
-    const O = new Map((i.labelOverrides || []).map((R) => [R.id, R]));
-    for (const R of C) O.delete(R);
-    for (const R of w) O.set(R.id, R);
-    if (JSON.stringify([...O.values()]) === JSON.stringify(i.labelOverrides || [])) {
+    const T = new Map((i.labelOverrides || []).map((R) => [R.id, R]));
+    for (const R of C) T.delete(R);
+    for (const R of w) T.set(R.id, R);
+    if (JSON.stringify([...T.values()]) === JSON.stringify(i.labelOverrides || [])) {
       Z();
       return;
     }
-    se.push(i.labelOverrides || []), se.length > 60 && se.shift(), oe.length = 0, i.labelOverrides = structuredClone([...O.values()]), Z();
+    se.push(i.labelOverrides || []), se.length > 60 && se.shift(), oe.length = 0, i.labelOverrides = structuredClone([...T.values()]), Z();
   }
   function Ce(w) {
     ae(w.map((C) => {
-      const O = $.record(C.id);
-      return { ...O, x: O.x + C.dx, y: O.y + C.dy };
+      const T = $.record(C.id);
+      return { ...T, x: T.x + C.dx, y: T.y + C.dy };
     }));
   }
   function me() {
@@ -5063,20 +5059,20 @@ function Pr(t, e, { changed: n, inspect: s, getNetColor: r, report: a, applyLayo
     if (g = null, p = null, u = null, M = null, I = null, k)
       Ie(!w).push(i.labelOverrides || []), i.labelOverrides = C.pop();
     else {
-      const O = i.labelOverrides;
-      w ? i.redo() : i.undo(), i.labelOverrides = O;
+      const T = i.labelOverrides;
+      w ? i.redo() : i.undo(), i.labelOverrides = T;
     }
     Z(), X(w ? "Redo." : "Undo.");
   }
-  function T(w) {
+  function O(w) {
     x = null, V = w, e("label-text").value = $.record(w).text, e("label-dialog").showModal(), e("label-text").focus(), e("label-text").select();
   }
   e("close-label").onclick = () => e("label-dialog").close(), e("label-dialog").addEventListener("close", () => t.focus({ preventScroll: !0 })), e("app").addEventListener("spice:workspacechange", () => {
     e("label-dialog").open && e("label-dialog").close();
   }), e("label-form").onsubmit = (w) => {
     w.preventDefault();
-    const C = $.record(V), O = e("label-text").value;
-    e("label-dialog").close(), ae([{ ...C, text: O, automatic: !1 }]), X("Display text updated. SPICE source unchanged.");
+    const C = $.record(V), T = e("label-text").value;
+    e("label-dialog").close(), ae([{ ...C, text: T, automatic: !1 }]), X("Display text updated. SPICE source unchanged.");
   }, e("label-reset").onclick = () => {
     const w = V;
     e("label-dialog").close(), ae([], [w]), X("Label reset to automatic placement and original text.");
@@ -5097,24 +5093,24 @@ function Pr(t, e, { changed: n, inspect: s, getNetColor: r, report: a, applyLayo
       return;
     }
     x = w.pointerId, w.preventDefault(), w.stopImmediatePropagation(), t.focus({ preventScroll: !0 });
-    const C = w.target.closest("[data-editor-label]"), O = C?.getAttribute("data-editor-label"), R = e("edit-tool").value, W = O && S?.id === O && w.timeStamp - S.time < 450 && Math.hypot(w.clientX - S.x, w.clientY - S.y) < 5;
-    if (S = O ? { id: O, time: w.timeStamp, x: w.clientX, y: w.clientY } : null, W) {
-      S = null, M = null, h = /* @__PURE__ */ new Set([O]), Z(), T(O);
+    const C = w.target.closest("[data-editor-label]"), T = C?.getAttribute("data-editor-label"), R = e("edit-tool").value, W = T && S?.id === T && w.timeStamp - S.time < 450 && Math.hypot(w.clientX - S.x, w.clientY - S.y) < 5;
+    if (S = T ? { id: T, time: w.timeStamp, x: w.clientX, y: w.clientY } : null, W) {
+      S = null, M = null, h = /* @__PURE__ */ new Set([T]), Z(), O(T);
       return;
     }
     if (R === "box") {
       I = { start: P(w), end: P(w), additive: w.ctrlKey || w.metaKey }, t.setPointerCapture(w.pointerId), u = I, re(), u = null;
       return;
     }
-    if (!O) {
+    if (!T) {
       h.clear(), Z();
       return;
     }
     if (w.ctrlKey || w.metaKey) {
-      h.has(O) ? h.delete(O) : h.add(O), Z();
+      h.has(T) ? h.delete(T) : h.add(T), Z();
       return;
     }
-    if ((R !== "move" || !h.has(O)) && (h = /* @__PURE__ */ new Set([O])), ["rotate", "mirror-x", "mirror-y"].includes(R)) {
+    if ((R !== "move" || !h.has(T)) && (h = /* @__PURE__ */ new Set([T])), ["rotate", "mirror-x", "mirror-y"].includes(R)) {
       v(R);
       return;
     }
@@ -5122,20 +5118,20 @@ function Pr(t, e, { changed: n, inspect: s, getNetColor: r, report: a, applyLayo
   }, { capture: !0 }), t.addEventListener("pointermove", (w) => {
     if (!(!k || !o || !i) && (I && (w.stopImmediatePropagation(), I.end = P(w), u = I, re(), u = null), M)) {
       w.stopImmediatePropagation();
-      const C = P(w), O = i.snap({ x: C.x - M.start.x, y: C.y - M.start.y });
-      M.dx = O.x, M.dy = O.y, (O.x || O.y) && (S = null), $.preview([...h].map((R) => ({ id: R, dx: O.x, dy: O.y })));
+      const C = P(w), T = i.snap({ x: C.x - M.start.x, y: C.y - M.start.y });
+      M.dx = T.x, M.dy = T.y, (T.x || T.y) && (S = null), $.preview([...h].map((R) => ({ id: R, dx: T.x, dy: T.y })));
     }
   }, { capture: !0 }), t.addEventListener("pointerup", (w) => {
     if (!(!k || x !== w.pointerId)) {
       if (x = null, w.stopImmediatePropagation(), t.hasPointerCapture(w.pointerId) && t.releasePointerCapture(w.pointerId), I) {
         const C = I;
         I = null;
-        const O = yn($.nodes(), C.start, P(w));
-        h = C.additive ? /* @__PURE__ */ new Set([...h, ...O]) : new Set(O), Z(), X(h.size + " label(s) selected.");
+        const T = yn($.nodes(), C.start, P(w));
+        h = C.additive ? /* @__PURE__ */ new Set([...h, ...T]) : new Set(T), Z(), X(h.size + " label(s) selected.");
       }
       if (M) {
         const C = M;
-        M = null, C.dx || C.dy ? (Ce([...h].map((O) => ({ id: O, dx: C.dx, dy: C.dy }))), X("Moved " + h.size + " label(s).")) : Z();
+        M = null, C.dx || C.dy ? (Ce([...h].map((T) => ({ id: T, dx: C.dx, dy: C.dy }))), X("Moved " + h.size + " label(s).")) : Z();
       }
     }
   }, { capture: !0 }), t.addEventListener("pointercancel", () => {
@@ -5143,11 +5139,11 @@ function Pr(t, e, { changed: n, inspect: s, getNetColor: r, report: a, applyLayo
   }), t.addEventListener("dblclick", (w) => {
     if (!k) return;
     w.preventDefault(), w.stopImmediatePropagation();
-    const C = P(w), O = w.target.closest("[data-editor-label]")?.getAttribute("data-editor-label") || $.nodes().findLast((R) => C.x >= R.x - 2 && C.x <= R.x + Math.max(8, R.width) + 2 && C.y >= R.y - 2 && C.y <= R.y + Math.max(12, R.height) + 2)?.id;
-    O && T(O);
+    const C = P(w), T = w.target.closest("[data-editor-label]")?.getAttribute("data-editor-label") || $.nodes().findLast((R) => C.x >= R.x - 2 && C.x <= R.x + Math.max(8, R.width) + 2 && C.y >= R.y - 2 && C.y <= R.y + Math.max(12, R.height) + 2)?.id;
+    T && O(T);
   }, { capture: !0 }), t.addEventListener("pointerdown", (w) => {
     if (k || !o || c || !i || !d || w.button !== 0 || w.shiftKey) return;
-    const C = e("edit-tool").value, O = w.target.closest("[data-editor-pin]"), R = w.target.closest("[data-editor-wire]"), W = O && i.pins().find((z) => z.id === O.dataset.editorPin), U = w.target.closest("[data-editor-group]"), Q = U ? i.manualGroups?.find((z) => z.id === U.getAttribute("data-editor-group")) : i.manualGroups?.length ? Ge(i.boxes(), i.manualGroups).find((z) => {
+    const C = e("edit-tool").value, T = w.target.closest("[data-editor-pin]"), R = w.target.closest("[data-editor-wire]"), W = T && i.pins().find((z) => z.id === T.dataset.editorPin), U = w.target.closest("[data-editor-group]"), Q = U ? i.manualGroups?.find((z) => z.id === U.getAttribute("data-editor-group")) : i.manualGroups?.length ? Ge(i.boxes(), i.manualGroups).find((z) => {
       if (!z.groupId) return !1;
       const ne = P(w);
       return ne.x >= z.x && ne.x <= z.x + z.width && ne.y >= z.y && ne.y <= z.y + z.height;
@@ -5202,19 +5198,19 @@ function Pr(t, e, { changed: n, inspect: s, getNetColor: r, report: a, applyLayo
       }
       if (p) {
         w.stopImmediatePropagation();
-        const C = P(w), O = i.snap({ x: C.x - p.start.x, y: C.y - p.start.y });
-        p.dx = O.x, p.dy = O.y;
+        const C = P(w), T = i.snap({ x: C.x - p.start.x, y: C.y - p.start.y });
+        p.dx = T.x, p.dy = T.y;
         for (const { n: R, element: W } of p.entries) {
-          W.setAttribute("transform", `translate(${R.x + O.x},${R.y + O.y})`);
+          W.setAttribute("transform", `translate(${R.x + T.x},${R.y + T.y})`);
           const U = d.querySelector('[data-selected-component="' + CSS.escape(R.id) + '"]');
           if (U) {
             const Q = It(R, i.compact);
-            U.setAttribute("x", Q.x + O.x - 3), U.setAttribute("y", Q.y + O.y - 3);
+            U.setAttribute("x", Q.x + T.x - 3), U.setAttribute("y", Q.y + T.y - 3);
           }
         }
-        for (const R of i.manualGroups || []) R.members.every((W) => h.has(W)) && d.querySelector("[data-editor-group=" + JSON.stringify(R.id) + "]")?.setAttribute("transform", `translate(${O.x},${O.y})`);
+        for (const R of i.manualGroups || []) R.members.every((W) => h.has(W)) && d.querySelector("[data-editor-group=" + JSON.stringify(R.id) + "]")?.setAttribute("transform", `translate(${T.x},${T.y})`);
         for (const R of d.querySelectorAll("[data-airwires] line"))
-          h.has(R.dataset.fromOwner) && (R.setAttribute("x1", +R.getAttribute("x1") - Number(R.dataset.dx || 0) + O.x), R.setAttribute("y1", +R.getAttribute("y1") - Number(R.dataset.dy || 0) + O.y)), h.has(R.dataset.toOwner) && (R.setAttribute("x2", +R.getAttribute("x2") - Number(R.dataset.dx || 0) + O.x), R.setAttribute("y2", +R.getAttribute("y2") - Number(R.dataset.dy || 0) + O.y)), R.dataset.dx = O.x, R.dataset.dy = O.y;
+          h.has(R.dataset.fromOwner) && (R.setAttribute("x1", +R.getAttribute("x1") - Number(R.dataset.dx || 0) + T.x), R.setAttribute("y1", +R.getAttribute("y1") - Number(R.dataset.dy || 0) + T.y)), h.has(R.dataset.toOwner) && (R.setAttribute("x2", +R.getAttribute("x2") - Number(R.dataset.dx || 0) + T.x), R.setAttribute("y2", +R.getAttribute("y2") - Number(R.dataset.dy || 0) + T.y)), R.dataset.dx = T.x, R.dataset.dy = T.y;
         return;
       }
       e("edit-tool").value === "route" && L();
@@ -5222,20 +5218,20 @@ function Pr(t, e, { changed: n, inspect: s, getNetColor: r, report: a, applyLayo
   }, { capture: !0 }), t.addEventListener("pointerup", (w) => {
     if (!u && !p) return;
     if (w.preventDefault(), w.stopImmediatePropagation(), t.hasPointerCapture(w.pointerId) && t.releasePointerCapture(w.pointerId), u) {
-      const O = u;
+      const T = u;
       u = null;
-      const R = Ge(i.boxes().filter((Q) => !d.getElementById("cell_" + Q.id)?.hasAttribute("data-view-hidden")), i.manualGroups?.filter((Q) => Q.members.every((J) => !d.getElementById("cell_" + J)?.hasAttribute("data-view-hidden")))), W = yn(R, O.start, P(w)), U = R.filter((Q) => W.includes(Q.id)).flatMap((Q) => Q.members);
-      h = O.additive ? /* @__PURE__ */ new Set([...h, ...U]) : new Set(U), Z(), X(h.size + " symbol(s) selected.");
+      const R = Ge(i.boxes().filter((Q) => !d.getElementById("cell_" + Q.id)?.hasAttribute("data-view-hidden")), i.manualGroups?.filter((Q) => Q.members.every((J) => !d.getElementById("cell_" + J)?.hasAttribute("data-view-hidden")))), W = yn(R, T.start, P(w)), U = R.filter((Q) => W.includes(Q.id)).flatMap((Q) => Q.members);
+      h = T.additive ? /* @__PURE__ */ new Set([...h, ...U]) : new Set(U), Z(), X(h.size + " symbol(s) selected.");
       return;
     }
     const C = p;
     p = null;
-    for (const O of C.entries) O.element.style.opacity = "";
+    for (const T of C.entries) T.element.style.opacity = "";
     try {
-      const O = i.moveMany(C.entries.map(({ n: R }) => ({ id: R.id, dx: C.dx, dy: C.dy })));
-      Z(), O && X("Moved " + C.entries.length + " symbol(s). Detached connections remain flywires.");
-    } catch (O) {
-      Z(), X(O.message, { severity: "error" });
+      const T = i.moveMany(C.entries.map(({ n: R }) => ({ id: R.id, dx: C.dx, dy: C.dy })));
+      Z(), T && X("Moved " + C.entries.length + " symbol(s). Detached connections remain flywires.");
+    } catch (T) {
+      Z(), X(T.message, { severity: "error" });
     }
   }, { capture: !0 }), t.addEventListener("pointercancel", () => {
     (p || u) && (p = null, u = null, Z());
@@ -5255,8 +5251,8 @@ function Pr(t, e, { changed: n, inspect: s, getNetColor: r, report: a, applyLayo
       w.key === "Escape" && (w.preventDefault(), w.stopImmediatePropagation(), De());
       return;
     }
-    const C = w.target.closest("[data-editor-pin]"), O = w.key.toLowerCase();
-    if ((w.ctrlKey || w.metaKey) && O === "g") {
+    const C = w.target.closest("[data-editor-pin]"), T = w.key.toLowerCase();
+    if ((w.ctrlKey || w.metaKey) && T === "g") {
       w.preventDefault(), w.stopImmediatePropagation(), ue(w.shiftKey);
       return;
     }
@@ -5265,7 +5261,7 @@ function Pr(t, e, { changed: n, inspect: s, getNetColor: r, report: a, applyLayo
       return;
     }
     if (k && w.key === "Enter" && h.size === 1) {
-      w.preventDefault(), w.stopImmediatePropagation(), T([...h][0]);
+      w.preventDefault(), w.stopImmediatePropagation(), O([...h][0]);
       return;
     }
     if (C && e("edit-tool").value === "route" && (w.key === "Enter" || w.key === " ")) {
@@ -5283,16 +5279,16 @@ function Pr(t, e, { changed: n, inspect: s, getNetColor: r, report: a, applyLayo
     }
     if (w.key === "Escape")
       w.preventDefault(), w.stopImmediatePropagation(), g = null, p = null, u = null, v("select");
-    else if ((w.ctrlKey || w.metaKey) && O === "z") {
+    else if ((w.ctrlKey || w.metaKey) && T === "z") {
       w.preventDefault(), w.stopImmediatePropagation(), je(w.shiftKey);
       return;
-    } else !w.ctrlKey && !w.metaKey && !w.altKey && { s: "select", b: "box", v: "move", w: "route", d: "erase", r: "rotate", x: "mirror-x", y: "mirror-y" }[O] && (w.preventDefault(), w.stopImmediatePropagation(), v({ s: "select", b: "box", v: "move", w: "route", d: "erase", r: "rotate", x: "mirror-x", y: "mirror-y" }[O]));
+    } else !w.ctrlKey && !w.metaKey && !w.altKey && { s: "select", b: "box", v: "move", w: "route", d: "erase", r: "rotate", x: "mirror-x", y: "mirror-y" }[T] && (w.preventDefault(), w.stopImmediatePropagation(), v({ s: "select", b: "box", v: "move", w: "route", d: "erase", r: "rotate", x: "mirror-x", y: "mirror-y" }[T]));
   }, { capture: !0 });
   function H(w) {
     if (!(!i || c)) {
       g = null, p = null, u = null, e("edit-tool").value = "select";
       try {
-        const C = k ? $.nodes() : Ge(i.boxes(), i.manualGroups), O = k ? h : new Set(C.filter((U) => U.members.some((Q) => h.has(Q))).map((U) => U.id)), { moves: R, rounded: W } = rr(C, O, w, b);
+        const C = k ? $.nodes() : Ge(i.boxes(), i.manualGroups), T = k ? h : new Set(C.filter((U) => U.members.some((Q) => h.has(Q))).map((U) => U.id)), { moves: R, rounded: W } = rr(C, T, w, b);
         k ? Ce(R) : i.moveMany(R.flatMap((U) => C.find((Q) => Q.id === U.id).members.map((Q) => ({ id: Q, dx: U.dx, dy: U.dy })))), Z(), X(`${h.size} ${k ? "labels" : "components"} arranged.${W ? " Centers or gaps rounded to the " + b + "-unit pin grid." : ""}${k ? "" : " Detached connections remain flywires."}`);
       } catch (C) {
         Z(), X(C.message, { severity: "error" });
@@ -5314,8 +5310,8 @@ function Pr(t, e, { changed: n, inspect: s, getNetColor: r, report: a, applyLayo
     }
   }
   return {
-    mount(w, C, O, R, W, { reset: U = !1, scope: Q = "" } = {}) {
-      E++, c = !1, K = "", Y = new Map(O.components.filter((z) => z.block).map((z) => [z.name, z.instanceId])), d = w, g = null, p = null, u = null, m = null, h.clear(), A = /* @__PURE__ */ new Map();
+    mount(w, C, T, R, W, { reset: U = !1, scope: Q = "" } = {}) {
+      E++, c = !1, K = "", Y = new Map(T.components.filter((z) => z.block).map((z) => [z.name, z.instanceId])), d = w, g = null, p = null, u = null, m = null, h.clear(), A = /* @__PURE__ */ new Map();
       for (const z of d.querySelectorAll('g[id^="cell_"]')) {
         const ne = z.getCTM().inverse();
         A.set(z.id.slice(5), { children: [...z.childNodes].map((ce) => ce.cloneNode(!0)), labels: [...z.querySelectorAll("text")].map((ce) => {
@@ -5323,20 +5319,20 @@ function Pr(t, e, { changed: n, inspect: s, getNetColor: r, report: a, applyLayo
           return { node: ce.cloneNode(!0), x: we.x, y: we.y };
         }) });
       }
-      if (b = W.gridSize || 0, _ = new Map(Object.values(O.nodes).map((z) => [z.bit, z.name])), !C || !b) {
+      if (b = W.gridSize || 0, _ = new Map(Object.values(T.nodes).map((z) => [z.bit, z.name])), !C || !b) {
         i = null, k = !1, o = !1, Ee();
         return;
       }
-      const J = _t(d, C, O, R), B = J.segments;
-      Ne = new Map(J.components.map((z) => [z.id, z])), !Y.size && e("edit-tool").value === "symbol" && (e("edit-tool").value = "select"), i = new wt(J, { step: b, segments: B, compact: !e("show-sources").checked }), f = Ke(Q, O.topology.signature, W), !U && N.has(f) && ($t(d, N.get(f).labelOverrides), i.restore(yt({ ...J, segments: B }, N.get(f), b))), k = e("label-edit").getAttribute("aria-pressed") === "true", o = k || e("interactive").getAttribute("aria-pressed") === "true", o || !U && N.has(f) ? Z() : Ee();
+      const J = _t(d, C, T, R), B = J.segments;
+      Ne = new Map(J.components.map((z) => [z.id, z])), !Y.size && e("edit-tool").value === "symbol" && (e("edit-tool").value = "select"), i = new wt(J, { step: b, segments: B, compact: !e("show-sources").checked }), f = Ke(Q, T.topology.signature, W), !U && N.has(f) && ($t(d, N.get(f).labelOverrides), i.restore(yt({ ...J, segments: B }, N.get(f), b))), k = e("label-edit").getAttribute("aria-pressed") === "true", o = k || e("interactive").getAttribute("aria-pressed") === "true", o || !U && N.has(f) ? Z() : Ee();
     },
     invalidate() {
       xe.reset(), se.length = oe.length = 0, K = "", Y.clear(), S = null, M = null, I = null, e("label-dialog").open && e("label-dialog").close(), i && !c && N.set(f, i.snapshot()), E++, c = !1, i = null, d = null, g = null, p = null, u = null, m = null, h.clear(), Ee();
     },
     snapshotSheets() {
       return i && !c && N.set(f, i.snapshot()), [...N].map(([w, C]) => {
-        const [O, R, W] = JSON.parse(w);
-        return { scope: O, topology: R, settings: W, snapshot: structuredClone(C), ...ee.has(w) ? { templateSource: ee.get(w) } : {} };
+        const [T, R, W] = JSON.parse(w);
+        return { scope: T, topology: R, settings: W, snapshot: structuredClone(C), ...ee.has(w) ? { templateSource: ee.get(w) } : {} };
       });
     },
     restoreSheets(w) {
@@ -5354,7 +5350,7 @@ function Pr(t, e, { changed: n, inspect: s, getNetColor: r, report: a, applyLayo
     labels: () => i?.labelOverrides || [],
     changeFont(w) {
       if (!i) return;
-      const [C, O, R] = JSON.parse(f), W = Ke(C, O, w);
+      const [C, T, R] = JSON.parse(f), W = Ke(C, T, w);
       if (W !== f) {
         N.set(f, i.snapshot());
         for (const [U, Q] of [...N]) {
@@ -5411,7 +5407,7 @@ function Pr(t, e, { changed: n, inspect: s, getNetColor: r, report: a, applyLayo
     }
   };
 }
-function Tn(t, e) {
+function On(t, e) {
   const n = /* @__PURE__ */ new Map(), s = (r, a, l) => {
     if (!n.has(r) || !n.has(a)) throw Error("Layout template has an unresolved control/reference.");
     n.get(r).edges.push([a, ">" + l]), n.get(a).edges.push([r, "<" + l]);
@@ -5489,7 +5485,7 @@ function Br(t, e, n, { maxStates: s = 5e4, timeout: r = 1500 } = {}) {
   const a = new Set(t.ir.globals.map((m) => At([], m))), l = { states: s, deadline: performance.now() + r }, i = /* @__PURE__ */ new Map(), d = /* @__PURE__ */ new Map(), o = (m) => (d.has(m) || d.set(m, Xe(t, { focus: m })), d.get(m)), c = (m, h) => {
     const E = JSON.stringify([m, h]);
     if (i.has(E)) return i.get(E);
-    const f = o(m), b = o(h), _ = Tn(f, a), N = Tn(b, a), A = Dr(_, N, (k, M) => k.kind !== "cell" || !k.component.block || !!c(k.component.instanceId, M.component.instanceId), l);
+    const f = o(m), b = o(h), _ = On(f, a), N = On(b, a), A = Dr(_, N, (k, M) => k.kind !== "cell" || !k.component.block || !!c(k.component.instanceId, M.component.instanceId), l);
     return i.set(E, A), A;
   };
   if (!c(e, n)) throw Error("Subcircuit structures differ; no layout was changed.");
@@ -6246,7 +6242,7 @@ function Mi(t, e = 12) {
     l.node.setAttribute("x", l.x + (a.origin ? a.x - a.origin.x : 0)), l.node.setAttribute("y", l.y + (a.origin ? a.y - a.origin.y : 0)), l.node.setAttribute("text-anchor", "start"), l.node.setAttribute("pointer-events", "none");
   return t.dataset.labelBounds = JSON.stringify(r), r;
 }
-function Ti(t) {
+function Oi(t) {
   const e = ["edit", "text"].map((c, g) => ({
     name: c,
     button: t(g ? "label-edit" : "interactive"),
@@ -6277,7 +6273,7 @@ function Ti(t) {
     o.scrollWidth <= o.clientWidth || c.ctrlKey || !c.deltaY || (c.preventDefault(), o.scrollLeft += c.deltaY);
   }, { passive: !1 }), i(""), { mode: () => a, set: i, enabled: () => a === "edit" };
 }
-function Oi(t) {
+function Ti(t) {
   const e = t("diagnostics"), n = t("messages"), s = t("toggle-log");
   let r = 0, a = !0, l = !1;
   function i(m) {
@@ -6307,10 +6303,10 @@ function Oi(t) {
   }
   return { append: u };
 }
-const On = (t, e, n) => ({ ...t, x: e, y: n, ports: t.ports.map((s) => ({ ...s, x: s.x + e - t.x, y: s.y + n - t.y })) }), Ii = (t, e) => Math.max(e.a.x, e.b.x) >= t.x && Math.min(e.a.x, e.b.x) <= t.x + t.width && Math.max(e.a.y, e.b.y) >= t.y && Math.min(e.a.y, e.b.y) <= t.y + t.height;
+const Tn = (t, e, n) => ({ ...t, x: e, y: n, ports: t.ports.map((s) => ({ ...s, x: s.x + e - t.x, y: s.y + n - t.y })) }), Ii = (t, e) => Math.max(e.a.x, e.b.x) >= t.x && Math.min(e.a.x, e.b.x) <= t.x + t.width && Math.max(e.a.y, e.b.y) >= t.y && Math.min(e.a.y, e.b.y) <= t.y + t.height;
 function Li(t, e, n, s, r, a) {
   const l = Ge(e.map((g) => It(g, a)), n), i = new Set(t.ports.map((g) => g.bit)), d = e.flatMap((g) => g.ports.filter((p) => i.has(p.bit))), o = (g, p) => {
-    const u = On(t, g, p), m = It(u, a);
+    const u = Tn(t, g, p), m = It(u, a);
     return !l.some((h) => h.x <= m.x + m.width + r && h.x + h.width >= m.x - r && h.y <= m.y + m.height + r && h.y + h.height >= m.y - r) && !s.some((h) => Ii(m, h) || u.ports.some((E) => ve(E, h))) && u.ports.every((h) => h.x % r === 0 && h.y % r === 0) ? u : null;
   };
   for (const g of [t, ...d.slice(0, 6)]) {
@@ -6321,7 +6317,7 @@ function Li(t, e, n, s, r, a) {
     }
   }
   const c = Math.max(0, ...l.map((g) => g.x + g.width), ...s.map((g) => Math.max(g.a.x, g.b.x)));
-  return On(t, t.x + Math.ceil((c + 16 - t.x) / r) * r, t.y);
+  return Tn(t, t.x + Math.ceil((c + 16 - t.x) / r) * r, t.y);
 }
 function Ri(t, e, n, s = 4, r = !1) {
   const a = new Map(t.components.map((f) => [f.id, f])), l = [], i = [];
@@ -6357,33 +6353,33 @@ function Ri(t, e, n, s = 4, r = !1) {
   const h = new wt({ ...e, components: l, segments: m }, { step: s }), E = h.pins();
   return h.segments = h.segments.filter((f) => !E.some((b) => b.bit !== f.bit && ve(b, f))), h.manualGroups = o, h.labelOverrides = (t.labelOverrides || []).filter((f) => d.has(f.owner) && n.has(f.id)), yt(e, h.snapshot(), s);
 }
-const In = tt.filter.source, G = (t) => document.getElementById("spice-" + t), Se = G("app"), Be = Ti(G);
+const In = tt.filter.source, G = (t) => document.getElementById("spice-" + t), Se = G("app"), Be = Oi(G);
 if (Se) {
-  let a = function(T, { severity: H = "info", category: q = "Rendering" } = {}) {
-    n.textContent = T, s.append({ message: T, severity: H, category: q });
+  let a = function(O, { severity: H = "info", category: q = "Rendering" } = {}) {
+    n.textContent = O, s.append({ message: O, severity: H, category: q });
   }, X = function() {
-    const T = te().verbosity;
-    G("verbosity-value").textContent = T + " · " + Cn[T], G("verbosity").setAttribute("aria-valuetext", Cn[T]), G("verbosity-label").title = "0 Off · 1 Transistor names · 2 All component names · 3 Names and values · 4 All labels including pins";
+    const O = te().verbosity;
+    G("verbosity-value").textContent = O + " · " + Cn[O], G("verbosity").setAttribute("aria-valuetext", Cn[O]), G("verbosity-label").title = "0 Off · 1 Transistor names · 2 All component names · 3 Names and values · 4 All labels including pins";
   }, ie = function() {
-    const T = e.querySelector("svg");
-    if (!T || !u || !p) return;
+    const O = e.querySelector("svg");
+    if (!O || !u || !p) return;
     o?.resetLabelDisplay();
     const H = Number(G("size").value);
-    Sr(T, u, { ...te(), font: G("font").value, fontSize: H }, o?.labels() || []);
-    const q = Mi(T, H), w = o?.placeLabels() || q;
-    T.dataset.labelBounds = JSON.stringify(w);
-    const C = Math.min(A.x, w.x - 20), O = Math.min(A.y, w.y - 20);
-    A = { x: C, y: O, w: Math.max(A.x + A.w, w.right + 20) - C, h: Math.max(A.y + A.h, w.bottom + 20) - O }, c && er(T, g, c), o?.refreshColors(), kt(T, F(), G("show-grid").checked, N);
-    const R = T.cloneNode(!0);
+    Sr(O, u, { ...te(), font: G("font").value, fontSize: H }, o?.labels() || []);
+    const q = Mi(O, H), w = o?.placeLabels() || q;
+    O.dataset.labelBounds = JSON.stringify(w);
+    const C = Math.min(A.x, w.x - 20), T = Math.min(A.y, w.y - 20);
+    A = { x: C, y: T, w: Math.max(A.x + A.w, w.right + 20) - C, h: Math.max(A.y + A.h, w.bottom + 20) - T }, c && er(O, g, c), o?.refreshColors(), kt(O, F(), G("show-grid").checked, N);
+    const R = O.cloneNode(!0);
     o?.cleanExport(R), R.setAttribute("width", A.w), R.setAttribute("height", A.h), R.setAttribute("viewBox", `${A.x} ${A.y} ${A.w} ${A.h}`), kt(R, F(), G("show-grid").checked, A), p = new XMLSerializer().serializeToString(R), G("source").value = p;
-  }, xe = function(T) {
+  }, xe = function(O) {
     const H = G("example-info");
-    if (H && (H.replaceChildren(), !!T && (H.append(document.createTextNode(T.description + " ")), T.url))) {
+    if (H && (H.replaceChildren(), !!O && (H.append(document.createTextNode(O.description + " ")), O.url))) {
       const q = document.createElement("a");
-      q.href = T.url, q.target = "_blank", q.rel = "noopener noreferrer", q.textContent = T.reference, H.append(q);
+      q.href = O.url, q.target = "_blank", q.rel = "noopener noreferrer", q.textContent = O.reference, H.append(q);
     }
   }, Ee = function() {
-    o.invalidate(), se.setEnabled(!1), l = null, i = null, p = "", ee(), xe(Object.values(tt).find((T) => T.source === t.value)), n.textContent = "Input changed — generate to refresh the schematic.";
+    o.invalidate(), se.setEnabled(!1), l = null, i = null, p = "", ee(), xe(Object.values(tt).find((O) => O.source === t.value)), n.textContent = "Input changed — generate to refresh the schematic.";
   }, at = function() {
     if (X(), !(!p || _)) {
       if (Be.enabled() && !o.working()) {
@@ -6394,101 +6390,101 @@ if (Se) {
     }
   }, ze = function() {
     !G("size").checkValidity() || !G("size").value || _ || !p || (o.changeFont(P()), ie());
-  }, De = function(T) {
-    for (const H of T) {
+  }, De = function(O) {
+    for (const H of O) {
       const q = JSON.stringify([H.severity, H.line, H.message, H.source]);
       r.has(q) || (r.add(q), s.append({ ...H, category: "Parser / rendering" }));
     }
   }, _e = function() {
     !_ && p && K.set(f, { ...N }), e.querySelector("svg")?.setAttribute("viewBox", `${N.x} ${N.y} ${N.w} ${N.h}`);
-    const T = e.querySelector("svg");
-    T && kt(T, F(), G("show-grid").checked, N), o?.rescaleHandles(), G("zoom-level").textContent = Math.round(A.w / N.w * 100) + "%";
-  }, v = function(T, H = N.x + N.w / 2, q = N.y + N.h / 2) {
+    const O = e.querySelector("svg");
+    O && kt(O, F(), G("show-grid").checked, N), o?.rescaleHandles(), G("zoom-level").textContent = Math.round(A.w / N.w * 100) + "%";
+  }, v = function(O, H = N.x + N.w / 2, q = N.y + N.h / 2) {
     if (!e.querySelector("svg")) return;
-    const w = Math.max(0.05, Math.min(10, N.w * T / A.w)) * A.w / N.w;
+    const w = Math.max(0.05, Math.min(10, N.w * O / A.w)) * A.w / N.w;
     N = { x: H + (N.x - H) * w, y: q + (N.y - q) * w, w: N.w * w, h: N.h * w }, _e();
-  }, D = function(T) {
+  }, D = function(O) {
     const H = new URLSearchParams();
-    T && H.set("instance", T);
+    O && H.set("instance", O);
     const q = H.toString();
-    location.hash.slice(1) === q ? (f = T, ue()) : location.hash = q;
+    location.hash.slice(1) === q ? (f = O, ue()) : location.hash = q;
   }, L = function() {
     f = new URLSearchParams(location.hash.slice(1)).get("instance") || "";
   }, re = function() {
-    const T = !!(b && b !== f && m?.contexts[b]);
-    G("selection-actions").hidden = !T, G("open-instance").href = "#" + new URLSearchParams({ instance: b });
+    const O = !!(b && b !== f && m?.contexts[b]);
+    G("selection-actions").hidden = !O, G("open-instance").href = "#" + new URLSearchParams({ instance: b });
   }, Z = function() {
     G("breadcrumbs").replaceChildren();
-    const T = (q, w) => {
+    const O = (q, w) => {
       const C = document.createElement("button");
       C.type = "button", C.textContent = q, C.onclick = () => D(w), C.disabled = w === f, G("breadcrumbs").append(C);
     };
-    if (T("Top", ""), f) {
+    if (O("Top", ""), f) {
       const q = m.contexts[f].path;
-      for (let w = 0; w < q.length; w++) T(q[w], q.slice(0, w + 1).map(encodeURIComponent).join("/"));
+      for (let w = 0; w < q.length; w++) O(q[w], q.slice(0, w + 1).map(encodeURIComponent).join("/"));
     }
     G("instances").replaceChildren();
     const H = (q, w) => {
       for (const C of q.children) {
-        const O = document.createElement("div");
-        O.className = "spice-instance-row", O.style.setProperty("--depth", Math.min(w, 8)), O.dataset.instance = C.id;
+        const T = document.createElement("div");
+        T.className = "spice-instance-row", T.style.setProperty("--depth", Math.min(w, 8)), T.dataset.instance = C.id;
         const R = document.createElement("a");
         R.href = "#" + new URLSearchParams({ instance: C.id }), R.textContent = C.name + " · " + C.definition, R.title = "Open " + C.id + " as its own sheet";
         const W = document.createElement("span");
-        if (W.className = "spice-help", W.textContent = Object.entries(C.params).map(([U, Q]) => U + "=" + Q).join(" · "), O.append(R), W.textContent) {
+        if (W.className = "spice-help", W.textContent = Object.entries(C.params).map(([U, Q]) => U + "=" + Q).join(" · "), T.append(R), W.textContent) {
           const U = document.createElement("details"), Q = document.createElement("summary");
-          Q.textContent = "Parameters", U.append(Q, W), O.append(U);
+          Q.textContent = "Parameters", U.append(Q, W), T.append(U);
         }
-        G("instances").append(O), H(C, w + 1);
+        G("instances").append(T), H(C, w + 1);
       }
     };
     H(m.contexts[f], 0), G("hierarchy-panel").hidden = !m.contexts[f].children.length, G("focus-title").textContent = f ? f + " / " + m.contexts[f].definition : "Top-level schematic", re();
-  }, Ce = function(T) {
+  }, Ce = function(O) {
     let H = !1;
-    const q = T.some((C) => C.kind === "netlist"), w = [];
+    const q = O.some((C) => C.kind === "netlist"), w = [];
     G("upload-choices").replaceChildren(), G("upload-error").textContent = "";
-    for (const C of T) {
-      const O = document.createElement("label"), R = document.createElement("span"), W = document.createElement("select");
+    for (const C of O) {
+      const T = document.createElement("label"), R = document.createElement("span"), W = document.createElement("select");
       R.textContent = C.name, W.setAttribute("aria-label", "Role for " + C.name);
       for (const [Q, J] of [["netlist", "Main netlist"], ["library", "Library / include"]]) {
         const B = document.createElement("option");
         B.value = Q, B.textContent = J, W.append(B);
       }
       const U = !H && (C.kind === "netlist" || C.kind === "unknown" && !q);
-      W.value = U ? "netlist" : "library", U && (H = !0), w.push(W), O.append(R, W), G("upload-choices").append(O);
+      W.value = U ? "netlist" : "library", U && (H = !0), w.push(W), T.append(R, W), G("upload-choices").append(T);
     }
     return G("confirm-upload").onclick = () => {
       try {
-        hn(T.map((C, O) => ({ ...C, kind: w[O].value }))), ae.close("apply");
+        hn(O.map((C, T) => ({ ...C, kind: w[T].value }))), ae.close("apply");
       } catch (C) {
         G("upload-error").textContent = C.message;
       }
     }, new Promise((C) => {
-      ae.returnValue = "cancel", ae.addEventListener("close", () => C(ae.returnValue === "apply" ? T.map((O, R) => ({ ...O, kind: w[R].value })) : null), { once: !0 }), ae.showModal();
+      ae.returnValue = "cancel", ae.addEventListener("close", () => C(ae.returnValue === "apply" ? O.map((T, R) => ({ ...T, kind: w[R].value })) : null), { once: !0 }), ae.showModal();
     });
   };
   ki(Se), nr(Se);
-  const t = G("input"), e = G("preview"), n = G("status"), s = Oi(G);
+  const t = G("input"), e = G("preview"), n = G("status"), s = Ti(G);
   let r = /* @__PURE__ */ new Set(), l = null, i = null, d = !1, o = null, c = null, g = [], p = "", u, m, h, E = "", f = "", b = "", _ = !1, N = { x: 0, y: 0, w: 1, h: 1 }, A = { ...N }, k, M = !0, I = !1, S = !1, x = !1, V = {}, $ = !1, K = /* @__PURE__ */ new Map(), Y = !1;
   try {
     V = JSON.parse(sessionStorage.getItem("spice-libraries-v3") || "{}");
   } catch {
   }
-  Se.addEventListener("click", (T) => {
-    _ && T.target.closest('a[href^="#"]') && T.preventDefault();
+  Se.addEventListener("click", (O) => {
+    _ && O.target.closest('a[href^="#"]') && O.preventDefault();
   });
   const ee = () => {
     G("generate").disabled = _ || Y || $ || !!o?.working(), G("upload").disabled = _ || Y || $ || d, G("download-project").disabled = G("open-download").disabled = G("copy").disabled = G("download").disabled = !p || _ || Y || o?.working(), G("download-asc").disabled = G("download-asc-bundle").disabled = !p || !l || _ || d || !o?.complete();
   }, P = () => ({ font: G("font").value, fontSize: Number(G("size").value), color: tn, gridSize: G("grid").checked && G("conventional").checked ? Zt : 0, detailed: M, conventional: G("conventional").checked }), F = () => u?.layout.report?.gridSize ? Number(G("grid-size").value) : 0, te = () => ({ verbosity: Number(G("verbosity").value), bulk: G("show-bulk").checked, sources: G("show-sources").checked, unused: G("show-unused").checked });
   X();
-  const se = tr(G, (T, H) => {
-    c = T, g = H, ie();
+  const se = tr(G, (O, H) => {
+    c = O, g = H, ie();
   });
-  o = Pr(e, G, { report: s.append, applyLayoutTemplate: oe, getNetColor: (T) => {
-    const H = g.find((q) => q.bit === T);
+  o = Pr(e, G, { report: s.append, applyLayoutTemplate: oe, getNetColor: (O) => {
+    const H = g.find((q) => q.bit === O);
     return H && c && (c.auto || c.manual.has(H.name)) ? c.color(H.name) : null;
-  }, inspect: (T, H) => {
-    const q = u?.components.find((w) => w.name === T);
+  }, inspect: (O, H) => {
+    const q = u?.components.find((w) => w.name === O);
     if (q)
       b = q.instanceId || "", G("selection").textContent = q.raw, re();
     else if (H?.decoration) {
@@ -6496,25 +6492,25 @@ if (Se) {
       const w = Object.values(u.nodes).find((C) => C.bit === H.ports[0]?.bit);
       G("selection").textContent = "Ground symbol · " + (w?.displayName || "0"), re();
     }
-  }, changed: (T, H, q) => {
-    l = T, i = null, A = q;
+  }, changed: (O, H, q) => {
+    l = O, i = null, A = q;
     const w = e.querySelector("svg");
     if (w) {
       w.setAttribute("width", String(A.w)), w.setAttribute("height", String(A.h));
       const C = w.querySelector("#spice-layout-report");
       if (C) {
-        const O = JSON.parse(C.textContent);
-        O.manualWiring = H, O.verifiedTerminals = !H.unrouted, O.geometricConnectivityVerified = !H.unrouted, C.textContent = JSON.stringify(O);
+        const T = JSON.parse(C.textContent);
+        T.manualWiring = H, T.verifiedTerminals = !H.unrouted, T.geometricConnectivityVerified = !H.unrouted, C.textContent = JSON.stringify(T);
       }
     }
-    u && h && (G("json").value = JSON.stringify({ circuit: u, netlist: He(u), hierarchy: h, interactive: { ...H, drawing: T } }, null, 2)), ie(), ee();
+    u && h && (G("json").value = JSON.stringify({ circuit: u, netlist: He(u), hierarchy: h, interactive: { ...H, drawing: O } }, null, 2)), ie(), ee();
   } }), G("show-grid").onchange = ie, G("grid-size").onchange = () => {
     ie(), _e();
   };
-  async function oe(T, H, q) {
-    const w = m, C = t.value, O = P(), R = Br(w, T, H), W = o.snapshotSheets(), U = [], Q = (B) => JSON.stringify(B) === JSON.stringify(O);
+  async function oe(O, H, q) {
+    const w = m, C = t.value, T = P(), R = Br(w, O, H), W = o.snapshotSheets(), U = [], Q = (B) => JSON.stringify(B) === JSON.stringify(T);
     async function J(B) {
-      const z = He(B), ne = await ft(z, O), ce = new DOMParser().parseFromString(ne.svg, "image/svg+xml").documentElement;
+      const z = He(B), ne = await ft(z, T), ce = new DOMParser().parseFromString(ne.svg, "image/svg+xml").documentElement;
       for (const we of Object.values(B.nodes)) for (const be of ce.querySelectorAll(".net_" + we.bit)) be.setAttribute("data-net", we.name);
       return { drawing: _t(ce, ne.drawing, B, z), svg: ce };
     }
@@ -6528,17 +6524,17 @@ if (Se) {
         Ye.set(dt, nn + 1), lt.set(Pt(dt, nn), Me.textContent);
       }
       const ct = Ur(be, we.drawing, B, { targetLabels: lt, targetOverrides: ne?.snapshot.labelOverrides || [] });
-      $t(we.svg, ct.labelOverrides), U.push({ scope: B.target, topology: B.targetCircuit.topology.signature, settings: O, snapshot: ct, templateSource: B.source });
+      $t(we.svg, ct.labelOverrides), U.push({ scope: B.target, topology: B.targetCircuit.topology.signature, settings: T, snapshot: ct, templateSource: B.source });
     }
     if (!q() || m !== w || t.value !== C || !Q(P())) throw Error("Layout template cancelled because the current circuit changed.");
     for (const B of U) o.saveTemplateSheet(B);
     s.append({ category: "Tools", message: "Layout template applied to " + U.length + " subcircuit page(s), including all nested instances." });
   }
-  async function Ie(T) {
-    _ || o.working() || T && !o.canEdit() && (G("grid").checked = !0, G("conventional").checked = !0, await ue(), !o.canEdit()) || (Be.set(T), o.setMode(T), ee(), e.focus({ preventScroll: !0 }));
+  async function Ie(O) {
+    _ || o.working() || O && !o.canEdit() && (G("grid").checked = !0, G("conventional").checked = !0, await ue(), !o.canEdit()) || (Be.set(O), o.setMode(O), ee(), e.focus({ preventScroll: !0 }));
   }
-  G("interactive").onclick = () => Ie(Be.enabled() ? "" : "edit"), G("label-edit").onclick = () => Ie(Be.mode() === "text" ? "" : "text"), Se.addEventListener("keydown", (T) => {
-    T.key.toLowerCase() !== "t" || T.altKey || T.ctrlKey || T.metaKey || T.repeat || T.target.closest("input,select,textarea,dialog,[contenteditable=true]") || (T.preventDefault(), G("label-edit").click());
+  G("interactive").onclick = () => Ie(Be.enabled() ? "" : "edit"), G("label-edit").onclick = () => Ie(Be.mode() === "text" ? "" : "text"), Se.addEventListener("keydown", (O) => {
+    O.key.toLowerCase() !== "t" || O.altKey || O.ctrlKey || O.metaKey || O.repeat || O.target.closest("input,select,textarea,dialog,[contenteditable=true]") || (O.preventDefault(), G("label-edit").click());
   }), G("group").onclick = () => {
     o.toggleGroup(), e.focus({ preventScroll: !0 });
   };
@@ -6547,65 +6543,65 @@ if (Se) {
   G("flywire").onclick = () => {
     !o.canEdit() || o.working() || (ke = { tree: m, focus: f }, Ne.showModal());
   }, G("cancel-clear-wires").onclick = () => Ne.close(), G("confirm-clear-wires").onclick = () => {
-    const T = ke;
-    Ne.close(), !(T?.tree !== m || T?.focus !== f || !Be.enabled() || o.working()) && (o.clear(), ee());
+    const O = ke;
+    Ne.close(), !(O?.tree !== m || O?.focus !== f || !Be.enabled() || o.working()) && (o.clear(), ee());
   }, Ne.addEventListener("close", () => {
     ke = null, G("flywire").focus({ preventScroll: !0 });
   }), Se.addEventListener("spice:workspacechange", () => {
     Ne.open && Ne.close();
-  }), document.addEventListener("keydown", (T) => {
-    Ne.open && !(T.altKey && T.key === "Escape") && (T.stopImmediatePropagation(), T.key === "Escape" && (T.preventDefault(), Ne.close()));
+  }), document.addEventListener("keydown", (O) => {
+    Ne.open && !(O.altKey && O.key === "Escape") && (O.stopImmediatePropagation(), O.key === "Escape" && (O.preventDefault(), Ne.close()));
   }, { capture: !0 }), G("layout-brush").onclick = () => {
     o.toggleLayoutBrush(), e.focus({ preventScroll: !0 });
   }, G("auto-route").onclick = async () => {
     await o.autoRoute(), ee();
   }, G("wire-undo").onclick = () => o.undo(), G("wire-redo").onclick = () => o.redo();
-  for (const T of Se.querySelectorAll("[data-editor-mode]")) T.onclick = () => {
-    o.chooseTool(T.dataset.editorMode), e.focus({ preventScroll: !0 });
+  for (const O of Se.querySelectorAll("[data-editor-mode]")) O.onclick = () => {
+    o.chooseTool(O.dataset.editorMode), e.focus({ preventScroll: !0 });
   };
-  for (const T of Se.querySelectorAll("[data-editor-arrange]")) T.onclick = () => {
-    o.arrange(T.dataset.editorArrange), e.focus({ preventScroll: !0 });
+  for (const O of Se.querySelectorAll("[data-editor-arrange]")) O.onclick = () => {
+    o.arrange(O.dataset.editorArrange), e.focus({ preventScroll: !0 });
   };
   se.setEnabled(!1), t.value = In;
   try {
     t.value = sessionStorage.getItem("spice-netlist-v2") || In;
   } catch {
   }
-  xe(Object.values(tt).find((T) => T.source === t.value)), t.addEventListener("input", () => {
+  xe(Object.values(tt).find((O) => O.source === t.value)), t.addEventListener("input", () => {
     I = !0, Ee();
   });
-  for (const T of ["conventional", "grid"]) G(T).addEventListener("input", () => {
+  for (const O of ["conventional", "grid"]) G(O).addEventListener("input", () => {
     P().gridSize || (Be.set(""), o.setMode("")), S = !0, Ee();
   });
-  for (const T of ["verbosity", "show-bulk", "show-sources", "show-unused"]) G(T).oninput = at;
+  for (const O of ["verbosity", "show-bulk", "show-sources", "show-unused"]) G(O).oninput = at;
   G("font").onchange = ze, G("size").oninput = ze, G("size").onchange = () => {
     G("size").value = Math.max(8, Math.min(24, Math.round(Number(G("size").value) || 12))), ze();
   }, new ResizeObserver(() => {
-    const T = e.querySelector("svg");
-    T && kt(T, F(), G("show-grid").checked, N);
+    const O = e.querySelector("svg");
+    O && kt(O, F(), G("show-grid").checked, N);
   }).observe(e), G("zoom-in").onclick = () => v(0.8), G("zoom-out").onclick = () => v(1.25), G("fit").onclick = () => {
     N = { ...A }, _e();
   };
-  const y = (T) => {
+  const y = (O) => {
     const H = e.querySelector("svg");
-    return H ? new DOMPoint(T.clientX, T.clientY).matrixTransform(H.getScreenCTM().inverse()) : null;
+    return H ? new DOMPoint(O.clientX, O.clientY).matrixTransform(H.getScreenCTM().inverse()) : null;
   };
-  e.addEventListener("wheel", (T) => {
-    const H = y(T);
-    H && (T.preventDefault(), v(T.deltaY > 0 ? 1.12 : 1 / 1.12, H.x, H.y));
-  }, { passive: !1 }), e.addEventListener("pointerdown", (T) => {
-    ![0, 1].includes(T.button) || !e.querySelector("svg") || (k = { start: y(T), x: T.clientX, y: T.clientY, view: { ...N }, moved: !1 }, e.setPointerCapture(T.pointerId));
-  }), e.addEventListener("pointermove", (T) => {
+  e.addEventListener("wheel", (O) => {
+    const H = y(O);
+    H && (O.preventDefault(), v(O.deltaY > 0 ? 1.12 : 1 / 1.12, H.x, H.y));
+  }, { passive: !1 }), e.addEventListener("pointerdown", (O) => {
+    ![0, 1].includes(O.button) || !e.querySelector("svg") || (k = { start: y(O), x: O.clientX, y: O.clientY, view: { ...N }, moved: !1 }, e.setPointerCapture(O.pointerId));
+  }), e.addEventListener("pointermove", (O) => {
     if (!k) return;
-    const H = y(T);
-    Math.hypot(T.clientX - k.x, T.clientY - k.y) > 4 && (k.moved = !0), N.x += k.start.x - H.x, N.y += k.start.y - H.y, _e();
-  }), e.addEventListener("pointerup", (T) => {
+    const H = y(O);
+    Math.hypot(O.clientX - k.x, O.clientY - k.y) > 4 && (k.moved = !0), N.x += k.start.x - H.x, N.y += k.start.y - H.y, _e();
+  }), e.addEventListener("pointerup", (O) => {
     if (!k) return;
     const H = k.moved;
-    if (k = null, e.hasPointerCapture(T.pointerId) && e.releasePointerCapture(T.pointerId), !H && !o?.labelEditing()) {
-      const q = document.elementFromPoint(T.clientX, T.clientY)?.closest("[data-component]"), w = u?.components.find((C) => C.name === q?.dataset.component);
+    if (k = null, e.hasPointerCapture(O.pointerId) && e.releasePointerCapture(O.pointerId), !H && !o?.labelEditing()) {
+      const q = document.elementFromPoint(O.clientX, O.clientY)?.closest("[data-component]"), w = u?.components.find((C) => C.name === q?.dataset.component);
       w && (b = w.instanceId || "", G("selection").textContent = `${w.raw}
-${Object.entries(w.terminals).map(([C, O]) => `${C} → ${O}`).join("   ")}`, w.kind === "X" ? D(w.instanceId) : re());
+${Object.entries(w.terminals).map(([C, T]) => `${C} → ${T}`).join("   ")}`, w.kind === "X" ? D(w.instanceId) : re());
     }
   }), window.addEventListener("hashchange", () => {
     if (_) {
@@ -6615,40 +6611,40 @@ ${Object.entries(w.terminals).map(([C, O]) => `${C} → ${O}`).join("   ")}`, w.
     L(), b = "", ue();
   }), e.addEventListener("pointercancel", () => {
     k = null;
-  }), e.addEventListener("keydown", (T) => {
-    const H = T.target.closest("[data-instance]");
-    if (H && G("edit-tool").value !== "symbol" && !o?.layoutBrushActive() && !o?.labelEditing() && (T.key === "Enter" || T.key === " ")) {
-      T.preventDefault(), b = H.dataset.instance, D(b);
+  }), e.addEventListener("keydown", (O) => {
+    const H = O.target.closest("[data-instance]");
+    if (H && G("edit-tool").value !== "symbol" && !o?.layoutBrushActive() && !o?.labelEditing() && (O.key === "Enter" || O.key === " ")) {
+      O.preventDefault(), b = H.dataset.instance, D(b);
       return;
     }
-    T.key === "+" || T.key === "=" ? v(0.8) : T.key === "-" ? v(1.25) : T.key.toLowerCase() === "f" ? (N = { ...A }, _e()) : T.key.startsWith("Arrow") && (T.preventDefault(), N.x += ({ ArrowLeft: -0.08, ArrowRight: 0.08 }[T.key] || 0) * N.w, N.y += ({ ArrowUp: -0.08, ArrowDown: 0.08 }[T.key] || 0) * N.h, _e());
+    O.key === "+" || O.key === "=" ? v(0.8) : O.key === "-" ? v(1.25) : O.key.toLowerCase() === "f" ? (N = { ...A }, _e()) : O.key.startsWith("Arrow") && (O.preventDefault(), N.x += ({ ArrowLeft: -0.08, ArrowRight: 0.08 }[O.key] || 0) * N.w, N.y += ({ ArrowUp: -0.08, ArrowDown: 0.08 }[O.key] || 0) * N.h, _e());
   });
-  async function pe(T) {
+  async function pe(O) {
     const H = [], q = [];
     for (const w of o.snapshotSheets()) {
-      const { scope: C, settings: O, snapshot: R } = w;
-      if (!T.contexts[C]) {
+      const { scope: C, settings: T, snapshot: R } = w;
+      if (!O.contexts[C]) {
         q.push(C);
         continue;
       }
-      const W = Xe(T, { focus: C }), U = Xe(m, { focus: C }), Q = He(W), J = new Set(U.components.filter((be) => !be.synthetic).map((be) => be.name)), B = W.components.filter((be) => !be.synthetic && J.has(be.name)).length;
+      const W = Xe(O, { focus: C }), U = Xe(m, { focus: C }), Q = He(W), J = new Set(U.components.filter((be) => !be.synthetic).map((be) => be.name)), B = W.components.filter((be) => !be.synthetic && J.has(be.name)).length;
       if (!B) {
         q.push(C);
         continue;
       }
       if (JSON.stringify(He(U)) === JSON.stringify(Q)) {
-        H.push({ ...w, topology: W.topology.signature, ...w.templateSource && !T.contexts[w.templateSource] ? { templateSource: void 0 } : {} });
+        H.push({ ...w, topology: W.topology.signature, ...w.templateSource && !O.contexts[w.templateSource] ? { templateSource: void 0 } : {} });
         continue;
       }
       (U.components.length !== W.components.length || B < J.size) && q.push(C);
-      const z = await ft(Q, O), ne = new DOMParser().parseFromString(z.svg, "image/svg+xml").documentElement;
+      const z = await ft(Q, T), ne = new DOMParser().parseFromString(z.svg, "image/svg+xml").documentElement;
       for (const be of Object.values(W.nodes)) for (const Ye of ne.querySelectorAll(".net_" + be.bit)) Ye.setAttribute("data-net", be.name);
-      const ce = _t(ne, z.drawing, W, Q), we = Ri(R, ce, new Set(Dt(ne).map((be) => be.id)), O.gridSize, !te().sources);
+      const ce = _t(ne, z.drawing, W, Q), we = Ri(R, ce, new Set(Dt(ne).map((be) => be.id)), T.gridSize, !te().sources);
       if (!we) {
         q.push(C);
         continue;
       }
-      H.push({ scope: C, settings: O, topology: W.topology.signature, snapshot: we }), s.append({ category: "Layout", message: (C || "Top") + " updated. Existing compatible placements and wiring retained. Use Auto-route for remaining flywires." });
+      H.push({ scope: C, settings: T, topology: W.topology.signature, snapshot: we }), s.append({ category: "Layout", message: (C || "Top") + " updated. Existing compatible placements and wiring retained. Use Auto-route for remaining flywires." });
     }
     for (const w of q) K.delete(w);
     o.restoreSheets(H);
@@ -6658,36 +6654,36 @@ ${Object.entries(w.terminals).map(([C, O]) => `${C} → ${O}`).join("   ")}`, w.
     r = /* @__PURE__ */ new Set(), _ = !0, o.invalidate(), se.setEnabled(!1), l = null, i = null, p = "", ee(), G("generate").disabled = !0, t.readOnly = !0, G("file").disabled = !0;
     for (const H of Se.querySelectorAll("[data-example], select, input[type=number], input[type=color], input[type=checkbox], #spice-instances button, #spice-breadcrumbs button")) H.disabled = !0;
     a(I ? "Updating schematic…" : "Preparing schematic…"), e.setAttribute("aria-busy", "true");
-    let T = [];
+    let O = [];
     try {
       if (E !== t.value || !m || I) {
         const B = ln(t.value, { files: V });
-        if (T = [...B.diagnostics], T.some((ne) => ne.severity === "error")) throw Error("Fix the parser errors below before generating.");
-        const z = Tt(B);
+        if (O = [...B.diagnostics], O.some((ne) => ne.severity === "error")) throw Error("Fix the parser errors below before generating.");
+        const z = Ot(B);
         E && m ? (await pe(z), z.contexts[f] || (f = "", history.replaceState(null, "", location.pathname + location.search)), b = "") : L(), m = z, h = B, E = t.value;
         try {
           sessionStorage.setItem("spice-netlist-v2", t.value);
         } catch {
         }
       }
-      if (T = [...h.diagnostics], De(T), T.some((B) => B.severity === "error")) throw Error("Fix the parser errors below before generating.");
+      if (O = [...h.diagnostics], De(O), O.some((B) => B.severity === "error")) throw Error("Fix the parser errors below before generating.");
       u = Xe(m, { focus: f });
-      for (const B of u.interfaceAliases) T.push({ severity: "info", message: `Instance boundary: ${B.ports.join(" = ")} share parent node ${B.node}. This connection belongs to the parent sheet only; local formal ports remain independent.` });
+      for (const B of u.interfaceAliases) O.push({ severity: "info", message: `Instance boundary: ${B.ports.join(" = ")} share parent node ${B.node}. This connection belongs to the parent sheet only; local formal ports remain independent.` });
       const H = He(u);
-      P().conventional && T.push(...u.layout.diagnostics);
+      P().conventional && O.push(...u.layout.diagnostics);
       const q = await ft(H, P()), w = new DOMParser().parseFromString(q.svg, "image/svg+xml");
       if (w.querySelector("parsererror")) throw Error("Renderer produced invalid SVG.");
-      const C = w.documentElement, O = C.querySelector("#spice-layout-report");
-      if (O) {
-        u.layout.report = JSON.parse(O.textContent);
+      const C = w.documentElement, T = C.querySelector("#spice-layout-report");
+      if (T) {
+        u.layout.report = JSON.parse(T.textContent);
         const B = u.layout.report;
-        if (T.push({ severity: "info", message: `Layout: compact signal flow; ${B.powerSourcesChecked} DC/ground symbols checked, ${B.powerOrderViolations} DC order preference(s) unmet. ${B.powerPass}. ${B.classicRails ? "Fixed local voltage rails." : "Global voltage bands are a preference."}` }), B.classicTemplateFallback && T.push({ severity: "info", message: "Some local branches could not use the classic template without crossing symbols; automatic layout was used." }), B.groundPlacement && T.push({ severity: "info", message: `Ground: ${B.groundPlacement}; ${B.straightenedGroundDrops || 0} return-path simplification(s).` }), B.explicitGroups && T.push({ severity: "info", message: `Layout comments: ${B.explicitGroups} visual groups; nested row/column placement retained on expansion.` }), B.classicRails && T.push({ severity: "info", message: `Transistor layout: local load/bias branches; ${B.railCount} shared voltage rails.` }), B.localClassicInstances?.length && T.push({ severity: "info", message: `${B.localClassicInstances.length} expanded instance(s) retain independent transistor layouts.` }), B.localClassicStages?.length && T.push({ severity: "info", message: `Classic transistor proximity active: ${B.localClassicStages.join(", ")}.` }), B.sharedClassicRails && T.push({ severity: "info", message: "Classic stages share voltage-ordered sheet rails; supplies do not follow stage-boundary signal routes." }), B.mirroredTransistors?.length && T.push({ severity: "info", message: `Control-pin mirror choices: ${B.mirroredTransistors.join(", ")}.` }), B.recognizedMotifs?.length && T.push({ severity: "info", message: `Transistor structures: ${B.recognizedMotifs.map((z) => `${z.kind} (${z.members.join(", ")}; ${z.confidence})`).join("; ")}.` }), B.appliedMotifs?.length && T.push({ severity: "info", message: `Topology preferences applied to ${B.appliedMotifs.length} local structure(s); ELK still determines placement and routing.` }), B.subnetFirstFallback && T.push({ severity: "warning", message: "Subnet attachment kept the previous safe placement: " + B.subnetFirstFallback }), B.pairCompactionFallback && T.push({ severity: "warning", message: "Pair proximity kept the original regions: " + B.pairCompactionFallback }), B.compoundPairFallback && T.push({ severity: "warning", message: "Compound-pair placement fell back to proximity rules: " + B.compoundPairFallback }), B.pairConstraints?.length) {
+        if (O.push({ severity: "info", message: `Layout: compact signal flow; ${B.powerSourcesChecked} DC/ground symbols checked, ${B.powerOrderViolations} DC order preference(s) unmet. ${B.powerPass}. ${B.classicRails ? "Fixed local voltage rails." : "Global voltage bands are a preference."}` }), B.classicTemplateFallback && O.push({ severity: "info", message: "Some local branches could not use the classic template without crossing symbols; automatic layout was used." }), B.groundPlacement && O.push({ severity: "info", message: `Ground: ${B.groundPlacement}; ${B.straightenedGroundDrops || 0} return-path simplification(s).` }), B.explicitGroups && O.push({ severity: "info", message: `Layout comments: ${B.explicitGroups} visual groups; nested row/column placement retained on expansion.` }), B.classicRails && O.push({ severity: "info", message: `Transistor layout: local load/bias branches; ${B.railCount} shared voltage rails.` }), B.localClassicInstances?.length && O.push({ severity: "info", message: `${B.localClassicInstances.length} expanded instance(s) retain independent transistor layouts.` }), B.localClassicStages?.length && O.push({ severity: "info", message: `Classic transistor proximity active: ${B.localClassicStages.join(", ")}.` }), B.sharedClassicRails && O.push({ severity: "info", message: "Classic stages share voltage-ordered sheet rails; supplies do not follow stage-boundary signal routes." }), B.mirroredTransistors?.length && O.push({ severity: "info", message: `Control-pin mirror choices: ${B.mirroredTransistors.join(", ")}.` }), B.recognizedMotifs?.length && O.push({ severity: "info", message: `Transistor structures: ${B.recognizedMotifs.map((z) => `${z.kind} (${z.members.join(", ")}; ${z.confidence})`).join("; ")}.` }), B.appliedMotifs?.length && O.push({ severity: "info", message: `Topology preferences applied to ${B.appliedMotifs.length} local structure(s); ELK still determines placement and routing.` }), B.subnetFirstFallback && O.push({ severity: "warning", message: "Subnet attachment kept the previous safe placement: " + B.subnetFirstFallback }), B.pairCompactionFallback && O.push({ severity: "warning", message: "Pair proximity kept the original regions: " + B.pairCompactionFallback }), B.compoundPairFallback && O.push({ severity: "warning", message: "Compound-pair placement fell back to proximity rules: " + B.compoundPairFallback }), B.pairConstraints?.length) {
           const z = B.pairConstraints.filter((ne) => ne.crossRegion && !ne.compacted).length;
-          T.push({ severity: "info", message: `${B.pairConstraints.length - z} adjacent transistor pair(s); ${z} cross-region mirror row constraint(s).` });
+          O.push({ severity: "info", message: `${B.pairConstraints.length - z} adjacent transistor pair(s); ${z} cross-region mirror row constraint(s).` });
         }
-        B.netShortcuts && T.push({ severity: "info", message: `${B.netShortcuts} safe straight net shortcut(s); ${B.netWireSaved.toFixed(1)} units of redundant wire removed before SVG/ASC export.` }), B.sharedRailFallback && T.push({ severity: "warning", message: `Shared rail layout uses an automatic fallback: ${B.sharedRailFallback}.` });
-        for (const z of B.localClassicFallbacks || []) z.stage && T.push({ severity: "info", message: `Classic stage ${z.stage} uses automatic layout: ${z.reason || "No unobstructed local template"}.` });
-        B.geometricConnectivityVerified && T.push({ severity: "info", message: `Net geometry verified; ${B.cyclesRemoved} same-net loop(s) and ${B.leavesRemoved} unused wire branch(es) removed.` }), De(T);
+        B.netShortcuts && O.push({ severity: "info", message: `${B.netShortcuts} safe straight net shortcut(s); ${B.netWireSaved.toFixed(1)} units of redundant wire removed before SVG/ASC export.` }), B.sharedRailFallback && O.push({ severity: "warning", message: `Shared rail layout uses an automatic fallback: ${B.sharedRailFallback}.` });
+        for (const z of B.localClassicFallbacks || []) z.stage && O.push({ severity: "info", message: `Classic stage ${z.stage} uses automatic layout: ${z.reason || "No unobstructed local template"}.` });
+        B.geometricConnectivityVerified && O.push({ severity: "info", message: `Net geometry verified; ${B.cyclesRemoved} same-net loop(s) and ${B.leavesRemoved} unused wire branch(es) removed.` }), De(O);
       }
       if (C.localName !== "svg" || C.querySelector("script,foreignObject")) throw Error("Invalid schematic output.");
       const R = Number(C.getAttribute("width")), W = Number(C.getAttribute("height")), U = JSON.parse(C.getAttribute("data-label-bounds") || "null");
@@ -6721,7 +6717,7 @@ Resolved: ` + B.value + `
         }
       }
       l = q.drawing, p = new XMLSerializer().serializeToString(C), G("source").value = p, e.replaceChildren(document.importNode(C, !0)), _e();
-      const J = T.filter((B) => B.severity === "warning").length;
+      const J = O.filter((B) => B.severity === "warning").length;
       n.textContent = `${u.components.filter((B) => !B.synthetic).length} components · ${Object.keys(u.nodes).length} nodes · ${u.topology.leafCount} primitive devices verified${u.interfaceAliases.length ? " · Parent-connected ports: " + u.interfaceAliases.map((B) => B.ports.join(" = ")).join("; ") + "." : ""}${J ? " · Review " + J + " warning(s); drawing may be partial." : " · Schematic ready."}`, n.textContent += ` Layout rules v${gt}.`, u.layout.report?.gridVerified && (n.textContent += ` Grid ${u.layout.report.gridSize}.`), u.layout?.report?.powerOrderViolations && (n.textContent += ` Layout: ${u.layout.report.powerOrderViolations} DC ordering preference(s) unmet; see messages.`), u.layout?.report?.groundPlacement?.startsWith("ELK fallback") && (n.textContent += " Ground marker: routed fallback; no safe short attachment found."), s.append({ message: n.textContent, category: "Rendering", severity: J ? "warning" : "info" }), G("json").value = JSON.stringify({ circuit: u, netlist: H, hierarchy: h }, null, 2), P().gridSize || Be.set(""), o.mount(e.querySelector("svg"), l, u, H, P(), { scope: f }), se.setCircuit(u, t.value, I), o.stats().unrouted && (n.textContent += " " + o.stats().unrouted + " connection(s) pending. Use Auto-route or wire manually."), I = !1, S = !1, K.has(f) ? N = { ...K.get(f) } : (N = { ...A }, K.set(f, { ...N })), _e(), G("selection").textContent = "Click a component to inspect its original statement and pin connections.", Z();
     } catch (H) {
       if (e.replaceChildren(), p = "", G("source").value = "", G("json").value = "", G("nets").replaceChildren(), G("selection").textContent = "", a(H.message, { severity: "error" }), !m)
@@ -6730,7 +6726,7 @@ Resolved: ` + B.value + `
         const q = document.createElement("button");
         q.type = "button", q.textContent = "Return to Top", q.onclick = () => D(""), G("breadcrumbs").replaceChildren(q);
       }
-      se.setEnabled(!1), H.diagnostics && (T = H.diagnostics), T.some((q) => q.severity === "error") || T.push({ severity: "error", line: 0, message: H.message }), De(T);
+      se.setEnabled(!1), H.diagnostics && (O = H.diagnostics), O.some((q) => q.severity === "error") || O.push({ severity: "error", line: 0, message: H.message }), De(O);
     } finally {
       _ = !1, G("generate").disabled = !1, t.readOnly = !1, G("file").disabled = !1;
       for (const H of Se.querySelectorAll("[data-example], select, input[type=number], input[type=color], input[type=checkbox], #spice-instances button")) H.disabled = !1;
@@ -6744,22 +6740,22 @@ Resolved: ` + B.value + `
     }
     return ue();
   };
-  for (const T of Se.querySelectorAll("[data-example]")) T.onclick = () => {
-    const H = tt[T.dataset.example];
+  for (const O of Se.querySelectorAll("[data-example]")) O.onclick = () => {
+    const H = tt[O.dataset.example];
     t.value = H.source, Ee(), o.clearSheets(), K.clear(), m = null, E = "", I = !1, f = "", history.replaceState(null, "", location.pathname + location.search), xe(H), ue();
   };
   const ae = G("upload-dialog");
-  G("cancel-upload").onclick = () => ae.close("cancel"), ae.addEventListener("cancel", (T) => {
-    T.preventDefault(), ae.close("cancel");
+  G("cancel-upload").onclick = () => ae.close("cancel"), ae.addEventListener("cancel", (O) => {
+    O.preventDefault(), ae.close("cancel");
   }), Se.addEventListener("spice:workspacechange", () => {
     ae.open && ae.close("cancel");
-  }), document.addEventListener("keydown", (T) => {
-    ae.open && !(T.altKey && T.key === "Escape") && (T.stopImmediatePropagation(), T.key === "Escape" && (T.preventDefault(), ae.close("cancel")));
-  }, { capture: !0 }), G("file").onchange = async (T) => {
-    const H = [...T.target.files];
+  }), document.addEventListener("keydown", (O) => {
+    ae.open && !(O.altKey && O.key === "Escape") && (O.stopImmediatePropagation(), O.key === "Escape" && (O.preventDefault(), ae.close("cancel")));
+  }, { capture: !0 }), G("file").onchange = async (O) => {
+    const H = [...O.target.files];
     if (H.length) {
       if (_ || Y || $) {
-        T.target.value = "";
+        O.target.value = "";
         return;
       }
       $ = !0, ee();
@@ -6770,13 +6766,13 @@ Resolved: ` + B.value + `
           s.append({ category: "Files", message: "Upload cancelled. Current work was kept." });
           return;
         }
-        const O = hn(C);
-        if (O.project) {
-          await me(O.project.text);
+        const T = hn(C);
+        if (T.project) {
+          await me(T.project.text);
           return;
         }
         const R = { ...V };
-        for (const W of O.libraries) {
+        for (const W of T.libraries) {
           for (const U of Object.keys(R)) st(U) === st(W.name) && delete R[U];
           Object.defineProperty(R, W.name, { value: W.text, enumerable: !0, configurable: !0, writable: !0 });
         }
@@ -6785,22 +6781,22 @@ Resolved: ` + B.value + `
           sessionStorage.setItem("spice-libraries-v3", JSON.stringify(V));
         } catch {
         }
-        o.invalidate(), O.netlist && (o.clearSheets(), K.clear(), m = null, E = "", I = !1, t.value = O.netlist.text, xe(Object.values(tt).find((W) => W.source === t.value)), f = "", b = "", history.replaceState(null, "", location.pathname + location.search)), O.netlist || (I = !0), s.append({ category: "Files", message: (O.netlist ? "Opened " + O.netlist.name + ". " : "") + O.libraries.length + " library file(s) loaded." }), await ue();
+        o.invalidate(), T.netlist && (o.clearSheets(), K.clear(), m = null, E = "", I = !1, t.value = T.netlist.text, xe(Object.values(tt).find((W) => W.source === t.value)), f = "", b = "", history.replaceState(null, "", location.pathname + location.search)), T.netlist || (I = !0), s.append({ category: "Files", message: (T.netlist ? "Opened " + T.netlist.name + ". " : "") + T.libraries.length + " library file(s) loaded." }), await ue();
       } catch (q) {
         a("File could not be opened: " + q.message, { severity: "error", category: "Files" });
       } finally {
-        $ = !1, T.target.value = "", ee();
+        $ = !1, O.target.value = "", ee();
       }
     }
   };
-  async function me(T) {
+  async function me(O) {
     Y = !0, ee();
     const H = Se.inert;
     Se.inert = !0;
     try {
-      const q = Kn(T), w = ln(q.source, { files: q.libraries });
+      const q = Kn(O), w = ln(q.source, { files: q.libraries });
       if (w.diagnostics.some((R) => R.severity === "error")) throw Error("Project netlist has parser errors. Current work was kept.");
-      const C = Tt(w);
+      const C = Ot(w);
       if (!C.contexts[q.focus]) throw Error("Saved sheet is not present in the netlist.");
       for (const R of q.sheets) {
         if (!C.contexts[R.scope]) throw Error("Unknown saved sheet: " + R.scope);
@@ -6823,9 +6819,9 @@ Resolved: ` + B.value + `
       q.sheets.some((R) => R.scope === q.focus && JSON.stringify(R.settings) === JSON.stringify(q.settings)) || (a("Checking current sheet…", { category: "Files" }), await ft(He(Xe(C, { focus: q.focus })), q.settings)), o.invalidate(), o.restoreSheets(q.sheets), K = new Map(q.sheets.filter((R) => R.view).map((R) => [R.scope, R.view])), K.set(q.focus, q.view), t.value = q.source, V = q.libraries, m = C, h = w, E = q.source, f = q.focus, b = "";
       for (const R of ["font", "size"]) G(R).value = R === "font" ? q.settings.font : q.settings.fontSize;
       M = q.settings.detailed, I = !1;
-      const O = q.display || { verbosity: 4, bulk: !0, sources: !0, unused: !0 };
-      G("verbosity").value = O.verbosity, X();
-      for (const [R, W] of Object.entries({ "show-bulk": O.bulk, "show-sources": O.sources, "show-unused": O.unused, conventional: q.settings.conventional, grid: !!q.settings.gridSize, "show-grid": q.showGrid })) G(R).checked = W;
+      const T = q.display || { verbosity: 4, bulk: !0, sources: !0, unused: !0 };
+      G("verbosity").value = T.verbosity, X();
+      for (const [R, W] of Object.entries({ "show-bulk": T.bulk, "show-sources": T.sources, "show-unused": T.unused, conventional: q.settings.conventional, grid: !!q.settings.gridSize, "show-grid": q.showGrid })) G(R).checked = W;
       Be.set(q.labelEditing ? "text" : q.interactive ? "edit" : ""), G("grid-size").value = q.displayGridStep, history.replaceState(null, "", location.pathname + location.search + (f ? "#" + new URLSearchParams({ instance: f }) : "")), se.restore(q.colors), xe(Object.values(tt).find((R) => R.source === t.value));
       try {
         sessionStorage.setItem("spice-libraries-v3", JSON.stringify(V)), sessionStorage.setItem("spice-netlist-v2", t.value);
@@ -6841,36 +6837,36 @@ Resolved: ` + B.value + `
     he.open && he.close();
   }), G("open-download").onclick = () => {
     ee(), he.showModal();
-  }, G("close-download").onclick = () => he.close(), he.addEventListener("click", (T) => {
-    if (T.target !== he) return;
+  }, G("close-download").onclick = () => he.close(), he.addEventListener("click", (O) => {
+    if (O.target !== he) return;
     const H = he.getBoundingClientRect();
-    (T.clientX < H.left || T.clientX > H.right || T.clientY < H.top || T.clientY > H.bottom) && he.close();
-  }), document.addEventListener("keydown", (T) => {
-    he.open && !(T.altKey && T.key === "Escape") && (T.stopImmediatePropagation(), T.key === "Escape" && (T.preventDefault(), he.close()));
+    (O.clientX < H.left || O.clientX > H.right || O.clientY < H.top || O.clientY > H.bottom) && he.close();
+  }), document.addEventListener("keydown", (O) => {
+    he.open && !(O.altKey && O.key === "Escape") && (O.stopImmediatePropagation(), O.key === "Escape" && (O.preventDefault(), he.close()));
   }, { capture: !0 }), G("upload").onclick = () => G("file").click(), G("download-project").onclick = () => {
     try {
-      const T = o.snapshotSheets().filter((C) => m?.contexts[C.scope] && Xe(m, { focus: C.scope }).topology.signature === C.topology).map((C) => ({ ...C, ...K.has(C.scope) ? { view: K.get(C.scope) } : {} })), H = Ir({ source: t.value, libraries: V, settings: P(), display: te(), displayGridStep: Number(G("grid-size").value), showGrid: G("show-grid").checked, interactive: Be.enabled(), flywire: !1, labelEditing: o.labelEditing(), focus: f, view: { ...N }, colors: se.snapshot(), sheets: T });
+      const O = o.snapshotSheets().filter((C) => m?.contexts[C.scope] && Xe(m, { focus: C.scope }).topology.signature === C.topology).map((C) => ({ ...C, ...K.has(C.scope) ? { view: K.get(C.scope) } : {} })), H = Ir({ source: t.value, libraries: V, settings: P(), display: te(), displayGridStep: Number(G("grid-size").value), showGrid: G("show-grid").checked, interactive: Be.enabled(), flywire: !1, labelEditing: o.labelEditing(), focus: f, view: { ...N }, colors: se.snapshot(), sheets: O });
       he.close();
       const q = URL.createObjectURL(new Blob([H], { type: "application/json;charset=utf-8" })), w = document.createElement("a");
       w.href = q, w.download = "spice-schematic.spiceproj", w.click(), setTimeout(() => URL.revokeObjectURL(q), 1e3), a("Project saved. Upload the .spiceproj file to resume editing.", { category: "Files" });
-    } catch (T) {
-      a("Project save failed: " + T.message, { severity: "error", category: "Files" });
+    } catch (O) {
+      a("Project save failed: " + O.message, { severity: "error", category: "Files" });
     }
   }, G("download").onclick = () => {
     he.close();
-    const T = URL.createObjectURL(new Blob([p], { type: "image/svg+xml;charset=utf-8" })), H = document.createElement("a");
-    H.href = T, H.download = "spice-schematic.svg", H.click(), setTimeout(() => URL.revokeObjectURL(T), 1e3), a("SVG downloaded.", { category: "Export" });
+    const O = URL.createObjectURL(new Blob([p], { type: "image/svg+xml;charset=utf-8" })), H = document.createElement("a");
+    H.href = O, H.download = "spice-schematic.svg", H.click(), setTimeout(() => URL.revokeObjectURL(O), 1e3), a("SVG downloaded.", { category: "Export" });
   };
-  async function je(T) {
+  async function je(O) {
     const H = l;
     if (!(!H || _ || d)) {
       d = !0, ee(), a("Generating ASC from the selected layout and checking connections…", { category: "Export" });
       try {
-        const { exportAsc: q } = await import("./asc-export-DpdgUd-u.js");
+        const { exportAsc: q } = await import("./asc-export-Bxi7MOyy.js");
         if (l !== H) throw Error("Schematic changed. Generate again before exporting ASC.");
         i ||= q({ tree: m, circuit: u, drawing: H, source: t.value, libraries: V });
-        const w = T ? i.zip : i.ascBytes, C = URL.createObjectURL(new Blob([w], { type: T ? "application/zip" : "application/octet-stream" })), O = document.createElement("a");
-        O.href = C, O.download = T ? "spice-schematic-asc.zip" : "spice-schematic.asc", O.click(), setTimeout(() => URL.revokeObjectURL(C), 1e3), n.textContent = "ASC connections verified · " + i.manifest.audit.symbols + " symbols. " + (T ? "Extract all files together, then open spice-schematic.asc in LTspice." : "This ASC requires its generated .asy symbols. Download the ASC bundle and keep all files together."), i.manifest.warnings.length && (n.textContent += " " + i.manifest.warnings.join(" ")), s.append({ message: n.textContent, category: "Export", severity: i.manifest.warnings.length ? "warning" : "info" });
+        const w = O ? i.zip : i.ascBytes, C = URL.createObjectURL(new Blob([w], { type: O ? "application/zip" : "application/octet-stream" })), T = document.createElement("a");
+        T.href = C, T.download = O ? "spice-schematic-asc.zip" : "spice-schematic.asc", T.click(), setTimeout(() => URL.revokeObjectURL(C), 1e3), n.textContent = "ASC connections verified · " + i.manifest.audit.symbols + " symbols. " + (O ? "Extract all files together, then open spice-schematic.asc in LTspice." : "This ASC requires its generated .asy symbols. Download the ASC bundle and keep all files together."), i.manifest.warnings.length && (n.textContent += " " + i.manifest.warnings.join(" ")), s.append({ message: n.textContent, category: "Export", severity: i.manifest.warnings.length ? "warning" : "info" });
       } catch (q) {
         a("ASC export failed: " + q.message, { severity: "error", category: "Export" });
       } finally {
@@ -6892,7 +6888,7 @@ Resolved: ` + B.value + `
 }
 export {
   Wt as b,
-  Tt as e,
+  Ot as e,
   rt as l,
   At as n,
   No as p,
