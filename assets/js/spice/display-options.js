@@ -69,8 +69,7 @@ function replaceSource(g,c,kind,ports,mask,circuit){
     names.push((visible.length>1?p.pin+' ':'')+name);
     if(kind==='rail')path(g,'M'+(x-16)+' '+y+'h32',kind);
     else {
-      const shape=path(g,'M0 0 L-16 -5 L-16 5 Z',kind);
-      shape.setAttribute('class','symbol detail');
+      const shape=path(g,'M0 0 L-6 -5 H-16 V5 H-6 Z',kind);
       shape.setAttribute('transform','translate('+x+' '+y+') rotate('+({NORTH:-90,SOUTH:90,WEST:180,EAST:0}[p.side]||0)+')');
     }
   }
@@ -131,7 +130,7 @@ function trimNets(svg,mask,circuit,pins){
 export function applyDisplay(svg,circuit,options,labels){
   for(const node of svg.querySelectorAll('[data-mos-arrow]')){
     if(!node.dataset.originalArrow)node.dataset.originalArrow=node.getAttribute('d');
-    node.setAttribute('d',options.bulk?node.dataset.originalArrow:node.dataset.mosArrow==='p'?'M38,70 H55 M46,66 L39,70 46,74':'M38,70 H55 M47,66 L54,70 47,74');
+    node.setAttribute('d',options.bulk?node.dataset.originalArrow:node.dataset.mosArrow==='p'?'M38,70 H55 M46,66 L39,70 46,74 Z':'M38,70 H55 M47,66 L54,70 47,74 Z');
   }
   for(const node of svg.querySelectorAll('[data-view-anchor]'))node.removeAttribute('data-view-anchor');
   for(const node of svg.querySelectorAll('[data-view-symbol]'))node.remove();
