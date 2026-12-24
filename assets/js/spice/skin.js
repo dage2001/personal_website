@@ -147,7 +147,16 @@ export function makeSkin(netlist, {font = 'Arial', fontSize = 12, color = '#292b
           const pid=type==='spice_br'?(a['s:pid']==='A'?'+':'-'):pnp&&a['s:pid']==='C'?'E':pnp&&a['s:pid']==='E'?'C':a['s:pid'];
           terminal(pid, side === 'left' ? 0 : side === 'right' ? width : sx, side === 'top' ? 0 : side === 'bottom' ? height : sy, side, sx, sy);
           if (type.startsWith('q') || type.startsWith('spice_q4_')) geometry.push(txt(sx + 5, sy - 5, pid));
-        } else { n[1].transform = `translate(${ox},${oy})`; if (n[1].style) n[1].style = n[1].style.replace(/#000000/g,color); geometry.push(n); }
+        } else {
+          n[1].transform = `translate(${ox},${oy})`;
+          if (n[1].style) n[1].style = n[1].style.replace(/#000000/g,color);
+          // Halve the base about its midpoint, keeping the emitter tip fixed.
+          if(!passive&&n[0]==='path'&&n[1].style?.includes('fill:')){
+            n[1].d=type.endsWith('pnp')?'m14,9 5.25,-2.25 -1.5,-2.5 z':'m23,29 -5.25,-2.25 1.5,-2.5 z';
+            n[1]['stroke-width']=0.7;
+          }
+          geometry.push(n);
+        }
       }
       if (type.startsWith('spice_q4_')) {
         geometry.push(txt(65,42,'S'));terminal('S',width,46,'right',62,46);
@@ -156,7 +165,7 @@ export function makeSkin(netlist, {font = 'Arial', fontSize = 12, color = '#292b
       const igbt=type.includes('igbt'),p=type.endsWith('_p');
       geometry.push(path('M42,30 V85 M42,35 H58 V20 M42,80 H58 V100'));
       if(igbt)geometry.push(path('M28,35 V80'));
-      else geometry.push(['path',{class:'symbol detail',d:p?'M23,55 H42 M30,50 L23,55 30,60 Z':'M23,55 H42 M33,50 L40,55 33,60 Z'}]);
+      else geometry.push(path('M23,55 H42'),['path',{class:'symbol detail','stroke-width':0.7,d:p?'M30,52.5 L23,55 30,57.5 Z':'M33,52.5 L40,55 33,57.5 Z'}]);
       body={x:igbt?28:23,y:20,w:igbt?30:35,h:80};
       const labels=igbt?['C','G','E']:['D','G','S'];
       terminal(labels[0],58,0,'top',58,20);terminal(labels[1],0,55,'left',body.x,55);terminal(labels[2],58,height,'bottom',58,100);
@@ -167,7 +176,11 @@ export function makeSkin(netlist, {font = 'Arial', fontSize = 12, color = '#292b
       if (isQ) geometry.push(['rect', {x:20,y:25,width:45,height:65}], txt(38,60,'Q'));
       else geometry.push(path('M28,35 V75 M38,35 V75 M38,40 H55 V25 M38,70 H55 V90'));
       if (type !== 'spice_m' && !isQ) {
-        const arrow=path(type.startsWith('spice_pmos')?'M38,55 H58 M48,50 L38,55 48,60 Z':'M38,55 H58 M48,50 L58,55 48,60 Z');
+        const shaft=path('M38,55 H58');
+        shaft[1]['data-mos-shaft']='true';
+        geometry.push(shaft);
+        const arrow=path(type.startsWith('spice_pmos')?'M48,52.5 L38,55 48,57.5 Z':'M48,52.5 L58,55 48,57.5 Z');
+        arrow[1]['stroke-width']=0.7;
         arrow[1].class='symbol detail';
         arrow[1]['data-mos-arrow']=type.startsWith('spice_pmos')?'p':'n';
         geometry.push(arrow);

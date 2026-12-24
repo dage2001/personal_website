@@ -2049,7 +2049,7 @@ async function ft(t, e) {
 function Fo(t, e) {
   const n = new Worker(new URL(
     /* @vite-ignore */
-    "" + new URL("render-worker-Cdh4WL2I.js", import.meta.url).href,
+    "" + new URL("render-worker-DHsCBp7E.js", import.meta.url).href,
     import.meta.url
   ), { type: "module" });
   return new Promise((s, r) => {
@@ -4351,8 +4351,9 @@ function Er(t, e, n, s) {
   }
 }
 function Sr(t, e, n, s) {
+  for (const o of t.querySelectorAll("[data-mos-shaft]")) o.setAttribute("d", n.bulk ? "M38,55 H58" : "M38,70 H55");
   for (const o of t.querySelectorAll("[data-mos-arrow]"))
-    o.dataset.originalArrow || (o.dataset.originalArrow = o.getAttribute("d")), o.setAttribute("d", n.bulk ? o.dataset.originalArrow : o.dataset.mosArrow === "p" ? "M38,70 H55 M46,66 L39,70 46,74 Z" : "M38,70 H55 M47,66 L54,70 47,74 Z");
+    o.dataset.originalArrow || (o.dataset.originalArrow = o.getAttribute("d")), o.setAttribute("d", n.bulk ? o.dataset.originalArrow : o.dataset.mosArrow === "p" ? "M46,68 L39,70 46,72 Z" : "M47,68 L54,70 47,72 Z");
   for (const o of t.querySelectorAll("[data-view-anchor]")) o.removeAttribute("data-view-anchor");
   for (const o of t.querySelectorAll("[data-view-symbol]")) o.remove();
   for (const o of t.querySelectorAll("[data-view-hidden]"))
@@ -6862,7 +6863,7 @@ Resolved: ` + B.value + `
     if (!(!H || _ || d)) {
       d = !0, ee(), a("Generating ASC from the selected layout and checking connections…", { category: "Export" });
       try {
-        const { exportAsc: q } = await import("./asc-export-Bxi7MOyy.js");
+        const { exportAsc: q } = await import("./asc-export-CsB12vP9.js");
         if (l !== H) throw Error("Schematic changed. Generate again before exporting ASC.");
         i ||= q({ tree: m, circuit: u, drawing: H, source: t.value, libraries: V });
         const w = O ? i.zip : i.ascBytes, C = URL.createObjectURL(new Blob([w], { type: O ? "application/zip" : "application/octet-stream" })), T = document.createElement("a");
