@@ -30,8 +30,8 @@ export function displayMask(circuit,{bulk,sources,unused:showUnused}){
   const referenced=new Set(circuit.components.flatMap(c=>[...c.controlSources||[],...c.coupledInductors||[]]));
   for(const c of circuit.components)for(const ref of c.value.matchAll(/\bI[x]?\(([^)]+)\)/gi))referenced.add(ref[1]);
   for(const c of circuit.components){
-    // Subcircuit interfaces remain readable even for NC or unused formals.
-    if(c.block||c.kind==='PORT')continue;
+    // A block always exposes its full interface. Inside it, filter local ports normally.
+    if(c.block)continue;
     const entries=Object.entries(c.terminals),name=c.layoutLabel||c.name;
     const explicitlyUnused=unused(name)||/^[a-z](?:unused|nc|dnp)\d*$/i.test(name);
     const isolated=entries.length&&entries.every(([,n])=>n!=='0'&&circuit.nodes[n].terminals.length===1)&&!referenced.has(c.name);
@@ -69,7 +69,8 @@ function replaceSource(g,c,kind,ports,mask,circuit){
     names.push((visible.length>1?p.pin+' ':'')+name);
     if(kind==='rail')path(g,'M'+(x-16)+' '+y+'h32',kind);
     else {
-      const shape=path(g,'M0 0 L-6 -5 H-16 V5 H-6 Z',kind);
+      const shape=path(g,'M0 0 L-16 -5 L-16 5 Z',kind);
+      shape.setAttribute('class','symbol detail');
       shape.setAttribute('transform','translate('+x+' '+y+') rotate('+({NORTH:-90,SOUTH:90,WEST:180,EAST:0}[p.side]||0)+')');
     }
   }

@@ -78,12 +78,26 @@ export function makeSkin(netlist, {font = 'Arial', fontSize = 12, color = '#292b
     } else if(type==='spice_port') {
       group[1]['s:width']=2*pinStep;group[1]['s:height']=2*pinStep;group[1]['data-pin-length']=pinStep;
       const role=conventional?cell.spiceLayout?.ports.A?.role:null;
-      if(role==='in'){terminal('A',2*pinStep,pinStep,'right',pinStep,pinStep);geometry.push(txt(5,15,cell.attributes.value));}
+      // Draw the arrow inside the existing 2-cell envelope. Mirroring the skin
+      // also mirrors the arrow, leaving terminal coordinates unchanged.
+      const arrow=d=>geometry.push(['path',{d,class:'symbol detail','data-port-arrow':'true'}]);
+      const end=2*pinStep;
+      if(role==='in'){
+        terminal('A',end,pinStep,'right',pinStep,pinStep);
+        arrow(`M0 0 L${pinStep} ${pinStep} L0 ${end} Z`);
+        geometry.push(txt(5,15,cell.attributes.value));
+      }
       else if(['pwr','ret','bias'].includes(role)) {
         const potential=cell.spiceLayout.ports.A.potential,low=potential!==null?potential<=0:role==='ret',x=group[1]['s:width']/2;
-        terminal('A',x,low?0:2*pinStep,low?'top':'bottom',x,pinStep);geometry.push(txt(5,low?35:15,cell.attributes.value));
+        terminal('A',x,low?0:end,low?'top':'bottom',x,pinStep);
+        arrow(`M0 ${low?end:0} L${pinStep} ${pinStep} L${end} ${low?end:0} Z`);
+        geometry.push(txt(5,low?35:15,cell.attributes.value));
       }
-      else {terminal('A',0,pinStep,'left',pinStep,pinStep);geometry.push(path(`M${pinStep},0 L${2*pinStep},${pinStep} ${pinStep},${2*pinStep} Z`),txt(35,24,cell.attributes.value));}
+      else {
+        terminal('A',0,pinStep,'left',pinStep,pinStep);
+        arrow(`M${pinStep} 0 L${end} ${pinStep} L${pinStep} ${end} Z`);
+        geometry.push(txt(35,24,cell.attributes.value));
+      }
     } else if (type === 'gnd') {
       group[1]['s:width'] = 55; group[1]['s:height'] = 50;
       geometry.push(path('M10,25 H40 M15,31 H35 M21,37 H29'), txt(35,18,'0'));
