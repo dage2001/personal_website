@@ -4,6 +4,8 @@ import {gridSkin} from './grid-symbols.js';
 import {shortSymbolPins,symbolGridSize} from './short-pins.js';
 
 const path = d => ['path', {d, class: 'symbol'}];
+const accentWidth = 1.54; // 110% of the normal 1.4 symbol stroke
+const fetStroke = (part,d) => ['path',{d,class:'symbol','data-fet-part':part,'stroke-width':accentWidth}];
 const txt = (x, y, text) => ['text', {x, y, class: 'pin-label'}, text];
 const originals = onml.parse(analog);
 const find = alias => originals.find(n => Array.isArray(n) && n.some?.(c => Array.isArray(c) && c[0] === 's:alias' && c[1].val === alias));
@@ -163,18 +165,19 @@ export function makeSkin(netlist, {font = 'Arial', fontSize = 12, color = '#292b
       }
     } else if (/^spice_(?:jfet|mesfet|igbt)_/.test(type)) {
       const igbt=type.includes('igbt'),p=type.endsWith('_p');
-      geometry.push(path('M42,30 V85 M42,35 H58 V20 M42,80 H58 V100'));
-      if(igbt)geometry.push(path('M28,35 V80'));
-      else geometry.push(path('M23,55 H42'),['path',{class:'symbol detail','stroke-width':0.7,d:p?'M30,52.5 L23,55 30,57.5 Z':'M33,52.5 L40,55 33,57.5 Z'}]);
+      geometry.push(path('M42,35 H58 V20 M42,80 H58 V100'));
+      if(igbt)geometry.push(path('M42,30 V85'),path('M28,35 V80'));
+      else geometry.push(fetStroke('channel','M42,30 V85'),fetStroke('gate','M24.9,55 H42'),
+        ['path',{class:'symbol detail','stroke-width':0.7,d:p?'M31.9,52.5 L24.9,55 31.9,57.5 Z':'M33,52.5 L40,55 33,57.5 Z'}]);
       body={x:igbt?28:23,y:20,w:igbt?30:35,h:80};
       const labels=igbt?['C','G','E']:['D','G','S'];
-      terminal(labels[0],58,0,'top',58,20);terminal(labels[1],0,55,'left',body.x,55);terminal(labels[2],58,height,'bottom',58,100);
+      terminal(labels[0],58,0,'top',58,20);terminal(labels[1],0,55,'left',igbt?28:24.9,55);terminal(labels[2],58,height,'bottom',58,100);
       geometry.push(txt(63,20,labels[0]),txt(4,47,'G'),txt(63,105,labels[2]));
     } else if (/^spice_(?:nmos|pmos|m|q)/.test(type)) {
       const isQ = type.startsWith('spice_q');
       body=isQ?{x:20,y:25,w:45,h:65}:{x:28,y:25,w:30,h:65};
       if (isQ) geometry.push(['rect', {x:20,y:25,width:45,height:65}], txt(38,60,'Q'));
-      else geometry.push(path('M28,35 V75 M38,35 V75 M38,40 H55 V25 M38,70 H55 V90'));
+      else geometry.push(fetStroke('gate','M28,37 V73'),fetStroke('channel','M38,35 V75'),path('M38,40 H55 V25 M38,70 H55 V90'));
       if (type !== 'spice_m' && !isQ) {
         const shaft=path('M38,55 H58');
         shaft[1]['data-mos-shaft']='true';
@@ -206,6 +209,10 @@ export function makeSkin(netlist, {font = 'Arial', fontSize = 12, color = '#292b
       }
       if (type === 'spice_b') geometry.push(txt(72,60,'B'));
     }
+    // Both layout modes reuse the capacitor plate path, with separate pin leads.
+    if(type==='c_v')for(const [tag,attrs] of geometry){
+      if(tag==='path'&&!attrs['data-pin-lead'])attrs['stroke-width']=accentWidth;
+    }
     group.push(...geometry);
     if (!labelsPlaced&&!['gnd','spice_subckt','spice_device','spice_coupling','spice_port'].includes(type)) {
       const labelX=82;
@@ -228,7 +235,8 @@ export function makeSkin(netlist, {font = 'Arial', fontSize = 12, color = '#292b
   org.eclipse.elk.spacing.componentComponent="30" org.eclipse.elk.separateConnectedComponents="false"/>
   </s:properties><style>svg{stroke:${color};fill:none;stroke-width:1.4}
   text{font-family:'${escape(font)}',Arial,sans-serif;font-size:${fontSize}px;fill:${color};stroke:none;font-weight:normal}
-  .ref{font-weight:bold}.pin-label{font-size:${Math.max(8,fontSize-2)}px}.symbol{stroke-linejoin:round;stroke-linecap:round}
+  .ref{font-weight:bold}.pin-label{font-size:${Math.max(8,fontSize-2)}px}.symbol{stroke-linejoin:round}
+  .symbol,[data-symbol-only] path{stroke-linecap:square}
   .detail{fill:${color}} .subckt-body{fill:#f3f6f1;stroke:${color}} circle[class^="net_"]{fill:${color}!important}
   </style>${templates.join('\n')}</svg>`;
 }
