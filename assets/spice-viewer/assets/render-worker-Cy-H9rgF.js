@@ -54364,7 +54364,7 @@ function _Fn(L, G, _ = que) {
   }
   L[1]["s:width"] = Q, L[1]["s:height"] = y, L[1]["data-pin-length"] = _;
 }
-const Fw = (L) => ["path", { d: L, class: "symbol" }], Jdn = 1.54, $ue = (L, G) => ["path", { d: G, class: "symbol", "data-fet-part": L, "stroke-width": Jdn }], Ml = (L, G, _) => ["text", { x: L, y: G, class: "pin-label" }, _], IFn = ss.parse(OFn), Adn = (L) => IFn.find((G) => Array.isArray(G) && G.some?.((_) => Array.isArray(_) && _[0] === "s:alias" && _[1].val === L)), LFn = (L) => L.replace(/[&<>"']/g, (G) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&apos;" })[G]);
+const Fw = (L) => ["path", { d: L, class: "symbol" }], Jdn = 2, $ue = (L, G) => ["path", { d: G, class: "symbol", "data-fet-part": L, "stroke-width": Jdn }], Ml = (L, G, _) => ["text", { x: L, y: G, class: "pin-label" }, _], IFn = ss.parse(OFn), Adn = (L) => IFn.find((G) => Array.isArray(G) && G.some?.((_) => Array.isArray(_) && _[0] === "s:alias" && _[1].val === L)), LFn = (L) => L.replace(/[&<>"']/g, (G) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&apos;" })[G]);
 function Sdn(L, { font: G = "Arial", fontSize: _ = 12, color: ye = "#292b29", detailed: te = !1, conventional: Q = !0, orientationStrategy: y = "signal", gridSize: z = 0 } = {}) {
   ["Arial", "Helvetica", "Times New Roman", "monospace"].includes(G) || (G = "Arial"), _ = Math.max(8, Math.min(24, Number(_) || 12)), /^#[0-9a-f]{6}$/i.test(ye) || (ye = "#292b29");
   const re = [], Y = Object.keys(L.modules.circuit.cells).length > 120, pe = /* @__PURE__ */ new Map(), U = /* @__PURE__ */ new Set();
@@ -54474,14 +54474,14 @@ function Sdn(L, { font: G = "Arial", fontSize: _ = 12, color: ye = "#292b29", de
       const Fn = B.includes("igbt"), ht = B.endsWith("_p");
       Oe.push(Fw("M42,35 H58 V20 M42,80 H58 V100")), Fn ? Oe.push(Fw("M42,30 V85"), Fw("M28,35 V80")) : Oe.push(
         $ue("channel", "M42,30 V85"),
-        $ue("gate", "M24.9,55 H42"),
-        ["path", { class: "symbol detail", "stroke-width": 0.7, d: ht ? "M31.9,52.5 L24.9,55 31.9,57.5 Z" : "M33,52.5 L40,55 33,57.5 Z" }]
+        $ue("gate", "M26.8,55 H42"),
+        ["path", { class: "symbol detail", "stroke-width": 0.7, d: ht ? "M33.8,52.5 L26.8,55 33.8,57.5 Z" : "M33,52.5 L40,55 33,57.5 Z" }]
       ), wn = { x: Fn ? 28 : 23, y: 20, w: Fn ? 30 : 35, h: 80 };
       const rt = Fn ? ["C", "G", "E"] : ["D", "G", "S"];
-      Xn(rt[0], 58, 0, "top", 58, 20), Xn(rt[1], 0, 55, "left", Fn ? 28 : 24.9, 55), Xn(rt[2], 58, we, "bottom", 58, 100), Oe.push(Ml(63, 20, rt[0]), Ml(4, 47, "G"), Ml(63, 105, rt[2]));
+      Xn(rt[0], 58, 0, "top", 58, 20), Xn(rt[1], 0, 55, "left", Fn ? 28 : 26.8, 55), Xn(rt[2], 58, we, "bottom", 58, 100), Oe.push(Ml(63, 20, rt[0]), Ml(4, 47, "G"), Ml(63, 105, rt[2]));
     } else if (/^spice_(?:nmos|pmos|m|q)/.test(B)) {
       const Fn = B.startsWith("spice_q");
-      if (wn = Fn ? { x: 20, y: 25, w: 45, h: 65 } : { x: 28, y: 25, w: 30, h: 65 }, Fn ? Oe.push(["rect", { x: 20, y: 25, width: 45, height: 65 }], Ml(38, 60, "Q")) : Oe.push($ue("gate", "M28,37 V73"), $ue("channel", "M38,35 V75"), Fw("M38,40 H55 V25 M38,70 H55 V90")), B !== "spice_m" && !Fn) {
+      if (wn = Fn ? { x: 20, y: 25, w: 45, h: 65 } : { x: 28, y: 25, w: 30, h: 65 }, Fn ? Oe.push(["rect", { x: 20, y: 25, width: 45, height: 65 }], Ml(38, 60, "Q")) : Oe.push($ue("gate", "M28,39 V71"), $ue("channel", "M38,35 V75"), Fw("M38,40 H55 V25 M38,70 H55 V90")), B !== "spice_m" && !Fn) {
         const rt = Fw("M38,55 H58");
         rt[1]["data-mos-shaft"] = "true", Oe.push(rt);
         const hi = Fw(B.startsWith("spice_pmos") ? "M48,52.5 L38,55 48,57.5 Z" : "M48,52.5 L58,55 48,57.5 Z");
